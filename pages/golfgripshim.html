@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Golf Grip Shim — Practice good pressure points. From PGA Top 50 instructor
+      Don Peterson.
+    </title>
+    <meta
+      name="description"
+      content="Is your grip failing you? Wearing holes in your glove? Golf Grip Shim pinpoints exactly where your grip breaks down — so every swing you rehearse is one that actually works."
+    />
+    <meta
+      property="og:title"
+      content="Golf Grip Shim — Practice Good Pressure Points"
+    />
+    <meta
+      property="og:description"
+      content="Is your grip failing you? Pinpoint exactly where your grip breaks down. From PGA Top 50 instructor Don Peterson."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swingfactory.com/golfgripshim" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #060344;
+        --mid-navy: #1a3d6c;
+        --accent-blue: #405482;
+        --light-blue: #6ec1e4;
+        --green: #63cf4a;
+        --green-2: #61ce70;
+        --orange: #ffa543;
+        --red: #ff3535;
+        --text-dark: #54595f;
+        --text-gray: #7a7a7a;
+        --surface: #f4f3ef;
+        --border: #e0ded8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        color: var(--text-dark);
+        background: white;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ============ NAV ============ */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 16px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-brand {
+        color: var(--navy);
+        font-family: "Fraunces", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .nav-brand em {
+        font-style: italic;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        align-items: center;
+      }
+      .nav-links a:hover {
+        color: var(--orange);
+      }
+      .nav-cta {
+        background: var(--orange);
+        color: var(--navy) !important;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--navy);
+        color: white !important;
+      }
+
+      /* ============ TOP CRUMB ============ */
+      .crumb {
+        background: var(--surface);
+        padding: 90px 48px 14px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--text-gray);
+        text-align: center;
+        font-weight: 600;
+      }
+      .crumb a {
+        color: var(--orange);
+      }
+      .crumb a:hover {
+        color: var(--navy);
+      }
+      .crumb span {
+        color: var(--text-gray);
+        margin: 0 10px;
+      }
+
+      /* ============ HERO ============ */
+      .hero {
+        background: var(--navy);
+        color: white;
+        padding: 90px 48px 100px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 53, 53, 0.1),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -300px;
+        left: -200px;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 165, 67, 0.1),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding: 6px 14px;
+        border: 1px solid rgba(255, 165, 67, 0.4);
+        border-radius: 100px;
+        background: rgba(255, 165, 67, 0.08);
+      }
+      .patent-pill-hero {
+        background: var(--orange);
+        color: var(--navy);
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 100px;
+      }
+      .hero h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: white;
+        margin-bottom: 24px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .hero-tagline {
+        font-family: "Fraunces", serif;
+        font-size: 1.3rem;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.45;
+        margin-bottom: 28px;
+        border-left: 3px solid var(--orange);
+        padding: 6px 0 6px 22px;
+      }
+      .hero-sub {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.55;
+        margin-bottom: 36px;
+      }
+      .hero-sub strong {
+        color: white;
+        font-weight: 600;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--orange);
+        color: var(--navy);
+        padding: 18px 32px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+        border: 2px solid var(--orange);
+      }
+      .btn-primary:hover {
+        background: white;
+        border-color: white;
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        padding: 16px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+      .hero-pricing {
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .hero-price {
+        font-family: "Fraunces", serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .hero-pricing-text {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        line-height: 1.4;
+      }
+      .hero-image {
+        aspect-ratio: 1;
+        background: linear-gradient(
+          135deg,
+          var(--mid-navy),
+          var(--accent-blue)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      }
+      .hero-image-content {
+        position: relative;
+        z-index: 2;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+      .replace-tag {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        color: var(--orange);
+        text-align: center;
+        letter-spacing: 0.1em;
+        z-index: 3;
+      }
+
+      /* ============ THE GLOVE PROBLEM (red-accented) ============ */
+      .problem {
+        background: var(--surface);
+        padding: 100px 48px;
+      }
+      .problem-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .problem-image {
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #6b1a1a, #3a0d0d);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        text-align: center;
+        padding: 24px;
+        position: relative;
+      }
+      .section-eyebrow {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .section-eyebrow.red {
+        color: var(--red);
+      }
+      .problem h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+      }
+      .problem h2 em {
+        font-style: italic;
+        color: var(--red);
+      }
+      .problem p {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .problem p strong {
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .problem .punch {
+        font-family: "Fraunces", serif;
+        font-size: 1.4rem;
+        font-style: italic;
+        color: var(--navy);
+        line-height: 1.4;
+        border-left: 3px solid var(--red);
+        padding: 4px 0 4px 20px;
+        margin: 24px 0;
+      }
+
+      /* ============ THE TWO TESTS ============ */
+      .tests {
+        background: white;
+        padding: 100px 48px;
+      }
+      .tests-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .tests-header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 60px;
+      }
+      .tests h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .tests h2 em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .tests-sub {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+      .test-card {
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 0;
+        overflow: hidden;
+        border-top: 4px solid var(--orange);
+        transition: all 0.3s;
+      }
+      .test-card:nth-child(2) {
+        border-top-color: var(--green);
+      }
+      .test-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(6, 3, 68, 0.1);
+      }
+      .test-image {
+        aspect-ratio: 16/10;
+        background: linear-gradient(
+          135deg,
+          var(--mid-navy),
+          var(--accent-blue)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        text-align: center;
+        padding: 16px;
+        position: relative;
+      }
+      .test-card:nth-child(2) .test-image {
+        background: linear-gradient(135deg, var(--green-2), var(--green));
+      }
+      .test-body {
+        padding: 32px 30px;
+      }
+      .test-name {
+        font-size: 0.7rem;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .test-card h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 14px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .test-card p {
+        color: var(--text-dark);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      /* ============ THE MFG PRINCIPLE ============ */
+      .principle {
+        background: var(--navy);
+        color: white;
+        padding: 100px 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .principle::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 900px;
+        height: 900px;
+        background: radial-gradient(
+          circle,
+          rgba(64, 84, 130, 0.3),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .principle-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      .principle .section-eyebrow {
+        color: var(--orange);
+      }
+      .principle-quote {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+        line-height: 1.3;
+        color: white;
+        font-weight: 400;
+        margin-bottom: 32px;
+        letter-spacing: -0.01em;
+      }
+      .principle-quote em {
+        font-style: italic;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .principle-attribution {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 600;
+      }
+
+      /* ============ HOW IT WORKS ============ */
+      .how {
+        background: var(--surface);
+        padding: 100px 48px;
+      }
+      .how-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .how-header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 60px;
+      }
+      .how h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .how h2 em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .how-sub {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .step {
+        background: white;
+        border-radius: 10px;
+        padding: 36px 32px;
+        border-top: 4px solid var(--orange);
+      }
+      .step:nth-child(2) {
+        border-top-color: var(--green);
+      }
+      .step:nth-child(3) {
+        border-top-color: var(--mid-navy);
+      }
+      .step-num {
+        font-family: "Fraunces", serif;
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        margin-bottom: 14px;
+      }
+      .step h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 14px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .step p {
+        color: var(--text-dark);
+        font-size: 0.98rem;
+        line-height: 1.6;
+      }
+
+      /* ============ ORDER SECTION ============ */
+      .order {
+        background: white;
+        padding: 100px 48px;
+      }
+      .order-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .order h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .order h2 em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .order-card {
+        background: var(--navy);
+        color: white;
+        border-radius: 12px;
+        padding: 52px 48px;
+        margin-top: 40px;
+        border: 2px solid var(--orange);
+        position: relative;
+      }
+      .coming-soon-pill {
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--orange);
+        color: var(--navy);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 100px;
+      }
+      .order-product-name {
+        font-family: "Fraunces", serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 16px;
+        letter-spacing: -0.01em;
+      }
+      .order-price-big {
+        font-family: "Fraunces", serif;
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+      }
+      .order-price-note {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.65);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 32px;
+      }
+      .order-card p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-bottom: 28px;
+        max-width: 540px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .order-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--orange);
+        color: var(--navy);
+        padding: 18px 36px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+      }
+      .order-cta:hover {
+        background: white;
+      }
+
+      /* ============ FOOTER ============ */
+      .footer {
+        background: var(--navy);
+        color: white;
+        padding: 70px 48px 30px;
+        border-top: 1px solid var(--accent-blue);
+      }
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 50px;
+      }
+      .footer-brand {
+        font-family: "Fraunces", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 12px;
+      }
+      .footer-brand em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .footer-tagline {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 320px;
+      }
+      .footer-col h4 {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .footer-col a {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--orange);
+      }
+      .footer-bottom {
+        padding-top: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      /* ============ MOBILE ============ */
+      @media (max-width: 900px) {
+        .nav {
+          padding: 14px 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .nav-cta {
+          display: inline-flex;
+        }
+        .crumb {
+          padding: 90px 24px 14px;
+        }
+        .hero {
+          padding: 60px 24px 70px;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .problem,
+        .tests,
+        .principle,
+        .how,
+        .order {
+          padding: 70px 24px;
+        }
+        .problem-inner {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .test-grid {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .order-card {
+          padding: 40px 28px;
+        }
+        .order-price-big {
+          font-size: 3rem;
+        }
+        .footer {
+          padding: 50px 24px 24px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ NAV ============ -->
+    <nav class="nav">
+      <div class="nav-brand">Swing <em>Factory</em></div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#lineup">Products</a>
+        <a href="https://miyagiforgolf.com">Miyagi For Golf</a>
+        <a href="#order" class="nav-cta">Notify Me</a>
+      </div>
+    </nav>
+
+    <!-- ============ BREADCRUMB ============ -->
+    <div class="crumb">
+      <a href="/">Swing Factory</a><span>/</span><a href="/#lineup">Products</a
+      ><span>/</span>Golf Grip Shim
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="patent-pill-hero">Patent Pending</span>
+            Coming Soon · Golf Grip Shim
+          </div>
+          <h1>Is your grip <em>failing you?</em></h1>
+          <div class="hero-tagline">
+            "Wearing holes in your glove? That worn leather is proof — your club
+            is slipping because your grip is breaking down mid-swing."
+          </div>
+          <p class="hero-sub">
+            <strong>Golf Grip Shim</strong> pinpoints exactly where your grip
+            breaks down — so every swing you rehearse is one that actually
+            works. A Miyagi For Golf training aid.
+          </p>
+          <div class="hero-ctas">
+            <a href="#order" class="btn-primary">Notify me at launch →</a>
+            <a href="#tests" class="btn-secondary">See how it works ↓</a>
+          </div>
+          <div class="hero-pricing">
+            <div class="hero-price">$14.99</div>
+            <div class="hero-pricing-text">Launch price<br />Coming soon</div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-image-content">
+            Golf Grip Shim — attached to grip, showing pressure points
+          </div>
+          <div class="replace-tag">
+            ★ REPLACE: GripShimAttach.PNG from Drive ★
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE GLOVE PROBLEM ============ -->
+    <section class="problem">
+      <div class="problem-inner">
+        <div>
+          <div class="section-eyebrow red">The real problem</div>
+          <h2>Your grip is failing. <em>We can show you exactly where.</em></h2>
+          <p>
+            <strong>Are you slicing?</strong> A grip that opens through impact
+            sends the clubface wide open — and the ball flying right.
+          </p>
+          <p>
+            Most golfers know something is wrong with their grip. But
+            "something" isn't a fix. You can't rehearse better pressure points
+            until you know which ones are breaking down — and when.
+          </p>
+          <div class="punch">
+            "Your grip is failing you. We can show you exactly where."
+          </div>
+          <p>
+            That's what Golf Grip Shim does. Two simple tests, two clear
+            answers, and a path to every swing being one you can actually
+            rehearse and trust.
+          </p>
+        </div>
+
+        <div class="problem-image">
+          Worn glove showing grip breakdown
+          <div class="replace-tag">
+            ★ REPLACE: Photo of worn glove with hole ★
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE TWO TESTS ============ -->
+    <section class="tests" id="tests">
+      <div class="tests-inner">
+        <div class="tests-header">
+          <div class="section-eyebrow">Two Diagnostic Tests</div>
+          <h2>Two tests. <em>Two answers.</em> One better grip.</h2>
+          <p class="tests-sub">
+            Golf Grip Shim reveals the two most common pressure-point failures —
+            the heel pad at the top of your backswing, and the little finger at
+            impact. Once you can see them, you can fix them.
+          </p>
+        </div>
+
+        <div class="test-grid">
+          <div class="test-card">
+            <div class="test-image">
+              Heel Pad Test demonstration
+              <div class="replace-tag">★ REPLACE: Heel Pad Test photo ★</div>
+            </div>
+            <div class="test-body">
+              <div class="test-name">Test 01</div>
+              <h3>The Heel Pad Test</h3>
+              <p>
+                Reveals grip breakdown at the top of the backswing — where most
+                gloves start to wear through. If your heel pad releases at the
+                top, your club is changing direction without you. The Shim shows
+                it the moment it happens.
+              </p>
+            </div>
+          </div>
+
+          <div class="test-card">
+            <div class="test-image">
+              Little Finger Test demonstration
+              <div class="replace-tag">
+                ★ REPLACE: Little Finger Test photo ★
+              </div>
+            </div>
+            <div class="test-body">
+              <div class="test-name">Test 02</div>
+              <h3>The Little Finger Test</h3>
+              <p>
+                Reveals grip release at impact — the pressure point failure that
+                causes slices and lost distance. The little finger is the anchor
+                of a square clubface. The Shim shows you the second it lets go.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE MFG PRINCIPLE ============ -->
+    <section class="principle">
+      <div class="principle-inner">
+        <div class="section-eyebrow">The MFG Principle</div>
+        <p class="principle-quote">
+          "Golf Grip Shim pinpoints
+          <em>exactly where your grip breaks down</em> — so every swing you
+          rehearse is one that actually works."
+        </p>
+        <div class="principle-attribution">— Don Peterson, PGA Top 50</div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how">
+      <div class="how-inner">
+        <div class="how-header">
+          <div class="section-eyebrow">How it works</div>
+          <h2>Three steps. <em>One reliable grip.</em></h2>
+          <p class="how-sub">
+            Practice good pressure points. The Shim is the difference between
+            guessing and knowing.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">Step 01</div>
+            <h3>Attach</h3>
+            <p>
+              Slide the Shim onto any club's grip in seconds. No tools, no
+              permanent installation. Use it on your driver, your 7-iron, or
+              your wedge — wherever your grip is failing.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">Step 02</div>
+            <h3>Swing</h3>
+            <p>
+              Take your normal practice swings. The Shim does the diagnostic
+              work for you — registering the moment your heel pad or little
+              finger releases pressure.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">Step 03</div>
+            <h3>Rehearse</h3>
+            <p>
+              Now you know exactly where your grip breaks down. Train better
+              pressure points one rep at a time, until the right grip becomes
+              automatic — every swing, every club, every shot.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER SECTION ============ -->
+    <section class="order" id="order">
+      <div class="order-inner">
+        <div class="section-eyebrow">Coming Soon</div>
+        <h2>Practice <em>good pressure points</em>.</h2>
+
+        <div class="order-card">
+          <div class="coming-soon-pill">Coming Soon</div>
+          <div class="order-product-name">Golf Grip Shim</div>
+          <div class="order-price-big">$14.99</div>
+          <div class="order-price-note">Launch price · Patent pending</div>
+          <p>
+            Be the first to know when Golf Grip Shim launches. Get launch
+            pricing, early access, and updates direct from Don.
+          </p>
+          <a href="https://swingfactory.com/contact" class="order-cta"
+            >Notify me at launch →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Swing <em>Factory</em></div>
+            <p class="footer-tagline">
+              Don Peterson's home for everything golf — the flagship Miyagi For
+              Golf system, four patent-pending training inventions, and a
+              corporate program redefining hospitality events across Atlanta.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>The lineup</h4>
+            <a href="https://miyagiforgolf.com">Miyagi For Golf →</a>
+            <a href="/miyagiball">Miyagi Ball</a>
+            <a href="/golfersairplane">Golfer's Air Plane</a>
+            <a href="/golfgripshim">Golf Grip Shim</a>
+            <a href="/golferstoolbox">Golfer's Tool Box</a>
+            <a href="/golfersteebox">Golfer's Tee Box</a>
+            <a href="/golferstemplate">Golfer's Template</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>For visitors</h4>
+            <a href="/corporategolfentertainment">Corporate events</a>
+            <a href="/miyagimovement">The Movement</a>
+            <a href="/#story">About Don</a>
+            <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="tel:6789925600">(678) 992-5600</a>
+            <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
+          <div>swingfactory.com/golfgripshim</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Corporate Golf Entertainment · Atlanta & Beyond — Don Peterson, PGA Top 50
+      Instructor
+    </title>
+    <meta
+      name="description"
+      content="PGA Top 50 Instructor Don Peterson brings 30+ years of elite golf entertainment to Fortune 500 companies, luxury hotel partners, and corporate events of every scale."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #060344;
+        --mid-navy: #1a3d6c;
+        --accent-blue: #405482;
+        --light-blue: #6ec1e4;
+        --green: #63cf4a;
+        --green-2: #61ce70;
+        --orange: #ffa543;
+        --red: #ff3535;
+        --text-dark: #54595f;
+        --text-gray: #7a7a7a;
+        --surface: #f4f3ef;
+        --border: #e0ded8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        color: var(--text-dark);
+        background: white;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ============ NAV ============ */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 16px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-brand {
+        color: var(--navy);
+        font-family: "Fraunces", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .nav-brand em {
+        font-style: italic;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        align-items: center;
+      }
+      .nav-links a:hover {
+        color: var(--orange);
+      }
+      .nav-cta {
+        background: var(--orange);
+        color: var(--navy) !important;
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--navy);
+        color: white !important;
+      }
+
+      /* ============ TOP CRUMB ============ */
+      .crumb {
+        background: var(--surface);
+        padding: 90px 48px 14px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--text-gray);
+        text-align: center;
+        font-weight: 600;
+      }
+      .crumb a {
+        color: var(--orange);
+      }
+      .crumb a:hover {
+        color: var(--navy);
+      }
+      .crumb span {
+        color: var(--text-gray);
+        margin: 0 10px;
+      }
+
+      /* ============ HERO ============ */
+      .hero {
+        background: var(--navy);
+        color: white;
+        padding: 100px 48px 100px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 165, 67, 0.1),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -300px;
+        left: -200px;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(110, 193, 228, 0.08),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-eyebrow {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 28px;
+      }
+      .hero h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: white;
+        margin-bottom: 28px;
+      }
+      .hero-sub {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.55;
+        max-width: 800px;
+        margin: 0 auto 40px;
+      }
+      .hero-contact {
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--orange);
+        margin-top: 36px;
+        padding: 18px 28px;
+        border: 1px solid rgba(255, 165, 67, 0.4);
+        border-radius: 100px;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-contact span {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ============ STATS ============ */
+      .stats {
+        background: white;
+        padding: 60px 48px;
+        border-bottom: 1px solid var(--border);
+      }
+      .stats-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Fraunces", serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+      }
+      .stat-num span {
+        color: var(--orange);
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+      }
+
+      /* ============ SECTION TEMPLATES ============ */
+      .section {
+        padding: 100px 48px;
+      }
+      .section-light {
+        background: var(--surface);
+      }
+      .section-white {
+        background: white;
+      }
+      .section-dark {
+        background: var(--navy);
+        color: white;
+      }
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-eyebrow {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .section h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .section-dark h2 {
+        color: white;
+      }
+      .section-sub {
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+      .section-dark .section-sub {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* ============ OFFER CARDS ============ */
+      .offer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .offer-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 36px 32px;
+        transition: all 0.3s;
+        border-left: 4px solid var(--orange);
+      }
+      .offer-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 50px rgba(6, 3, 68, 0.1);
+        border-left-color: var(--green);
+      }
+      .offer-icon {
+        font-size: 2rem;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .offer-card h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 14px;
+        letter-spacing: -0.01em;
+      }
+      .offer-card p {
+        color: var(--text-dark);
+        font-size: 0.98rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+      .offer-card ul {
+        list-style: none;
+        margin-bottom: 18px;
+      }
+      .offer-card ul li {
+        font-size: 0.92rem;
+        color: var(--text-dark);
+        padding: 6px 0 6px 22px;
+        position: relative;
+      }
+      .offer-card ul li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .offer-price {
+        font-style: italic;
+        font-family: "Fraunces", serif;
+        color: var(--orange);
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: block;
+      }
+
+      /* ============ TRUSTED BY ============ */
+      .trust-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--orange);
+        font-weight: 700;
+        text-align: center;
+        margin: 40px 0 20px;
+      }
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 32px;
+      }
+      .trust-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        padding: 28px 20px;
+        text-align: center;
+        transition: all 0.2s;
+      }
+      .trust-card:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--orange);
+      }
+      .trust-name {
+        font-family: "Fraunces", serif;
+        font-size: 1.15rem;
+        color: white;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .trust-name em {
+        font-style: italic;
+      }
+      .trust-tag {
+        font-size: 0.7rem;
+        color: var(--orange);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+      }
+      .trust-card.student .trust-name {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .trust-card.student .trust-tag {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ============ ABOUT DON ============ */
+      .about-don {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .about-image {
+        aspect-ratio: 4/5;
+        background: linear-gradient(
+          135deg,
+          var(--mid-navy),
+          var(--accent-blue)
+        );
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        letter-spacing: 0.15em;
+        text-align: center;
+        padding: 24px;
+        position: relative;
+      }
+      .replace-tag {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        color: var(--orange);
+        text-align: center;
+        letter-spacing: 0.1em;
+      }
+      .about-text h2 {
+        text-align: left;
+      }
+      .about-text p {
+        font-size: 1.05rem;
+        color: var(--text-dark);
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .creds-card {
+        background: var(--surface);
+        border-left: 4px solid var(--orange);
+        padding: 28px 32px;
+        border-radius: 8px;
+        margin-top: 28px;
+      }
+      .creds-card h4 {
+        font-family: "Fraunces", serif;
+        font-size: 1.15rem;
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .creds-card ul {
+        list-style: none;
+      }
+      .creds-card ul li {
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        padding: 7px 0 7px 22px;
+        position: relative;
+      }
+      .creds-card ul li::before {
+        content: "★";
+        position: absolute;
+        left: 0;
+        top: 7px;
+        color: var(--orange);
+      }
+
+      /* ============ VENUES ============ */
+      .venue-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .venue-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 32px 30px;
+        transition: all 0.3s;
+      }
+      .venue-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(6, 3, 68, 0.08);
+        border-color: var(--orange);
+      }
+      .venue-tag {
+        font-size: 0.7rem;
+        color: var(--orange);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .venue-card h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 6px;
+        letter-spacing: -0.01em;
+      }
+      .venue-loc {
+        font-size: 0.8rem;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 16px;
+      }
+      .venue-card p {
+        color: var(--text-dark);
+        line-height: 1.6;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+      }
+      .venue-card ul {
+        list-style: none;
+      }
+      .venue-card ul li {
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        padding: 5px 0 5px 22px;
+        position: relative;
+      }
+      .venue-card ul li::before {
+        content: "·";
+        position: absolute;
+        left: 4px;
+        top: 0;
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      /* ============ PRICING ============ */
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+      .price-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .price-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(6, 3, 68, 0.08);
+      }
+      .price-card.popular {
+        background: var(--navy);
+        color: white;
+        border-color: var(--orange);
+        border-width: 2px;
+        transform: scale(1.04);
+      }
+      .price-card.popular:hover {
+        transform: scale(1.04) translateY(-4px);
+      }
+      .popular-badge {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--orange);
+        color: var(--navy);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        padding: 7px 18px;
+        border-radius: 100px;
+      }
+      .price-tier {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--text-gray);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .price-card.popular .price-tier {
+        color: var(--orange);
+      }
+      .price-amount {
+        font-family: "Fraunces", serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+      }
+      .price-card.popular .price-amount {
+        color: white;
+      }
+      .price-note {
+        font-style: italic;
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        margin-bottom: 24px;
+      }
+      .price-card.popular .price-note {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .price-card ul {
+        list-style: none;
+        flex: 1;
+      }
+      .price-card ul li {
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        padding: 8px 0 8px 22px;
+        position: relative;
+      }
+      .price-card.popular ul li {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .price-card ul li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        color: var(--orange);
+      }
+
+      /* ============ CONTACT ============ */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .contact-card {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 28px;
+        text-align: center;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+      .contact-card:hover {
+        border-color: var(--orange);
+        transform: translateY(-4px);
+      }
+      .contact-icon {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .contact-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .contact-value {
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        color: var(--navy);
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .request-banner {
+        background: var(--orange);
+        color: var(--navy);
+        padding: 30px 40px;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 50px;
+        font-family: "Fraunces", serif;
+      }
+      .request-banner-title {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .request-banner-url {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      /* ============ FOOTER ============ */
+      .footer {
+        background: var(--navy);
+        color: white;
+        padding: 70px 48px 30px;
+      }
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 50px;
+      }
+      .footer-brand {
+        font-family: "Fraunces", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 12px;
+      }
+      .footer-brand em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .footer-tagline {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 320px;
+      }
+      .footer-col h4 {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .footer-col a {
+        display: block;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--orange);
+      }
+      .footer-bottom {
+        padding-top: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      /* ============ MOBILE ============ */
+      @media (max-width: 900px) {
+        .nav {
+          padding: 14px 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .nav-cta {
+          display: inline-flex;
+        }
+        .crumb {
+          padding: 90px 24px 14px;
+        }
+        .hero {
+          padding: 70px 24px 80px;
+        }
+        .stats {
+          padding: 40px 24px;
+        }
+        .stats-inner {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 28px;
+        }
+        .section {
+          padding: 70px 24px;
+        }
+        .offer-grid,
+        .venue-grid {
+          grid-template-columns: 1fr;
+        }
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+        .price-card.popular {
+          transform: none;
+        }
+        .price-card.popular:hover {
+          transform: translateY(-4px);
+        }
+        .about-don {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .trust-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer {
+          padding: 50px 24px 24px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+        .hero-contact {
+          font-size: 0.95rem;
+          padding: 16px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ NAV ============ -->
+    <nav class="nav">
+      <div class="nav-brand">Swing <em>Factory</em></div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#lineup">Products</a>
+        <a href="https://miyagiforgolf.com">Miyagi For Golf</a>
+        <a href="#contact" class="nav-cta">Inquire about your event</a>
+      </div>
+    </nav>
+
+    <!-- ============ BREADCRUMB ============ -->
+    <div class="crumb">
+      <a href="/">Swing Factory</a><span>/</span>Corporate Golf Entertainment
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          Corporate Golf Entertainment · Atlanta &amp; Beyond
+        </div>
+        <h1>Make Your Next Event Unforgettable</h1>
+        <p class="hero-sub">
+          PGA Top 50 Instructor Don Peterson brings 30+ years of elite golf
+          entertainment to Fortune 500 companies, luxury hotel partners, and
+          corporate events of every scale.
+        </p>
+        <div class="hero-contact">
+          <span
+            style="
+              color: rgba(255, 255, 255, 0.85);
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.78rem;
+              text-transform: uppercase;
+              letter-spacing: 0.18em;
+              font-weight: 600;
+            "
+            >Inquire About Your Event</span
+          >
+          <span>·</span>
+          (678) 992-5600
+          <span>·</span>
+          info@swingfactory.com
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="stats-inner">
+        <div class="stat">
+          <div class="stat-num">30<span>+</span></div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100K<span>+</span></div>
+          <div class="stat-label">Private lessons</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3<span>×</span></div>
+          <div class="stat-label">PGA Top 50</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">F<span>500</span></div>
+          <div class="stat-label">Fortune 500 clients</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT WE OFFER ============ -->
+    <section class="section section-light">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">What we offer</div>
+          <h2>A Golf Experience Tailored to Your Event</h2>
+          <p class="section-sub">
+            From intimate VIP receptions to large-scale trade show activations,
+            every experience is custom-designed to engage your guests — golfer
+            and non-golfer alike.
+          </p>
+        </div>
+
+        <div class="offer-grid">
+          <div class="offer-card">
+            <span class="offer-icon">🏌️</span>
+            <h3>Golf Entertainment Experience</h3>
+            <p>
+              Don Peterson performs live swing demonstrations and interactive
+              clinics that captivate any audience. Equal parts instruction and
+              showmanship.
+            </p>
+            <ul>
+              <li>Live swing analysis on big screen</li>
+              <li>Interactive clinics for all skill levels</li>
+              <li>Wireless mic performance format</li>
+              <li>Works for golfers &amp; non-golfers</li>
+            </ul>
+            <span class="offer-price">From $1,500 locally</span>
+          </div>
+
+          <div class="offer-card">
+            <span class="offer-icon">🤝</span>
+            <h3>Team Building Programs</h3>
+            <p>
+              A unique program requiring strategy, creativity, and performance.
+              Participants learn to play better golf while building real
+              camaraderie.
+            </p>
+            <ul>
+              <li>Custom team competition format</li>
+              <li>Putting contests &amp; closest-to-pin</li>
+              <li>Long drive challenges with launch monitor</li>
+              <li>Prizes &amp; awards program available</li>
+            </ul>
+            <span class="offer-price">Custom pricing by group size</span>
+          </div>
+
+          <div class="offer-card">
+            <span class="offer-icon">🏨</span>
+            <h3>Hotel &amp; Resort Programs</h3>
+            <p>
+              A turnkey golf program for luxury hotel properties. Don serves as
+              your featured golf professional, elevating your amenity offering.
+            </p>
+            <ul>
+              <li>Recurring guest clinic programs</li>
+              <li>VIP golf reception experiences</li>
+              <li>Branded hotel golf instruction</li>
+              <li>Available at partner properties</li>
+            </ul>
+            <span class="offer-price">Partnership pricing available</span>
+          </div>
+
+          <div class="offer-card">
+            <span class="offer-icon">🎪</span>
+            <h3>Trade Show Traffic Stopper</h3>
+            <p>
+              Using a wireless mic and big screen split-screen swing analysis,
+              Don draws crowds into your booth and keeps them engaged.
+            </p>
+            <ul>
+              <li>Launch monitor visual display</li>
+              <li>Side-by-side swing comparison</li>
+              <li>Stops show traffic cold</li>
+              <li>Memorable VIP customer experience</li>
+            </ul>
+            <span class="offer-price">From $3,500 traveling</span>
+          </div>
+
+          <div class="offer-card">
+            <span class="offer-icon">🏟️</span>
+            <h3>Indoor Golf School</h3>
+            <p>
+              Transform any indoor event space into a world-class golf
+              instruction bay. Fully customized for your venue and audience.
+            </p>
+            <ul>
+              <li>Indoor bay setup included</li>
+              <li>Digital swing analysis for each guest</li>
+              <li>Beginner through experienced levels</li>
+              <li>Men, women, juniors, non-golfers</li>
+            </ul>
+            <span class="offer-price">Custom event packages</span>
+          </div>
+
+          <div class="offer-card">
+            <span class="offer-icon">⛳</span>
+            <h3>Golf Outing Consulting</h3>
+            <p>
+              Let Don's 30 years of industry relationships guide you to the
+              right course, format, and experience for your group.
+            </p>
+            <ul>
+              <li>Venue selection assistance</li>
+              <li>Format &amp; scoring design</li>
+              <li>On-site instruction available</li>
+              <li>Full or partial day programs</li>
+            </ul>
+            <span class="offer-price">Consulting rates available</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUSTED BY ============ -->
+    <section class="section section-dark">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Trusted By</div>
+          <h2>The Companies &amp; Names You Know</h2>
+        </div>
+
+        <div class="trust-label">Fortune 500 Companies</div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-name">Anheuser-Busch</div>
+            <div class="trust-tag">Fortune 500</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-name">AT&amp;T</div>
+            <div class="trust-tag">Fortune 500</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-name">RJ Reynolds</div>
+            <div class="trust-tag">Fortune 500</div>
+          </div>
+          <div class="trust-card">
+            <div class="trust-name">IHG Hotels</div>
+            <div class="trust-tag">Fortune 500</div>
+          </div>
+        </div>
+
+        <div class="trust-label">Notable Students</div>
+        <div class="trust-grid">
+          <div class="trust-card student">
+            <div class="trust-name"><em>Todd Hamilton</em></div>
+            <div class="trust-tag">2004 Open Champion</div>
+          </div>
+          <div class="trust-card student">
+            <div class="trust-name"><em>Brett Favre</em></div>
+            <div class="trust-tag">NFL Hall of Famer</div>
+          </div>
+          <div class="trust-card student">
+            <div class="trust-name"><em>Jeff Foxworthy</em></div>
+            <div class="trust-tag">Comedian &amp; Entertainer</div>
+          </div>
+          <div class="trust-card student">
+            <div class="trust-name"><em>Tim Simpson</em></div>
+            <div class="trust-tag">PGA &amp; Champions Tour</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT DON ============ -->
+    <section class="section section-white">
+      <div class="section-inner">
+        <div class="about-don">
+          <div class="about-image">
+            Don Peterson, PGA Top 50 Instructor
+            <div class="replace-tag">★ REPLACE: Photo of Don ★</div>
+          </div>
+
+          <div class="about-text">
+            <div class="section-eyebrow">About Don Peterson</div>
+            <h2>Thirty Years. One Craft.</h2>
+            <p>
+              Don Peterson is one of the most accomplished golf instructors and
+              entertainers in the United States. His ability to educate, engage,
+              and entertain makes him uniquely suited for corporate and
+              hospitality environments where results and experience matter
+              equally.
+            </p>
+            <p>
+              As the founder of the Miyagi For Golf method and Academy Director
+              at Iron Horse Golf Club in Milton, GA, Don brings a level of
+              professionalism and charisma that transforms ordinary events into
+              memorable experiences.
+            </p>
+
+            <div class="creds-card">
+              <h4>Credentials</h4>
+              <ul>
+                <li>
+                  Named PGA Top 50 Instructor by Golf Range Magazine — three
+                  times
+                </li>
+                <li>
+                  Author of three books: Miyagi For Golf, Baseball Golf, and
+                  Start Golf Now
+                </li>
+                <li>
+                  Featured Golf Professional at The Hotel at Avalon, Alpharetta
+                  GA
+                </li>
+                <li>Academy Director, Iron Horse Golf Club, Milton GA</li>
+                <li>
+                  Corporate entertainment for Anheuser-Busch, AT&amp;T, RJ
+                  Reynolds &amp; more
+                </li>
+                <li>Available locally and for nationwide travel engagements</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED VENUES ============ -->
+    <section class="section section-light">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Featured Venues</div>
+          <h2>Atlanta's Premier Event Destinations</h2>
+          <p class="section-sub">
+            Don is the featured golf professional at two of Atlanta's most
+            prestigious hospitality venues — available to activate your event at
+            either location, or at yours.
+          </p>
+        </div>
+
+        <div class="venue-grid">
+          <div class="venue-card">
+            <div class="venue-tag">★ Featured Professional</div>
+            <h3>The Hotel at Avalon</h3>
+            <div class="venue-loc">Alpharetta, Georgia</div>
+            <p>
+              A Marriott Autograph Collection property. Don serves as the
+              featured golf instructor for hotel guests, corporate retreats, and
+              private events.
+            </p>
+            <ul>
+              <li>Hotel guest clinics and VIP experiences</li>
+              <li>Corporate retreat and team building</li>
+              <li>Private event golf entertainment</li>
+              <li>Premium indoor and outdoor formats</li>
+            </ul>
+          </div>
+
+          <div class="venue-card">
+            <div class="venue-tag">★ Academy Director</div>
+            <h3>Iron Horse Golf Club</h3>
+            <div class="venue-loc">Milton, Georgia</div>
+            <p>
+              Don's home base and Academy — a prestigious private club available
+              for corporate golf outings, private instruction days, and group
+              events.
+            </p>
+            <ul>
+              <li>Full course corporate golf outings</li>
+              <li>Private instruction days for groups</li>
+              <li>State-of-the-art teaching facility</li>
+              <li>Minutes from Alpharetta &amp; Roswell</li>
+            </ul>
+          </div>
+
+          <div class="venue-card">
+            <div class="venue-tag">★ Event Venue Partner</div>
+            <h3>Beaver Dam Event Facility</h3>
+            <div class="venue-loc">Athens, Georgia</div>
+            <p>
+              A unique event venue where Don brings signature corporate golf
+              entertainment to a stunning outdoor setting for large group events
+              and retreats.
+            </p>
+            <ul>
+              <li>Large group capacity</li>
+              <li>Outdoor and covered event spaces</li>
+              <li>Corporate retreat programming</li>
+              <li>Accessible from Atlanta metro</li>
+            </ul>
+          </div>
+
+          <div class="venue-card">
+            <div class="venue-tag">★ Mobile · Nationwide</div>
+            <h3>Your Location</h3>
+            <div class="venue-loc">Anywhere You Need Us</div>
+            <p>
+              Don and his team travel. Office, hotel ballroom, country club, or
+              trade show floor — anywhere in the country.
+            </p>
+            <ul>
+              <li>Full mobile setup — no venue required</li>
+              <li>Local rates from $1,500</li>
+              <li>National travel from $3,500</li>
+              <li>International engagements available</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section section-white">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Pricing &amp; Packages</div>
+          <h2>Choose Your Experience Level</h2>
+          <p class="section-sub">
+            Every package is customizable. These are starting points — contact
+            us for a tailored proposal for your specific needs and group size.
+          </p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="price-tier">Local Engagement</div>
+            <div class="price-amount">$1,500</div>
+            <div class="price-note">Starting price · Atlanta metro</div>
+            <ul>
+              <li>2–3 hour event appearance</li>
+              <li>Live swing demonstration</li>
+              <li>Interactive guest participation</li>
+              <li>Digital swing analysis</li>
+              <li>Perfect for 20–100 guests</li>
+              <li>Available on short notice</li>
+            </ul>
+          </div>
+
+          <div class="price-card popular">
+            <div class="popular-badge">★ Most Popular</div>
+            <div class="price-tier">Signature Event</div>
+            <div class="price-amount">Custom</div>
+            <div class="price-note">Tailored to your event &amp; venue</div>
+            <ul>
+              <li>Full-day event programming</li>
+              <li>Indoor golf school setup</li>
+              <li>Launch monitor competition</li>
+              <li>Team building included</li>
+              <li>Prizes &amp; awards coordination</li>
+              <li>Custom branding options</li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <div class="price-tier">National / Travel</div>
+            <div class="price-amount">$3,500+</div>
+            <div class="price-note">Starting price · Outside Atlanta</div>
+            <ul>
+              <li>Travel to any U.S. location</li>
+              <li>Full event entertainment</li>
+              <li>Trade show activation</li>
+              <li>Multi-day engagements</li>
+              <li>Fortune 500 experience</li>
+              <li>International upon request</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GET IN TOUCH ============ -->
+    <section class="section section-light" id="contact">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-eyebrow">Get in Touch</div>
+          <h2>Tell Us About Your Event</h2>
+          <p class="section-sub">
+            Whether you're planning a Fortune 500 reception, a hotel guest
+            program, or a team-building day — we'd love to hear about it. Fill
+            out the inquiry form online or contact us directly:
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-icon">📞</span>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">(678) 992-5600</div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon">✉️</span>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">info@swingfactory.com</div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-icon">📍</span>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">
+              Iron Horse Golf Club<br />Milton, GA 30004
+            </div>
+          </div>
+        </div>
+
+        <div class="request-banner">
+          <div class="request-banner-title">Request a Proposal Online</div>
+          <div class="request-banner-url">
+            swingfactory.com/corporate-golf-entertainment
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Swing <em>Factory</em></div>
+            <p class="footer-tagline">
+              Don Peterson's home for everything golf — the flagship Miyagi For
+              Golf system, four patent-pending training inventions, and a
+              corporate program redefining hospitality events across Atlanta.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>The lineup</h4>
+            <a href="https://miyagiforgolf.com">Miyagi For Golf →</a>
+            <a href="/miyagiball">Miyagi Ball</a>
+            <a href="/golfersairplane">Golfer's Air Plane</a>
+            <a href="/golfgripshim">Golf Grip Shim</a>
+            <a href="/golferstoolbox">Golfer's Tool Box</a>
+            <a href="/golfersteebox">Golfer's Tee Box</a>
+            <a href="/golferstemplate">Golfer's Template</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>For visitors</h4>
+            <a href="/corporategolfentertainment">Corporate events</a>
+            <a href="/miyagimovement">The Movement</a>
+            <a href="/#story">About Don</a>
+            <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="tel:6789925600">(678) 992-5600</a>
+            <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
+          <div>swingfactory.com</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

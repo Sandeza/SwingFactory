@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kizamu Putting — The Kizamu Circle System</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#060344;
+  --mid:#1A3D6C;
+  --green:#63CF4A;
+  --orange:#FFA543;
+  --sky:#6EC1E4;
+  --warm:#F4F3EF;
+  --border:#E0DED8;
+  --muted:#54595F;
+  --light-muted:#7A7A7A;
+}
+body{font-family:'Inter',sans-serif;color:#333;font-size:15px;line-height:1.6;background:#fff}
+.page{max-width:960px;margin:0 auto;background:#fff}
+
+/* NAV */
+.nav{background:var(--navy);padding:13px 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{color:#fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.72);font-size:12px;text-decoration:none}
+.nav-btn{background:var(--green);color:#fff!important;padding:7px 16px;border-radius:6px;font-weight:600!important;font-size:12px!important}
+
+/* HERO */
+.hero{background:var(--navy);padding:64px 40px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'刻む';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:320px;color:rgba(255,255,255,.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;letter-spacing:-.02em;white-space:nowrap}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:72px;color:#fff;line-height:1.0;margin-bottom:6px;letter-spacing:.02em}
+.hero h1 span{color:var(--green)}
+.hero-kanji{font-size:20px;color:rgba(255,255,255,.2);margin-bottom:18px;letter-spacing:.2em}
+.hero-tagline{font-size:16px;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:42px}
+.btn-green{background:var(--green);color:#fff;padding:13px 28px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer;display:inline-block;letter-spacing:.01em}
+.btn-ghost{background:transparent;color:#fff;padding:12px 28px;border-radius:7px;font-size:14px;border:1.5px solid rgba(255,255,255,.3);text-decoration:none;display:inline-block}
+.price-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:40px;padding:10px 22px;color:#fff;font-size:13px}
+.price-pill strong{font-size:22px;font-weight:700;color:var(--green)}
+.price-pill del{color:rgba(255,255,255,.35);font-size:13px}
+
+/* PRODUCT VISUAL */
+.product-band{background:var(--mid);padding:48px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.product-visual{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
+.circle-viz{width:180px;height:180px;border-radius:50%;border:3px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;position:relative}
+.circle-viz::before{content:'';position:absolute;width:100%;height:100%;border-radius:50%;border:1.5px dashed rgba(110,193,228,.25)}
+.circle-inner{width:120px;height:120px;border-radius:50%;background:rgba(99,207,74,.08);border:2px solid rgba(99,207,74,.3);display:flex;align-items:center;justify-content:center}
+.ball-y{width:18px;height:18px;border-radius:50%;background:#FFD700;box-shadow:0 0 12px rgba(255,215,0,.7);position:absolute;bottom:28px;left:50%;transform:translateX(-50%)}
+.ball-r{width:14px;height:14px;border-radius:50%;background:#ff4444;box-shadow:0 0 10px rgba(255,68,68,.6);position:absolute;bottom:54px;left:calc(50% + 18px)}
+.circle-lbl{font-size:10px;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.08em;text-transform:uppercase}
+.product-info{}
+.product-badge{display:inline-block;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.product-info h2{font-family:'Bebas Neue',sans-serif;font-size:38px;color:#fff;line-height:1.1;margin-bottom:10px;letter-spacing:.02em}
+.product-info h2 span{color:var(--green)}
+.product-info p{font-size:13px;color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:20px}
+.includes{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.inc-row{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75)}
+.inc-row i{font-size:16px;color:var(--green);flex-shrink:0}
+
+/* HOW IT WORKS */
+.sec{padding:44px 40px}
+.sec-alt{padding:44px 40px;background:var(--warm)}
+.sec-navy{padding:44px 40px;background:var(--navy)}
+.sec-mid{padding:44px 40px;background:var(--mid)}
+.label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--light-muted);margin-bottom:10px}
+.label-light{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.38);margin-bottom:10px}
+.sec-title{font-size:26px;font-weight:700;margin-bottom:8px;color:var(--navy)}
+.sec-title-light{font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;margin-bottom:10px;letter-spacing:.02em}
+.sec-title-light span{color:var(--green)}
+.sec-sub{font-size:14px;color:var(--muted);line-height:1.75;max-width:580px;margin-bottom:28px}
+.sec-sub-light{font-size:14px;color:rgba(255,255,255,.58);line-height:1.75;max-width:580px;margin-bottom:28px}
+
+/* PRINCIPLES */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.principle{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:22px 18px}
+.p-num{font-size:9px;color:var(--orange);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.p-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:7px}
+.p-body{font-size:12px;color:rgba(255,255,255,.54);line-height:1.65}
+
+/* ZONES */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.zone{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.zone-top{height:60px;display:flex;align-items:center;justify-content:center}
+.zone-top.navy{background:var(--navy)}
+.zone-top.mid{background:var(--mid)}
+.zone-top.dark{background:#0a0a1a}
+.zone-top i{font-size:24px;color:rgba(255,255,255,.35)}
+.zone-body{padding:14px}
+.zone-num{font-size:9px;color:var(--sky);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.zone-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.zone-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* WHAT'S INCLUDED */
+.box-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px}
+.box-icon{width:40px;height:40px;background:var(--warm);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.box-icon i{font-size:20px;color:var(--mid)}
+.box-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.box-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* BALLS */
+.balls-row{display:flex;align-items:center;justify-content:center;gap:28px;margin:28px 0}
+.ball-item{text-align:center}
+.ball-dot{border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.ball-lbl{font-size:11px;color:rgba(255,255,255,.55);line-height:1.5}
+.ball-stage{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.testi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px}
+.testi-quote{font-size:13px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:12px;border-left:3px solid var(--green);padding-left:12px}
+.testi-name{font-size:11px;font-weight:700;color:var(--navy)}
+.testi-sub{font-size:11px;color:var(--light-muted)}
+
+/* DON */
+.don-grid{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:start}
+.don-photo{background:var(--mid);border-radius:10px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.3);gap:10px}
+.don-photo i{font-size:42px}
+.don-photo-lbl{font-size:11px;text-align:center;padding:0 12px}
+.don-name{font-size:20px;font-weight:700;margin-bottom:4px;color:var(--navy)}
+.don-titles{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:14px}
+.creds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cred{background:var(--warm);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--muted)}
+.quote-block{border-left:3px solid var(--green);padding-left:14px;font-size:13px;color:var(--muted);line-height:1.7;font-style:italic}
+
+/* CTA */
+.cta-band{background:var(--navy);padding:52px 40px;text-align:center}
+.cta-kizamu{font-family:'Bebas Neue',sans-serif;font-size:58px;color:#fff;letter-spacing:.04em;margin-bottom:4px}
+.cta-kizamu span{color:var(--green)}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.58);margin-bottom:28px;line-height:1.7}
+.cta-price-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.cta-price{font-size:42px;font-weight:800;color:var(--green)}
+.cta-price-note{font-size:13px;color:rgba(255,255,255,.45);line-height:1.5}
+.cta-includes{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.cta-inc{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.62)}
+.cta-inc i{font-size:14px;color:var(--green)}
+.guarantee{font-size:12px;color:rgba(255,255,255,.35);margin-top:14px}
+
+/* ECOSYSTEM */
+.eco-band{background:var(--warm);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.eco-l{font-size:13px;color:var(--muted);line-height:1.6}
+.eco-l strong{color:var(--navy)}
+.eco-links{display:flex;gap:8px;flex-wrap:wrap}
+.eco-link{background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:11px;color:var(--mid);font-weight:600;text-decoration:none}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-l{color:rgba(255,255,255,.6);font-size:12px}
+.footer-l strong{color:#fff}
+.footer-r{font-size:11px;color:rgba(255,255,255,.35)}
+.footer-r a{color:var(--sky);text-decoration:none}
+
+/* STICKY BUY */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:18px;z-index:100;flex-wrap:wrap}
+.sticky-txt{font-size:13px;color:rgba(255,255,255,.7)}
+.sticky-txt strong{color:#fff}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Kizamu <span>Putting</span></div>
+  <div class="nav-links">
+    <a href="#system">The System</a>
+    <a href="#includes">What's Included</a>
+    <a href="#don">About Don</a>
+    <a href="#order" class="nav-btn">Get Kizamu'd — $99</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Part of the Miyagi For Golf Ecosystem · Don Peterson, PGA</div>
+  <h1>Etch It <span>In.</span></h1>
+  <div class="hero-kanji">刻 む</div>
+  <p class="hero-tagline">The Kizamu Putting Method burns your stroke path into procedural memory through light, repetition, and the perfect circle. Stop aiming. Start rolling.</p>
+  <div class="hero-btns">
+    <a href="#order" class="btn-green">Get Kizamu'd — Order Now</a>
+    <a href="#system" class="btn-ghost">See how it works</a>
+  </div>
+  <div class="price-pill">
+    <strong>$99</strong>
+    <span>Includes The Kizamu Circle + LED Balls + Full Training Course</span>
+  </div>
+</section>
+
+<!-- PRODUCT BAND -->
+<section class="product-band" id="system">
+  <div class="product-visual">
+    <div class="circle-viz">
+      <div class="circle-inner">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(255,255,255,.2);letter-spacing:.1em">KZ</div>
+      </div>
+      <div class="ball-y"></div>
+      <div class="ball-r"></div>
+    </div>
+    <div class="circle-lbl">The Kizamu Circle Mat<br>with LED Training Balls</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.2);margin-top:4px">[ product photo goes here ]</div>
+  </div>
+  <div class="product-info">
+    <div class="product-badge">New · Kizamu Circle System</div>
+    <h2>Carve <span>Your Line.</span></h2>
+    <p>The Kizamu Circle is a precision black putting mat shaped as a perfect circle — because your stroke produces a path, and that path is yours. The LED balls burn that path into your visual memory with every single rep.</p>
+    <div class="includes">
+      <div class="inc-row"><i class="ti ti-circle-filled" aria-hidden="true"></i>The Kizamu Circle — black circular putting mat</div>
+      <div class="inc-row"><i class="ti ti-bulb" aria-hidden="true"></i>LED Training Balls — yellow &amp; red light pulse</div>
+      <div class="inc-row"><i class="ti ti-play" aria-hidden="true"></i>Full Kizamu Putting Method online course</div>
+      <div class="inc-row"><i class="ti ti-users" aria-hidden="true"></i>Access to The Kizamu Circle community</div>
+    </div>
+    <a href="#order" class="btn-green">Order Now — $99</a>
+  </div>
+</section>
+
+<!-- THREE PRINCIPLES -->
+<section class="sec-navy">
+  <div class="label-light">The Kizamu Philosophy</div>
+  <div class="sec-title-light">Build. Etch. <span>React.</span></div>
+  <p class="sec-sub-light">Most golfers spend their entire putting lives trying to aim. Kizamu (刻む) means to engrave, to carve — to etch into memory. The method trains your stroke path so deeply into your nervous system that aiming becomes automatic. Your only job left is to react.</p>
+  <div class="principles">
+    <div class="principle">
+      <div class="p-num">Principle 1 — Build the stroke</div>
+      <div class="p-title">The Constant Stroke</div>
+      <div class="p-body">Grip, stance, ball position, putter face — identical on every putt. This is not a technique you copy. It is your stroke, built and owned. Until it is automatic, nothing else matters.</div>
+    </div>
+    <div class="principle">
+      <div class="p-num">Principle 2 — Etch the path</div>
+      <div class="p-title">The LED Path</div>
+      <div class="p-body">The black mat and LED balls exist to burn your path into memory through repetition and light. Yellow first so your eyes see it clearly. Red so your mind learns to believe it without seeing it.</div>
+    </div>
+    <div class="principle">
+      <div class="p-num">Principle 3 — Feel the distance</div>
+      <div class="p-title">React to the Hole</div>
+      <div class="p-body">Once the stroke is built and the path is etched, the only variable left is distance. Your body self-aligns. Eyes go to the hole. Your mind has one job: feel the length. React. Trust it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MAT / THREE ZONES -->
+<section class="sec-alt" id="mat">
+  <div class="label">The Kizamu Circle</div>
+  <div class="sec-title">Why the circle. Why black.</div>
+  <p class="sec-sub">The mat is black — not as an aesthetic choice, but a training decision. Against a black surface, yellow and red LED balls produce a searing, high-contrast light pulse that the peripheral visual system cannot ignore. Every roll burns the path deeper. The mat doesn't just hold the drills. The mat is the etching system. Three zones. Three purposes.</p>
+  <div class="zones">
+    <div class="zone">
+      <div class="zone-top navy"><i class="ti ti-minus" aria-hidden="true"></i></div>
+      <div class="zone-body">
+        <div class="zone-num">Zone 1 — Straight line</div>
+        <div class="zone-name">Build &amp; Etch</div>
+        <div class="zone-desc">Spoke lines let you visually confirm your path. High-volume reps with the LED ball sear the line into visual memory. Same position, same grip, same stroke — every time.</div>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="zone-top mid"><i class="ti ti-arrows-left-right" aria-hidden="true"></i></div>
+      <div class="zone-body">
+        <div class="zone-num">Zone 2 — Arc zone</div>
+        <div class="zone-name">Trust Your Arc</div>
+        <div class="zone-desc">Train the natural arc your personal stroke produces. Not a straight line forced artificially — your actual path, owned and trusted through repetition on the circle.</div>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="zone-top dark"><i class="ti ti-target" aria-hidden="true"></i></div>
+      <div class="zone-body">
+        <div class="zone-num">Zone 3 — Distance control</div>
+        <div class="zone-name">Feel the Length</div>
+        <div class="zone-desc">With stroke and path locked in, your eyes go to the hole. Speed training with LED pulses teaches your body to feel distance instinctively — react, not calculate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S IN THE BOX -->
+<section class="sec" id="includes">
+  <div class="label">Everything in the box</div>
+  <div class="sec-title">The complete Kizamu system — $99</div>
+  <p class="sec-sub">One price. Everything you need to start etching your stroke. No upsells, no hidden course fees. The training is built in.</p>
+  <div class="box-grid">
+    <div class="box">
+      <div class="box-icon"><i class="ti ti-circle" aria-hidden="true"></i></div>
+      <div class="box-name">The Kizamu Circle</div>
+      <div class="box-desc">Circular black putting mat with three precision training zones and spoke alignment lines. Built for daily indoor use.</div>
+    </div>
+    <div class="box">
+      <div class="box-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+      <div class="box-name">LED Training Balls</div>
+      <div class="box-desc">Yellow and red LED golf balls that pulse on contact with the putter face. The light sears your stroke path into peripheral visual memory.</div>
+    </div>
+    <div class="box">
+      <div class="box-icon"><i class="ti ti-device-laptop" aria-hidden="true"></i></div>
+      <div class="box-name">Full Online Course</div>
+      <div class="box-desc">The complete Kizamu Putting Method — all three principles, all drills, sequenced in the order that builds the stroke from the ground up.</div>
+    </div>
+  </div>
+  <!-- LED BALLS VISUAL -->
+  <div style="margin-top:32px;background:var(--navy);border-radius:12px;padding:28px 32px;">
+    <div style="display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;margin-bottom:28px">
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:10px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">LED ball progression</div>
+        <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:6px">Yellow. Red. White.</div>
+        <p style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7">Yellow to see the path. Red to trust the path. White to react to the target. The progression is the etching.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+
+        <!-- BALL 1: Yellow LED (glowing) -->
+        <div class="ball-item">
+          <div class="golf-ball-yellow" id="ball-yellow"></div>
+          <div class="ball-stage" style="color:#FFD700;margin-top:10px">Stage 1</div>
+          <div class="ball-lbl">Yellow LED<br>See the path</div>
+        </div>
+
+        <div style="color:rgba(255,255,255,.2);font-size:22px">→</div>
+
+        <!-- BALL 3: Red LED (glowing) -->
+        <div class="ball-item">
+          <div class="golf-ball-red" id="ball-red"></div>
+          <div class="ball-stage" style="color:#ff6666;margin-top:10px">Stage 2</div>
+          <div class="ball-lbl">Red LED<br>Trust the path</div>
+        </div>
+
+        <div style="color:rgba(255,255,255,.2);font-size:22px">→</div>
+
+        <!-- BALL 4: White real ball (plain, no glow) -->
+        <div class="ball-item">
+          <div class="golf-ball-white" id="ball-white-2"></div>
+          <div class="ball-stage" style="color:var(--green);margin-top:10px">On Course</div>
+          <div class="ball-lbl">Real ball<br>React to target</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Practice Timer Controls -->
+    <div id="ball-controls" style="border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <button id="btn-practice" onclick="startPractice()" style="background:var(--green);color:#fff;border:none;padding:9px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.02em">▶ Start Practice</button>
+      <button id="btn-stop" onclick="stopPractice()" style="display:none;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:9px 22px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer">■ Stop</button>
+      <div id="practice-status" style="font-size:13px;color:rgba(255,255,255,.45)">Press Start Practice to activate the LED ball sequence</div>
+    </div>
+  </div>
+
+  <style>
+    /* ── GOLF BALL BASE ── */
+    .golf-ball-white, .golf-ball-yellow, .golf-ball-red {
+      width: 64px; height: 64px; border-radius: 50%;
+      position: relative; margin: 0 auto;
+      overflow: visible;
+    }
+
+    /* White ball — plain, realistic, no glow */
+    .golf-ball-white {
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e8e8e8 50%, #c8c8c8 100%);
+      box-shadow: 2px 4px 10px rgba(0,0,0,.5), inset -3px -3px 8px rgba(0,0,0,.15);
+    }
+    .golf-ball-white::before { content:''; position:absolute; inset:0; border-radius:50%;
+      background: radial-gradient(circle at 38% 28%, rgba(255,255,255,.9) 0%, transparent 45%); }
+    .golf-ball-white::after { content:''; position:absolute; inset:0; border-radius:50%;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 55% 30%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 70% 55%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 40% 65%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 65% 70%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 25% 65%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 75% 35%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 50% 75%, rgba(0,0,0,.07) 2px, transparent 3px),
+        radial-gradient(circle at 45% 20%, rgba(0,0,0,.06) 2px, transparent 3px),
+        radial-gradient(circle at 20% 45%, rgba(0,0,0,.06) 2px, transparent 3px),
+        radial-gradient(circle at 80% 50%, rgba(0,0,0,.06) 2px, transparent 3px),
+        radial-gradient(circle at 60% 45%, rgba(0,0,0,.05) 1.5px, transparent 2.5px);
+    }
+
+    /* Yellow LED ball — glowing, dimpled */
+    .golf-ball-yellow {
+      background: radial-gradient(circle at 35% 30%, #fff5a0 0%, #FFD700 45%, #b8900a 100%);
+      box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2),
+                  0 0 18px rgba(255,215,0,.7), 0 0 36px rgba(255,215,0,.4), 0 0 60px rgba(255,215,0,.2);
+    }
+    .golf-ball-yellow::before { content:''; position:absolute; inset:0; border-radius:50%;
+      background: radial-gradient(circle at 38% 28%, rgba(255,255,255,.85) 0%, transparent 45%); }
+    .golf-ball-yellow::after { content:''; position:absolute; inset:0; border-radius:50%;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 55% 30%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 70% 55%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 40% 65%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 65% 70%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 25% 65%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 75% 35%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 50% 75%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 45% 20%, rgba(0,0,0,.09) 2px, transparent 3px),
+        radial-gradient(circle at 20% 45%, rgba(0,0,0,.09) 2px, transparent 3px),
+        radial-gradient(circle at 80% 50%, rgba(0,0,0,.09) 2px, transparent 3px),
+        radial-gradient(circle at 60% 45%, rgba(0,0,0,.08) 1.5px, transparent 2.5px);
+    }
+
+    /* Red LED ball — glowing, dimpled */
+    .golf-ball-red {
+      background: radial-gradient(circle at 35% 30%, #ffaaaa 0%, #ff3333 45%, #8b0000 100%);
+      box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2),
+                  0 0 18px rgba(255,50,50,.7), 0 0 36px rgba(255,50,50,.4), 0 0 60px rgba(255,50,50,.2);
+    }
+    .golf-ball-red::before { content:''; position:absolute; inset:0; border-radius:50%;
+      background: radial-gradient(circle at 38% 28%, rgba(255,255,255,.8) 0%, transparent 45%); }
+    .golf-ball-red::after { content:''; position:absolute; inset:0; border-radius:50%;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(0,0,0,.15) 2px, transparent 3px),
+        radial-gradient(circle at 55% 30%, rgba(0,0,0,.15) 2px, transparent 3px),
+        radial-gradient(circle at 70% 55%, rgba(0,0,0,.15) 2px, transparent 3px),
+        radial-gradient(circle at 40% 65%, rgba(0,0,0,.15) 2px, transparent 3px),
+        radial-gradient(circle at 65% 70%, rgba(0,0,0,.15) 2px, transparent 3px),
+        radial-gradient(circle at 25% 65%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 75% 35%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 50% 75%, rgba(0,0,0,.12) 2px, transparent 3px),
+        radial-gradient(circle at 45% 20%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 20% 45%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 80% 50%, rgba(0,0,0,.10) 2px, transparent 3px),
+        radial-gradient(circle at 60% 45%, rgba(0,0,0,.08) 1.5px, transparent 2.5px);
+    }
+
+    /* Pulse animation for LED balls */
+    @keyframes pulseYellow {
+      0%,100% { box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2), 0 0 18px rgba(255,215,0,.7), 0 0 36px rgba(255,215,0,.4), 0 0 60px rgba(255,215,0,.2); }
+      50%      { box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2), 0 0 30px rgba(255,215,0,1),   0 0 60px rgba(255,215,0,.7), 0 0 90px rgba(255,215,0,.4); }
+    }
+    @keyframes pulseRed {
+      0%,100% { box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2), 0 0 18px rgba(255,50,50,.7), 0 0 36px rgba(255,50,50,.4), 0 0 60px rgba(255,50,50,.2); }
+      50%      { box-shadow: 2px 4px 10px rgba(0,0,0,.4), inset -3px -3px 8px rgba(0,0,0,.2), 0 0 30px rgba(255,50,50,1),  0 0 60px rgba(255,50,50,.7), 0 0 90px rgba(255,50,50,.4); }
+    }
+
+    .golf-ball-yellow.pulsing { animation: pulseYellow 0.8s ease-in-out infinite; }
+    .golf-ball-red.pulsing    { animation: pulseRed 0.8s ease-in-out infinite; }
+  </style>
+
+  <script>
+    var practiceTimer = null;
+    var timeoutTimer = null;
+    var practiceActive = false;
+
+    function beep(freq, dur, vol) {
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(vol || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.15));
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + (dur || 0.15));
+      } catch(e) {}
+    }
+
+    function setStatus(msg, color) {
+      var el = document.getElementById('practice-status');
+      el.textContent = msg;
+      el.style.color = color || 'rgba(255,255,255,.45)';
+    }
+
+    function stopPractice() {
+      practiceActive = false;
+      clearInterval(practiceTimer);
+      clearTimeout(timeoutTimer);
+      document.getElementById('ball-yellow').classList.remove('pulsing');
+      document.getElementById('ball-red').classList.remove('pulsing');
+      document.getElementById('btn-practice').style.display = 'inline-block';
+      document.getElementById('btn-stop').style.display = 'none';
+      setStatus('Practice ended. Press Start Practice to begin again.');
+    }
+
+    function startPractice() {
+      practiceActive = true;
+      document.getElementById('btn-practice').style.display = 'none';
+      document.getElementById('btn-stop').style.display = 'inline-block';
+
+      var sequence = [
+        { ball: 'ball-yellow', label: 'See the path — yellow LED ball is active', color: '#FFD700', beepF: 660, beepD: 0.18 },
+        { ball: 'ball-red',    label: 'Trust the path — red LED ball is active',  color: '#ff6666', beepF: 440, beepD: 0.18 },
+        { ball: null,          label: 'React to the target — real white ball.',   color: 'rgba(255,255,255,.7)', beepF: 880, beepD: 0.1 },
+      ];
+
+      var idx = 0;
+
+      function runStep() {
+        if (!practiceActive) return;
+
+        // Clear all pulsing
+        document.getElementById('ball-yellow').classList.remove('pulsing');
+        document.getElementById('ball-red').classList.remove('pulsing');
+
+        var step = sequence[idx % sequence.length];
+        if (step.ball) {
+          document.getElementById(step.ball).classList.add('pulsing');
+        }
+        setStatus(step.label, step.color);
+        beep(step.beepF, step.beepD, 0.25);
+
+        idx++;
+      }
+
+      runStep();
+      practiceTimer = setInterval(runStep, 3000);
+
+      // Auto-timeout after 3 minutes
+      timeoutTimer = setTimeout(function() {
+        stopPractice();
+        setStatus('Practice session complete (3 min). Great work! ✓', '#63CF4A');
+        beep(523, 0.15, 0.3);
+        setTimeout(function(){ beep(659, 0.15, 0.3); }, 180);
+        setTimeout(function(){ beep(784, 0.25, 0.3); }, 360);
+      }, 180000);
+    }
+  </script>
+</section>
+
+<!-- THE KIZAMU ROLLERS — COMMUNITY -->
+<section class="sec-mid">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center">
+    <div>
+      <div class="label-light">Community</div>
+      <div class="sec-title-light">The Kizamu <span>Circle.</span></div>
+      <p class="sec-sub-light">When you order, you join the Kizamu Circle — a community of golfers who've committed to etching their stroke. Share reps, track progress, get coached. Get Kizamu'd, then help others do the same.</p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:24px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)"><i class="ti ti-check" style="font-size:15px;color:var(--green)" aria-hidden="true"></i>Access to the Kizamu Rollers community</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)"><i class="ti ti-check" style="font-size:15px;color:var(--green)" aria-hidden="true"></i>Drill-of-the-week from Don Peterson</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)"><i class="ti ti-check" style="font-size:15px;color:var(--green)" aria-hidden="true"></i>Putting tips via the Miyagi For Golf ecosystem</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)"><i class="ti ti-check" style="font-size:15px;color:var(--green)" aria-hidden="true"></i>Part of the Swing Factory training family</div>
+      </div>
+      <a href="#order" class="btn-green">Get Kizamu'd — $99</a>
+    </div>
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:24px;text-align:center">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(255,255,255,.1);letter-spacing:.05em;margin-bottom:8px">刻む</div>
+      <div style="font-size:28px;font-weight:800;color:var(--green);margin-bottom:4px">Kizamu Rollers</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px">Those who've etched it in</div>
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:#fff">∞</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em">Putts practiced</div></div>
+        <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:#fff">3</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em">Principles</div></div>
+        <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:#fff">1</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em">Circle</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec-alt">
+  <div class="label">What Kizamu Rollers are saying</div>
+  <div class="sec-title">Once you Kizamu, you never guess again.</div>
+  <div style="margin-bottom:24px"></div>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="testi-quote">"I've tried every putting aid out there. The Circle is the first one that actually changed how I feel over the ball. I stopped aiming and started trusting."</div>
+      <div class="testi-name">Mark T.</div>
+      <div class="testi-sub">12 handicap, Atlanta, GA</div>
+    </div>
+    <div class="testi">
+      <div class="testi-quote">"The LED ball drills are something else. After two weeks on the Circle, my stroke path was locked. The red ball stage is where it clicks."</div>
+      <div class="testi-name">Susan R.</div>
+      <div class="testi-sub">Weekend golfer, Roswell, GA</div>
+    </div>
+    <div class="testi">
+      <div class="testi-quote">"Don's Miyagi method already changed my full swing. The Kizamu system did the same thing for my putting. Built in three stages, just like the swing."</div>
+      <div class="testi-name">James K.</div>
+      <div class="testi-sub">Miyagi For Golf student</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DON -->
+<section class="sec" id="don">
+  <div class="label">The instructor behind Kizamu</div>
+  <div class="don-grid">
+    <div class="don-photo"><i class="ti ti-user" aria-hidden="true"></i><div class="don-photo-lbl">Don's photo goes here</div></div>
+    <div>
+      <div class="don-name">Don Peterson, PGA</div>
+      <div class="don-titles">Director, Iron Horse Golf Academy · Featured Pro, Hotel at Avalon, Alpharetta GA<br>Author · Inventor · Golf Range Magazine Top 50 Instructor (3×)</div>
+      <div class="creds">
+        <span class="cred">PGA Top 50 Instructor</span>
+        <span class="cred">100,000+ lessons</span>
+        <span class="cred">40+ years teaching</span>
+        <span class="cred">Golf Range Magazine</span>
+        <span class="cred">Creator, Miyagi For Golf</span>
+      </div>
+      <div class="quote-block">"The Kizamu method is built on the same principle as everything I teach — control the environment first, eliminate negative feedback, let the body learn correctly. The Circle and the LED balls create an environment where your stroke path gets carved in. Once it's etched, it's yours forever."</div>
+      <div style="margin-top:14px;font-size:12px;color:var(--light-muted)">Notable students &amp; clients</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">
+        <span class="cred">Todd Hamilton — 2004 Open Champion</span>
+        <span class="cred">Jeff Foxworthy</span>
+        <span class="cred">Brett Favre</span>
+        <span class="cred">Anheuser-Busch</span>
+        <span class="cred">AT&amp;T</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CTA / ORDER -->
+<section class="cta-band" id="order">
+  <div class="cta-kizamu">Get <span>Kizamu'd.</span></div>
+  <p class="cta-sub">One system. One price. Your stroke, etched in forever.<br>Join the Kizamu Rollers today.</p>
+  <div class="cta-price-row">
+    <div class="cta-price">$99</div>
+    <div class="cta-price-note">One-time purchase<br>Everything included</div>
+  </div>
+  <div class="cta-includes">
+    <div class="cta-inc"><i class="ti ti-circle" aria-hidden="true"></i>The Kizamu Circle mat</div>
+    <div class="cta-inc"><i class="ti ti-bulb" aria-hidden="true"></i>LED Training Balls</div>
+    <div class="cta-inc"><i class="ti ti-device-laptop" aria-hidden="true"></i>Full online course</div>
+    <div class="cta-inc"><i class="ti ti-users" aria-hidden="true"></i>Kizamu Circle community</div>
+  </div>
+  <a href="#" class="btn-green" style="font-size:16px;padding:16px 42px;letter-spacing:.02em">Order Now — $99 →</a>
+  <p class="guarantee"><i class="ti ti-shield-check" style="vertical-align:-2px" aria-hidden="true"></i> 30-day satisfaction guarantee · Ships from Roswell, GA · Part of the Miyagi For Golf ecosystem</p>
+</section>
+
+<!-- ECOSYSTEM BAND -->
+<section class="eco-band">
+  <div class="eco-l"><strong>Part of the Miyagi For Golf training ecosystem</strong><br>Kizamu Putting is one piece of Don Peterson's complete golf training system.</div>
+  <div class="eco-links">
+    <a href="https://miyagiforgolf.com" class="eco-link">miyagiforgolf.com ↗</a>
+    <a href="https://swingfactory.com" class="eco-link">swingfactory.com ↗</a>
+    <a href="https://miyagiball.com" class="eco-link">miyagiball.com ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-l"><strong>Kizamu Putting</strong> · kizamuputting.com · Roswell, GA · (678) 992-5600</div>
+  <div class="footer-r">© 2026 Miyagi For Golf Holdings, LLC · <a href="https://swingfactory.com/privacy-policy/">Privacy</a> · <a href="https://swingfactory.com/terms-of-service/">Terms</a></div>
+</footer>
+
+</div>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta">
+  <span class="sticky-txt"><strong>The Kizamu Circle System</strong> — Mat + LED Balls + Full Course</span>
+  <a href="#order" class="btn-green" style="font-size:13px;padding:9px 20px">Get Kizamu'd — $99</a>
+</div>
+
+</body>
+</html>

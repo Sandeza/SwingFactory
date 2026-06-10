@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miyagi For Golf Movement — Stop Practicing Failure</title>
+    <meta
+      name="description"
+      content="40 years. 100,000 lessons. Golf isn't hard — the way we teach it is. Join the Miyagi For Golf movement. Drop your email and 3 golf friends. Your name on the Founding Believers banner — forever."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #060344;
+        --mid-navy: #1a3d6c;
+        --accent-blue: #405482;
+        --light-blue: #6ec1e4;
+        --green: #63cf4a;
+        --green-2: #61ce70;
+        --orange: #ffa543;
+        --red: #ff3535;
+        --text-dark: #54595f;
+        --text-gray: #7a7a7a;
+        --surface: #f4f3ef;
+        --border: #e0ded8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        color: var(--text-dark);
+        background: var(--navy);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ============ NAV ============ */
+      .nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        padding: 24px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-brand {
+        color: white;
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .nav-brand span {
+        color: var(--orange);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .nav-links a:hover {
+        color: var(--orange);
+      }
+
+      /* ============ HERO ============ */
+      .hero {
+        background: var(--navy);
+        color: white;
+        min-height: 100vh;
+        padding: 120px 48px 80px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 165, 67, 0.08),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -300px;
+        left: -200px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(
+          circle,
+          rgba(99, 207, 74, 0.06),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--orange);
+        font-weight: 600;
+        margin-bottom: 32px;
+        padding: 8px 18px;
+        border: 1px solid rgba(255, 165, 67, 0.4);
+        border-radius: 100px;
+        background: rgba(255, 165, 67, 0.08);
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.3);
+        }
+      }
+      .hero h1 {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: clamp(2.8rem, 6.5vw, 6rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: white;
+        margin-bottom: 32px;
+        max-width: 950px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--orange);
+        font-weight: 600;
+      }
+      .hero h1 .strike {
+        text-decoration: line-through;
+        text-decoration-color: var(--red);
+        text-decoration-thickness: 4px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .hero-sub {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 700px;
+        line-height: 1.5;
+        margin-bottom: 48px;
+        font-weight: 400;
+      }
+      .hero-sub strong {
+        color: white;
+        font-weight: 600;
+      }
+      .hero-cta-row {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--orange);
+        color: black;
+        padding: 20px 36px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        transition: all 0.2s;
+        border: 2px solid var(--orange);
+      }
+      .btn-primary:hover {
+        background: white;
+        border-color: white;
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        padding: 18px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+      .hero-counter {
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .counter-num {
+        font-family: "Fraunces", serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--green);
+        letter-spacing: -0.02em;
+      }
+      .counter-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      /* ============ DON CREDIBILITY STRIP ============ */
+      .credibility {
+        background: white;
+        padding: 60px 48px;
+        border-top: 4px solid var(--orange);
+      }
+      .credibility-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+      }
+      .cred-stat {
+        text-align: center;
+      }
+      .cred-num {
+        font-family: "Fraunces", serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+      }
+      .cred-num span {
+        color: var(--orange);
+      }
+      .cred-label {
+        font-size: 0.8rem;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+      }
+
+      /* ============ MANIFESTO ============ */
+      .manifesto {
+        background: var(--surface);
+        padding: 120px 48px;
+      }
+      .manifesto-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .section-eyebrow {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+      .manifesto h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 40px;
+      }
+      .manifesto h2 em {
+        font-style: italic;
+        color: var(--orange);
+      }
+      .manifesto-body {
+        font-size: 1.15rem;
+        line-height: 1.75;
+        color: var(--text-dark);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .manifesto-body p {
+        margin-bottom: 20px;
+      }
+      .manifesto-body .punch {
+        font-family: "Fraunces", serif;
+        font-size: 1.5rem;
+        color: var(--navy);
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 36px 0;
+      }
+
+      /* ============ FOUR INNOVATIONS ============ */
+      .innovations {
+        background: var(--navy);
+        color: white;
+        padding: 120px 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .innovations::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(64, 84, 130, 0.3),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .innovations-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .innovations-header {
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .innovations h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+        color: white;
+      }
+      .innovations h2 em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .innovations-sub {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .innov-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .innov-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 40px 36px;
+        border-radius: 8px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .innov-card:hover {
+        border-color: var(--orange);
+        transform: translateY(-4px);
+      }
+      .innov-num {
+        font-family: "Fraunces", serif;
+        font-size: 0.9rem;
+        color: var(--orange);
+        letter-spacing: 0.2em;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .patent-pill {
+        display: inline-block;
+        font-family: "Inter", sans-serif;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        background: rgba(255, 165, 67, 0.15);
+        color: var(--orange);
+        padding: 4px 10px;
+        border-radius: 100px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 165, 67, 0.3);
+      }
+      .innov-card h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 14px;
+        letter-spacing: -0.01em;
+      }
+      .innov-card p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        font-size: 0.98rem;
+      }
+      .innov-silhouette {
+        margin-top: 24px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--orange), transparent);
+        border-radius: 2px;
+      }
+
+      /* ============ THE BANNER ============ */
+      .banner-section {
+        background: linear-gradient(
+          135deg,
+          var(--mid-navy),
+          var(--accent-blue)
+        );
+        color: white;
+        padding: 120px 48px;
+        text-align: center;
+      }
+      .banner-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .banner-section h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+        color: white;
+      }
+      .banner-section h2 em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .banner-section .lead {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 60px;
+        line-height: 1.6;
+      }
+      .banner-display {
+        background: white;
+        color: var(--navy);
+        padding: 50px 40px;
+        border-radius: 12px;
+        margin: 50px 0;
+        position: relative;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      }
+      .banner-display::before {
+        content: "THE FOUNDING BELIEVERS BANNER";
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--orange);
+        color: var(--navy);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 100px;
+      }
+      .banner-display-inner {
+        columns: 3;
+        column-gap: 24px;
+        text-align: left;
+        font-family: "Fraunces", serif;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text-dark);
+      }
+      .banner-display-inner span {
+        display: block;
+        break-inside: avoid;
+      }
+      .banner-display-inner span.user {
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .banner-mechanic {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 60px;
+      }
+      .mech-step {
+        text-align: center;
+      }
+      .mech-num {
+        font-family: "Fraunces", serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--orange);
+        line-height: 1;
+        margin-bottom: 16px;
+      }
+      .mech-title {
+        font-family: "Fraunces", serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 8px;
+      }
+      .mech-desc {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      /* ============ EMAIL CAPTURE ============ */
+      .capture {
+        background: var(--surface);
+        padding: 120px 48px;
+      }
+      .capture-inner {
+        max-width: 700px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .capture h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+      }
+      .capture h2 em {
+        color: var(--orange);
+        font-style: italic;
+      }
+      .capture-sub {
+        font-size: 1.15rem;
+        color: var(--text-dark);
+        margin-bottom: 48px;
+        line-height: 1.6;
+      }
+      .form-card {
+        background: white;
+        padding: 48px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 60px rgba(6, 3, 68, 0.08);
+        text-align: left;
+      }
+      .form-group {
+        margin-bottom: 24px;
+      }
+      .form-label {
+        display: block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .form-label .req {
+        color: var(--red);
+      }
+      .form-input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid var(--border);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: "Inter", sans-serif;
+        color: var(--text-dark);
+        background: white;
+        transition: border-color 0.2s;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--orange);
+      }
+      .form-helper {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+      .friend-row {
+        margin-bottom: 12px;
+      }
+      .form-submit {
+        width: 100%;
+        background: var(--orange);
+        color: var(--navy);
+        border: none;
+        padding: 22px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      .form-submit:hover {
+        background: var(--navy);
+        color: white;
+      }
+      .form-fineprint {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.85rem;
+        color: var(--text-gray);
+      }
+      .success-msg {
+        display: none;
+        text-align: center;
+        padding: 60px 40px;
+      }
+      .success-msg h3 {
+        font-family: "Fraunces", serif;
+        font-size: 2rem;
+        color: var(--navy);
+        margin-bottom: 16px;
+      }
+      .success-msg p {
+        color: var(--text-dark);
+        font-size: 1.1rem;
+      }
+
+      /* ============ FINAL CTA / FOOTER ============ */
+      .final-cta {
+        background: var(--navy);
+        color: white;
+        padding: 100px 48px 60px;
+        text-align: center;
+      }
+      .final-cta-inner {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .final-cta .punch {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 600;
+        color: var(--orange);
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .final-cta .closer {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        color: white;
+        line-height: 1.1;
+        margin-bottom: 50px;
+      }
+      .footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 60px;
+        padding-top: 40px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a:hover {
+        color: var(--orange);
+      }
+
+      /* ============ MOBILE ============ */
+      @media (max-width: 768px) {
+        .nav {
+          padding: 20px 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 100px 24px 60px;
+          min-height: auto;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .credibility {
+          padding: 40px 24px;
+        }
+        .credibility-inner {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+        .manifesto,
+        .innovations,
+        .banner-section,
+        .capture,
+        .final-cta {
+          padding: 70px 24px;
+        }
+        .innov-grid {
+          grid-template-columns: 1fr;
+        }
+        .banner-display {
+          padding: 40px 24px;
+        }
+        .banner-display-inner {
+          columns: 2;
+          column-gap: 16px;
+          font-size: 0.85rem;
+        }
+        .banner-mechanic {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .form-card {
+          padding: 32px 24px;
+        }
+        .hero-cta-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-primary,
+        .btn-secondary {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ NAV ============ -->
+    <nav class="nav">
+      <div class="nav-brand">Miyagi For Golf<span> · </span>The Movement</div>
+      <div class="nav-links">
+        <a href="#manifesto">Why now</a>
+        <a href="#innovations">Innovations</a>
+        <a href="#join">Join</a>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span class="live-dot"></span>
+          The movement is live
+        </div>
+
+        <h1>
+          Golf <span class="strike">isn't</span> hard.<br />The way we
+          <em>teach it</em> is.
+        </h1>
+
+        <p class="hero-sub">
+          <strong>40 years. 100,000 lessons.</strong> One Open Champion. A PGA
+          Tour winner or two. After all of that, here's what I've figured out:
+          the learning environment has been broken since day one. We're about to
+          fix it.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#join" class="btn-primary">Join the movement →</a>
+          <a href="#manifesto" class="btn-secondary">Read why ↓</a>
+        </div>
+
+        <div class="hero-counter">
+          <div>
+            <div class="counter-num" id="counter">1,247</div>
+          </div>
+          <div class="counter-label">
+            Founding Believers<br />signed on so far
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CREDIBILITY ============ -->
+    <section class="credibility">
+      <div class="credibility-inner">
+        <div class="cred-stat">
+          <div class="cred-num">40<span>+</span></div>
+          <div class="cred-label">Years teaching</div>
+        </div>
+        <div class="cred-stat">
+          <div class="cred-num">100K<span>+</span></div>
+          <div class="cred-label">Lessons given</div>
+        </div>
+        <div class="cred-stat">
+          <div class="cred-num">PGA <span>50</span></div>
+          <div class="cred-label">Top instructor</div>
+        </div>
+        <div class="cred-stat">
+          <div class="cred-num">1<span>×</span></div>
+          <div class="cred-label">Open Champion coached</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="manifesto" id="manifesto">
+      <div class="manifesto-inner">
+        <div class="section-eyebrow">The Manifesto</div>
+        <h2>Stop <em>practicing failure</em>.</h2>
+        <div class="manifesto-body">
+          <p>
+            After 40 years and 100,000 golf lessons, I can tell you the single
+            biggest reason most people never learn to play well:
+          </p>
+          <p class="punch">
+            The learning environment has been broken since day one.
+          </p>
+          <p>
+            We put beginners on a range, hand them a driver, and point at a
+            target 200 yards away. Everything about that is wrong.
+          </p>
+          <p>
+            Gymnastics figured out errorless learning decades ago. Tennis built
+            it into how juniors are taught. Golf never did. We kept handing the
+            hardest club to the least-prepared player and called it a lesson.
+          </p>
+          <p class="punch">Until now.</p>
+          <p>
+            Four patent-pending innovations. A full teaching method that finally
+            gives golfers the environment they deserve. Motion before tool. Tool
+            before target. Form first — everything else follows.
+          </p>
+          <p>
+            This is the Miyagi For Golf movement. And it's already underway.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOUR INNOVATIONS ============ -->
+    <section class="innovations" id="innovations">
+      <div class="innovations-inner">
+        <div class="innovations-header">
+          <div class="section-eyebrow">Four Innovations</div>
+          <h2>
+            Built on 100,000 lessons.<br />Designed to <em>break the loop</em>.
+          </h2>
+          <p class="innovations-sub">
+            A three-ball training system no golfer has ever seen. An inflatable
+            swing path. A grip device that ends the #1 fault in the game. And
+            the full method — online, in an app.
+          </p>
+        </div>
+
+        <div class="innov-grid">
+          <div class="innov-card">
+            <div class="innov-num">
+              01 <span class="patent-pill">Patent Pending</span>
+            </div>
+            <h3>The Miyagi Ball</h3>
+            <p>
+              A three-ball training system no golfer has ever seen — built to
+              remove the negative feedback loops that cripple new players.
+              Grooves the correct sequence from the very first swing.
+            </p>
+            <div class="innov-silhouette"></div>
+          </div>
+
+          <div class="innov-card">
+            <div class="innov-num">
+              02 <span class="patent-pill">Patent Pending</span>
+            </div>
+            <h3>The Golfer's Air Plane</h3>
+            <p>
+              The world's first inflatable swing plane trainer. Electric pump
+              included — ready in seconds. No assembly. No frustration. Just the
+              right swing, from the very first rep.
+            </p>
+            <div class="innov-silhouette"></div>
+          </div>
+
+          <div class="innov-card">
+            <div class="innov-num">
+              03 <span class="patent-pill">Patent Pending</span>
+            </div>
+            <h3>The Grip Shim</h3>
+            <p>
+              A grip device that ends the #1 fault in the game. One small piece
+              of equipment that retrains your hands without you having to think
+              about them.
+            </p>
+            <div class="innov-silhouette"></div>
+          </div>
+
+          <div class="innov-card">
+            <div class="innov-num">
+              04 <span class="patent-pill">The Method</span>
+            </div>
+            <h3>Online Training + App</h3>
+            <p>
+              The complete Miyagi For Golf method — every drill, every
+              progression, every coaching cue. Available wherever you train,
+              with a coached path from first swing to confident play.
+            </p>
+            <div class="innov-silhouette"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE BANNER ============ -->
+    <section class="banner-section">
+      <div class="banner-inner">
+        <div class="section-eyebrow" style="color: var(--orange)">
+          The Founding Believers
+        </div>
+        <h2>Your name on <em>the banner</em>.<br />Forever.</h2>
+        <p class="lead">
+          When the Miyagi For Golf movement launches, the names of every
+          Founding Believer will hang on the banner — at the academy, in the
+          app, on the site. You were here first. That doesn't get taken away.
+        </p>
+
+        <div class="banner-display">
+          <div class="banner-display-inner">
+            <span>Don P.</span>
+            <span>Sarah K.</span>
+            <span>Marcus T.</span>
+            <span>Jennifer L.</span>
+            <span>David R.</span>
+            <span>Maria C.</span>
+            <span>Tom B.</span>
+            <span>Lisa M.</span>
+            <span>James H.</span>
+            <span>Carol W.</span>
+            <span>Brian S.</span>
+            <span>Patricia G.</span>
+            <span>Michael F.</span>
+            <span>Linda E.</span>
+            <span>Robert N.</span>
+            <span>Karen O.</span>
+            <span>William J.</span>
+            <span>Nancy A.</span>
+            <span>Charles V.</span>
+            <span>Helen Y.</span>
+            <span class="user">Your name here</span>
+            <span>+ 1,226 more</span>
+          </div>
+        </div>
+
+        <div class="banner-mechanic">
+          <div class="mech-step">
+            <div class="mech-num">01</div>
+            <div class="mech-title">Drop your email</div>
+            <div class="mech-desc">
+              One email. That's the whole ask. We'll keep you in the loop as the
+              movement unfolds.
+            </div>
+          </div>
+          <div class="mech-step">
+            <div class="mech-num">02</div>
+            <div class="mech-title">Bring 3 friends</div>
+            <div class="mech-desc">
+              Movements need movement. Tell us 3 golf friends who should hear
+              about this — they get the same Founding Believer status.
+            </div>
+          </div>
+          <div class="mech-step">
+            <div class="mech-num">03</div>
+            <div class="mech-title">Stay forever</div>
+            <div class="mech-desc">
+              Your name goes on the banner. First access to every product.
+              Pricing locked in for Founders only.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EMAIL CAPTURE ============ -->
+    <section class="capture" id="join">
+      <div class="capture-inner">
+        <div class="section-eyebrow">Join Now · It's Free</div>
+        <h2>Become a <em>Founding Believer</em>.</h2>
+        <p class="capture-sub">
+          Drop your email and 3 golf friends. Your name on the banner — forever.
+        </p>
+
+        <form class="form-card" id="joinForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="yourName"
+              >Your name <span class="req">*</span></label
+            >
+            <input
+              type="text"
+              id="yourName"
+              class="form-input"
+              placeholder="First and last name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="yourEmail"
+              >Your email <span class="req">*</span></label
+            >
+            <input
+              type="email"
+              id="yourEmail"
+              class="form-input"
+              placeholder="you@example.com"
+              required
+            />
+            <div class="form-helper">
+              We'll only email you about the movement. No spam, ever.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >Your 3 golf friends <span class="req">*</span></label
+            >
+            <div class="friend-row">
+              <input
+                type="email"
+                id="friend1"
+                class="form-input"
+                placeholder="Friend #1 — email address"
+                required
+              />
+            </div>
+            <div class="friend-row">
+              <input
+                type="email"
+                id="friend2"
+                class="form-input"
+                placeholder="Friend #2 — email address"
+                required
+              />
+            </div>
+            <div class="friend-row">
+              <input
+                type="email"
+                id="friend3"
+                class="form-input"
+                placeholder="Friend #3 — email address"
+                required
+              />
+            </div>
+            <div class="form-helper">
+              Movements need movement. Bring three golfers who deserve to learn
+              the right way. They'll get Founding Believer status too.
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit">
+            Put my name on the banner →
+          </button>
+          <p class="form-fineprint">
+            By joining, you agree to receive updates about the Miyagi For Golf
+            movement. Unsubscribe any time.
+          </p>
+        </form>
+
+        <div class="success-msg" id="successMsg">
+          <h3>You're in.</h3>
+          <p>
+            Your name is on the banner. We'll be in touch soon — and so will
+            your three friends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final-cta">
+      <div class="final-cta-inner">
+        <div class="punch">"Stop practicing failure."</div>
+        <div class="closer">
+          Join the movement that's fixing how golf gets taught.
+        </div>
+
+        <div class="footer">
+          <div class="footer-links">
+            <a href="https://miyagiforgolf.com">miyagiforgolf.com</a>
+            <a href="https://swingfactory.com">swingfactory.com</a>
+            <a href="#join">Join the movement</a>
+          </div>
+          <div>© Don Peterson · Miyagi For Golf · The movement is live.</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Animated counter
+      const counter = document.getElementById("counter");
+      const target = 1247;
+      let current = 1100;
+      const tick = () => {
+        if (current < target) {
+          current += 3;
+          counter.textContent = current.toLocaleString();
+          requestAnimationFrame(tick);
+        } else {
+          counter.textContent = target.toLocaleString();
+        }
+      };
+      setTimeout(tick, 500);
+
+      // Form handler
+      function handleSubmit(e) {
+        e.preventDefault();
+        const form = document.getElementById("joinForm");
+        const success = document.getElementById("successMsg");
+        form.style.display = "none";
+        success.style.display = "block";
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    </script>
+  </body>
+</html>

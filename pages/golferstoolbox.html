@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Golfer's Toolbox — Every Miyagi Method Tool in One Box</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #060344;
+        --mid-navy: #1a3d6c;
+        --accent-blue: #405482;
+        --light-blue: #6ec1e4;
+        --green: #63cf4a;
+        --green-dark: #4fa838;
+        --gold: #ffa543;
+        --red: #ff3535;
+        --text-dark: #54595f;
+        --text-gray: #7a7a7a;
+        --surface: #f4f3ef;
+        --border: #e0ded8;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--navy);
+        background: var(--white);
+        line-height: 1.6;
+        font-size: 16px;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ━━━━━━━━ ANNOUNCEMENT BAR ━━━━━━━━ */
+      .announce {
+        background: var(--navy);
+        color: var(--white);
+        padding: 10px 24px;
+        text-align: center;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .announce strong {
+        color: var(--gold);
+      }
+
+      /* ━━━━━━━━ NAV ━━━━━━━━ */
+      nav {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 18px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 24px;
+        letter-spacing: 2px;
+        color: var(--navy);
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--navy);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .nav-cta {
+        background: var(--green);
+        color: var(--white);
+        padding: 10px 22px;
+        border-radius: 4px;
+        font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        .nav-links li:not(:last-child) {
+          display: none;
+        }
+      }
+
+      /* ━━━━━━━━ HERO ━━━━━━━━ */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--mid-navy) 100%
+        );
+        color: var(--white);
+        padding: 80px 0 100px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(110, 193, 228, 0.15) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -150px;
+        left: -100px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(99, 207, 74, 0.12) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 18px;
+        display: inline-block;
+        padding: 6px 14px;
+        background: rgba(255, 165, 67, 0.12);
+        border: 1px solid rgba(255, 165, 67, 0.3);
+        border-radius: 2px;
+      }
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(44px, 6vw, 76px);
+        line-height: 0.95;
+        letter-spacing: 1px;
+        margin-bottom: 24px;
+      }
+      .hero h1 .accent {
+        color: var(--gold);
+      }
+      .hero-sub {
+        font-size: 18px;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 32px;
+        max-width: 540px;
+        line-height: 1.6;
+      }
+      .hero-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .hero-price {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 56px;
+        color: var(--green);
+        line-height: 1;
+        letter-spacing: 1px;
+      }
+      .hero-price-label {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .hero-cta-row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 16px 32px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .btn-primary {
+        background: var(--green);
+        color: var(--white);
+      }
+      .btn-primary:hover {
+        background: var(--green-dark);
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Hero box visual */
+      .hero-box {
+        position: relative;
+        aspect-ratio: 1;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--mid-navy)
+        );
+        border-radius: 8px;
+        border: 2px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.4),
+          inset 0 0 60px rgba(255, 255, 255, 0.05);
+      }
+      .hero-box-content {
+        text-align: center;
+        padding: 40px;
+      }
+      .hero-box-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+      }
+      .hero-box-text {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        letter-spacing: 2px;
+        color: var(--white);
+        line-height: 1;
+      }
+      .hero-box-stamp {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        background: var(--gold);
+        color: var(--navy);
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        padding: 6px 12px;
+        text-transform: uppercase;
+        transform: rotate(8deg);
+      }
+      /* PLACEHOLDER NOTE: Replace .hero-box with actual product photo when available */
+
+      /* ━━━━━━━━ BENEFITS STRIP ━━━━━━━━ */
+      .benefits {
+        background: var(--surface);
+        padding: 28px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        text-align: center;
+      }
+      @media (max-width: 768px) {
+        .benefits-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .benefit-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .benefit-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 38px;
+        color: var(--green);
+        line-height: 1;
+      }
+      .benefit-label {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-gray);
+      }
+
+      /* ━━━━━━━━ SECTIONS ━━━━━━━━ */
+      section {
+        padding: 100px 0;
+      }
+      .section-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+        display: block;
+      }
+      .section-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(36px, 5vw, 56px);
+        line-height: 1;
+        letter-spacing: 1px;
+        color: var(--navy);
+        margin-bottom: 20px;
+        max-width: 800px;
+      }
+      .section-lead {
+        font-size: 18px;
+        color: var(--text-dark);
+        max-width: 720px;
+        line-height: 1.7;
+        margin-bottom: 60px;
+      }
+
+      /* ━━━━━━━━ THE PROBLEM ━━━━━━━━ */
+      .problem {
+        background: var(--white);
+      }
+      .problem-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .problem-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .problem-text {
+        font-size: 17px;
+        color: var(--text-dark);
+        line-height: 1.8;
+      }
+      .problem-text p {
+        margin-bottom: 20px;
+      }
+      .problem-text strong {
+        color: var(--navy);
+      }
+      .quote-card {
+        background: linear-gradient(135deg, var(--navy), var(--mid-navy));
+        color: var(--white);
+        padding: 40px;
+        border-radius: 8px;
+        border-left: 6px solid var(--gold);
+        position: relative;
+      }
+      .quote-mark {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 80px;
+        color: var(--gold);
+        line-height: 0.5;
+        margin-bottom: 10px;
+      }
+      .quote-text {
+        font-size: 22px;
+        font-weight: 300;
+        font-style: italic;
+        margin-bottom: 24px;
+        line-height: 1.4;
+      }
+      .quote-attr {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      /* ━━━━━━━━ WHAT'S INSIDE ━━━━━━━━ */
+      .inside {
+        background: var(--surface);
+      }
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 900px) {
+        .tools-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .tools-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tool-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 28px 24px;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .tool-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--green);
+        transform: translateX(-4px);
+        transition: transform 0.2s;
+      }
+      .tool-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(6, 3, 68, 0.08);
+      }
+      .tool-card:hover::before {
+        transform: translateX(0);
+      }
+      .tool-num {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+      .tool-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: var(--navy);
+        margin-bottom: 8px;
+      }
+      .tool-desc {
+        font-size: 14px;
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+      .tool-card.featured {
+        background: linear-gradient(135deg, var(--navy), var(--mid-navy));
+        color: var(--white);
+        border-color: var(--gold);
+      }
+      .tool-card.featured::before {
+        background: var(--gold);
+        transform: translateX(0);
+      }
+      .tool-card.featured .tool-num {
+        color: var(--gold);
+      }
+      .tool-card.featured .tool-name {
+        color: var(--white);
+      }
+      .tool-card.featured .tool-desc {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .tool-card.placeholder {
+        background: transparent;
+        border: 2px dashed var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 180px;
+      }
+      .tool-card.placeholder .tool-name {
+        color: var(--text-gray);
+      }
+      .tool-card.placeholder .tool-desc {
+        color: var(--text-gray);
+      }
+
+      /* ━━━━━━━━ COURSE BUNDLE BANNER ━━━━━━━━ */
+      .bundle-banner {
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+        color: var(--white);
+        padding: 60px 0;
+        text-align: center;
+      }
+      .bundle-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        opacity: 0.9;
+      }
+      .bundle-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(32px, 5vw, 52px);
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        line-height: 1.05;
+      }
+      .bundle-sub {
+        font-size: 18px;
+        max-width: 720px;
+        margin: 0 auto;
+        opacity: 0.95;
+        line-height: 1.6;
+        font-weight: 300;
+      }
+      .bundle-tag {
+        display: inline-block;
+        margin-top: 24px;
+        background: var(--navy);
+        color: var(--gold);
+        padding: 10px 22px;
+        border-radius: 4px;
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* ━━━━━━━━ HOW IT WORKS ━━━━━━━━ */
+      .how {
+        background: var(--white);
+      }
+      .how-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        margin-top: 20px;
+      }
+      @media (max-width: 900px) {
+        .how-steps {
+          grid-template-columns: 1fr;
+        }
+      }
+      .how-step {
+        position: relative;
+        padding: 30px 24px;
+        border-top: 3px solid var(--green);
+      }
+      .how-step-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 64px;
+        color: var(--green);
+        line-height: 1;
+        margin-bottom: 16px;
+      }
+      .how-step h3 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        letter-spacing: 1px;
+        color: var(--navy);
+        margin-bottom: 10px;
+      }
+      .how-step p {
+        font-size: 15px;
+        color: var(--text-dark);
+        line-height: 1.7;
+      }
+
+      /* ━━━━━━━━ ABOUT DON ━━━━━━━━ */
+      .about {
+        background: var(--surface);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 60px;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .about-photo {
+        aspect-ratio: 4/5;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--mid-navy)
+        );
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        position: relative;
+      }
+      .about-photo::after {
+        content: "[ DON'S PHOTO HERE ]";
+        opacity: 0.6;
+      }
+      .about-credentials {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 30px;
+      }
+      .cred {
+        background: var(--white);
+        padding: 16px 14px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+      .cred-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        color: var(--green);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .cred-label {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-gray);
+      }
+
+      /* ━━━━━━━━ FINAL CTA ━━━━━━━━ */
+      .final-cta {
+        background: linear-gradient(135deg, var(--navy), var(--mid-navy));
+        color: var(--white);
+        text-align: center;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .final-cta::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(99, 207, 74, 0.1) 0%,
+          transparent 60%
+        );
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .final-cta-content {
+        position: relative;
+        z-index: 1;
+      }
+      .final-cta h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        letter-spacing: 1px;
+        margin-bottom: 24px;
+      }
+      .final-cta h2 span {
+        color: var(--gold);
+      }
+      .final-cta-price {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 80px;
+        color: var(--green);
+        line-height: 1;
+        margin: 30px 0 10px;
+        letter-spacing: 1px;
+      }
+      .final-cta-includes {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 36px;
+      }
+      .final-cta-includes strong {
+        color: var(--gold);
+      }
+
+      /* ━━━━━━━━ FOOTER ━━━━━━━━ */
+      footer {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 50px 0 30px;
+        font-size: 14px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      @media (max-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .footer-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 28px;
+        letter-spacing: 2px;
+        color: var(--white);
+        margin-bottom: 12px;
+      }
+      .footer-logo span {
+        color: var(--gold);
+      }
+      footer h4 {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+      footer ul {
+        list-style: none;
+      }
+      footer li {
+        margin-bottom: 8px;
+      }
+      footer a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      footer a:hover {
+        color: var(--gold);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 24px;
+        text-align: center;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ━━━━━━━━ EDIT MARKERS (visible during editing — remove for production) ━━━━━━━━ */
+      .edit-note {
+        background: #fff3cd;
+        border-left: 4px solid var(--gold);
+        padding: 8px 12px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: #856404;
+        margin: 8px 0;
+        display: none; /* Set to 'block' to show edit notes */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- ANNOUNCEMENT BAR -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="announce">
+      Free shipping on every order · <strong>Course + App included</strong> ·
+      Built by PGA Top 50 Don Peterson
+    </div>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- NAV -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <nav>
+      <div class="nav-inner">
+        <div class="logo">THE GOLFER'S <span>TOOLBOX</span></div>
+        <ul class="nav-links">
+          <li><a href="#inside">What's Inside</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#about">About Don</a></li>
+          <li><a href="#order" class="nav-cta">Order — $89.99</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- HERO -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">★ The Complete Miyagi Method Kit</div>
+            <h1>
+              Every Tool. <span class="accent">One Box.</span> Everything You
+              Need to Train at Home.
+            </h1>
+            <p class="hero-sub">
+              The Golfer's Toolbox bundles every physical training tool the
+              Miyagi Method uses — and includes the Miyagi For Golf course and
+              app free with your order. Build a real swing in your garage,
+              basement, or living room.
+            </p>
+            <div class="hero-price-row">
+              <div class="hero-price">$89.99</div>
+              <div class="hero-price-label">
+                Complete kit · Course + app<br />included free
+              </div>
+            </div>
+            <div class="hero-cta-row">
+              <a href="#order" class="btn btn-primary">Order The Toolbox</a>
+              <a href="#inside" class="btn btn-ghost">See What's Inside</a>
+            </div>
+          </div>
+          <div class="hero-box">
+            <div class="hero-box-stamp">$89.99</div>
+            <div class="hero-box-content">
+              <div class="hero-box-icon">📦</div>
+              <div class="hero-box-text">THE GOLFER'S<br />TOOLBOX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- BENEFITS STRIP -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="benefits">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-num">8+</div>
+            <div class="benefit-label">Training Tools</div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">$89.99</div>
+            <div class="benefit-label">All-In Price</div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">FREE</div>
+            <div class="benefit-label">Course + App Included</div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">PGA</div>
+            <div class="benefit-label">Top 50 Designed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- THE PROBLEM -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="problem">
+      <div class="container">
+        <span class="section-eyebrow">Why The Toolbox Exists</span>
+        <h2 class="section-title">Real golf training requires real tools.</h2>
+        <p class="section-lead">
+          You can't fix your swing with willpower. You need feedback — physical,
+          immediate, repeatable. Every drill in the Miyagi Method was designed
+          around specific tools that give your body the right input. Buying them
+          piece by piece is expensive and hit-or-miss. The Golfer's Toolbox
+          solves that.
+        </p>
+        <div class="problem-grid">
+          <div class="problem-text">
+            <p>
+              Most golfers spend hundreds on swing aids that sit in the garage.
+              Half of them don't work. The other half don't fit any system —
+              they're just isolated gadgets without a method behind them.
+            </p>
+            <p>
+              <strong>The Toolbox is different.</strong> Every item is here
+              because Don uses it in his teaching — at Iron Horse, on Zoom, in
+              his online course. Each tool maps to a specific Miyagi drill. The
+              course tells you exactly which tool to use, when, and why.
+            </p>
+            <p>
+              Buy the Toolbox. Get the course free. Start training the right way
+              today.
+            </p>
+          </div>
+          <div class="quote-card">
+            <div class="quote-mark">"</div>
+            <div class="quote-text">
+              You can't practice better golf with worse tools. Every item in
+              this box earned its spot in 100,000+ lessons.
+            </div>
+            <div class="quote-attr">— Don Peterson · PGA Top 50</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- WHAT'S INSIDE -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="inside" id="inside">
+      <div class="container">
+        <span class="section-eyebrow">What's In The Box</span>
+        <h2 class="section-title">8 Training Tools. 1 Method. $89.99.</h2>
+        <p class="section-lead">
+          Each tool below is paired with a specific drill in the Miyagi For Golf
+          course. Together they form a complete home training system. (Tool list
+          and copy are easy to edit — Don, just send updates.)
+        </p>
+
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-num">01</div>
+            <div class="tool-name">Resistance Bands</div>
+            <div class="tool-desc">
+              Build sequence and tempo with the same bands Don uses in lessons.
+              Multiple resistance levels for warmup and drill work.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">02</div>
+            <div class="tool-name">Beach Balls</div>
+            <div class="tool-desc">
+              Oversized targets for the body-first drills. Train rotation,
+              shoulder turn, and impact position before you ever swing at a real
+              ball.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">03</div>
+            <div class="tool-name">Foot Wedge</div>
+            <div class="tool-desc">
+              Sets your trail foot at the correct angle for proper hip rotation.
+              Fixes early extension before it becomes a habit.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">04</div>
+            <div class="tool-name">Practice Net</div>
+            <div class="tool-desc">
+              Heavy-duty hitting net safe for indoor use with the Miyagi Ball
+              training kit. Set up in any garage or basement.
+            </div>
+          </div>
+          <div class="tool-card featured">
+            <div class="tool-num">05 · FLAGSHIP</div>
+            <div class="tool-name">Miyagi Ball Training Kit</div>
+            <div class="tool-desc">
+              The 3-ball progression system at the heart of the Miyagi Method.
+              Yellow → green → blue. Errorless learning, real feedback, zero
+              failure reps.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">06</div>
+            <div class="tool-name">Phone Holder</div>
+            <div class="tool-desc">
+              Adjustable mount for filming your swing. Built for indoor and
+              outdoor use with the Skillest video coaching app.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">07</div>
+            <div class="tool-name">The Golfer's Template</div>
+            <div class="tool-desc">
+              Don's proprietary alignment tool. Sets up correct stance and ball
+              position for every video lesson and practice session.
+            </div>
+          </div>
+          <div class="tool-card">
+            <div class="tool-num">08</div>
+            <div class="tool-name">Quick-Start Guide</div>
+            <div class="tool-desc">
+              Don's printed guide showing which tool to use for which drill.
+              Walks you through your first week of training.
+            </div>
+          </div>
+          <div class="tool-card placeholder">
+            <div>
+              <div class="tool-num">+ MORE</div>
+              <div class="tool-name">More Tools Coming</div>
+              <div class="tool-desc">
+                Don adds new tools to the Toolbox as the method evolves.
+                Existing buyers get update kits at member pricing.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- COURSE BUNDLE BANNER -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="bundle-banner" style="padding: 60px 0">
+      <div class="container">
+        <div class="bundle-eyebrow">★ INCLUDED FREE WITH EVERY ORDER ★</div>
+        <h2 class="bundle-title">
+          The Miyagi For Golf Course<br />+ The Miyagi For Golf App
+        </h2>
+        <p class="bundle-sub">
+          Every Toolbox order comes with full access to Don's flagship online
+          course on LearnWorlds and the Miyagi For Golf app. The tools are how
+          you train. The course is how you know what to train. Together, they're
+          the complete system.
+        </p>
+        <div class="bundle-tag">A LEARNWORLDS COURSE VALUE — INCLUDED FREE</div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- HOW IT WORKS -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="how" id="how">
+      <div class="container">
+        <span class="section-eyebrow">How It Works</span>
+        <h2 class="section-title">
+          From order to first drill in under a week.
+        </h2>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step-num">01</div>
+            <h3>Order the Toolbox</h3>
+            <p>
+              $89.99, free shipping. You'll receive your course and app login by
+              email immediately so you can start learning the method while the
+              box ships.
+            </p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">02</div>
+            <h3>Set Up at Home</h3>
+            <p>
+              Unbox in 10 minutes. The Quick-Start Guide walks you through net
+              setup, tool placement, and your first body-first drill — no swing
+              yet.
+            </p>
+          </div>
+          <div class="how-step">
+            <div class="how-step-num">03</div>
+            <h3>Train the Method</h3>
+            <p>
+              Follow the course. Each lesson tells you exactly which tool to
+              grab. Every rep builds the right pattern. No wasted practice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- ABOUT DON -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo"></div>
+          <div>
+            <span class="section-eyebrow">Designed By</span>
+            <h2 class="section-title">
+              Forty years of teaching designed this box.
+            </h2>
+            <p
+              style="font-size: 17px; color: var(--text-dark); line-height: 1.8"
+            >
+              Don Peterson is a PGA Top 50 instructor with over 100,000 private
+              lessons taught. He's coached Open Champion Todd Hamilton, Brett
+              Favre, Jeff Foxworthy, and Tim Simpson. The Miyagi For Golf method
+              is the result of 40 years watching what actually works for real
+              golfers — and what doesn't.
+            </p>
+            <p
+              style="
+                font-size: 17px;
+                color: var(--text-dark);
+                line-height: 1.8;
+                margin-top: 16px;
+              "
+            >
+              Every tool in this box earned its place because Don uses it daily
+              in lessons. Nothing is here for filler. Nothing is here for
+              novelty.
+            </p>
+            <div class="about-credentials">
+              <div class="cred">
+                <div class="cred-num">40+</div>
+                <div class="cred-label">Years Teaching</div>
+              </div>
+              <div class="cred">
+                <div class="cred-num">100K+</div>
+                <div class="cred-label">Private Lessons</div>
+              </div>
+              <div class="cred">
+                <div class="cred-num">PGA</div>
+                <div class="cred-label">Top 50 Instructor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- FINAL CTA -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="final-cta" id="order">
+      <div class="container">
+        <div class="final-cta-content">
+          <h2>
+            The complete Miyagi Method kit. <span>Delivered to your door.</span>
+          </h2>
+          <div class="final-cta-price">$89.99</div>
+          <div class="final-cta-includes">
+            Toolbox · <strong>Course Free</strong> · <strong>App Free</strong> ·
+            Free Shipping
+          </div>
+          <a
+            href="#"
+            class="btn btn-primary"
+            style="font-size: 16px; padding: 20px 44px"
+            >Order The Toolbox</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <!-- FOOTER -->
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">THE GOLFER'S <span>TOOLBOX</span></div>
+            <p style="max-width: 380px">
+              A Miyagi For Golf product. Designed by Don Peterson, PGA Top 50
+              Instructor. Iron Horse Golf Academy, Alpharetta, GA.
+            </p>
+          </div>
+          <div>
+            <h4>Properties</h4>
+            <ul>
+              <li><a href="https://miyagiforgolf.com">Miyagi For Golf</a></li>
+              <li><a href="https://swingfactory.com">Swing Factory</a></li>
+              <li><a href="https://miyagiball.com">Miyagi Ball</a></li>
+              <li>
+                <a href="https://golfersairplane.com">Golfer's Airplane</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>(678) 992-5600</li>
+              <li>
+                <a href="mailto:info@miyagiforgolf.com"
+                  >info@miyagiforgolf.com</a
+                >
+              </li>
+              <li>Alpharetta, GA</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          © 2026 Miyagi For Golf · MFG Holdings, LLC · All rights reserved
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
