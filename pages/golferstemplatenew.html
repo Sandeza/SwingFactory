@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golfer's Template — Align Your Camera. Align With Great Instruction.</title>
+<meta name="description" content="Use the Golfer's Template to capture perfect swing views for training. Scan the QR code, lay down the mat, align your camera, and capture. A Miyagi For Golf training aid.">
+<meta property="og:title" content="Golfer's Template — Align Your Camera. Align With Great Instruction.">
+<meta property="og:description" content="Use the Golfer's Template to capture perfect swing views for training. Scan. Lay it down. Align your camera. Capture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://golferstemplate.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #060344;
+    --mid-navy: #1A3D6C;
+    --accent-blue: #405482;
+    --light-blue: #6EC1E4;
+    --green: #63CF4A;
+    --green-2: #61CE70;
+    --orange: #FFA543;
+    --text-dark: #54595F;
+    --text-gray: #7A7A7A;
+    --surface: #F4F3EF;
+    --border: #E0DED8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-dark);
+    background: white;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { color: var(--navy); font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; }
+  .nav-brand em { font-style: italic; color: var(--orange); font-weight: 600; }
+  .nav-links {
+    display: flex; gap: 28px;
+    font-size: 0.85rem; color: var(--text-dark);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: var(--navy) !important;
+    padding: 10px 20px; border-radius: 4px;
+    font-weight: 700; letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--navy); color: white !important; }
+
+  /* ============ BREADCRUMB ============ */
+  .crumb {
+    background: var(--surface);
+    padding: 90px 48px 14px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--text-gray);
+    text-align: center;
+    font-weight: 600;
+  }
+  .crumb a { color: var(--orange); }
+  .crumb a:hover { color: var(--navy); }
+  .crumb span { color: var(--text-gray); margin: 0 10px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 90px 48px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,165,67,0.10), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,165,67,0.4);
+    border-radius: 100px;
+    background: rgba(255,165,67,0.08);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: white;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--orange); font-weight: 600; }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+  .hero-tagline strong { color: white; }
+  .hero-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hero-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .hero-step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hero-step-arrow { color: rgba(255,255,255,0.3); font-size: 0.9rem; margin: 0 4px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: var(--navy);
+    padding: 18px 32px; border-radius: 6px;
+    font-weight: 700; font-size: 0.95rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    transition: all 0.2s; border: 2px solid var(--orange);
+  }
+  .btn-primary:hover { background: white; border-color: white; transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: white; padding: 16px 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px; font-weight: 500; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-image {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--mid-navy), var(--accent-blue));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    text-align: center; padding: 30px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em;
+  }
+  .replace-tag {
+    position: absolute;
+    bottom: 14px; left: 14px; right: 14px;
+    background: rgba(0,0,0,0.55);
+    padding: 7px 10px; border-radius: 4px;
+    font-size: 0.65rem; color: var(--orange);
+    text-align: center; letter-spacing: 0.1em;
+  }
+
+  /* ============ FEATURE STRIP ============ */
+  .feature-strip {
+    background: linear-gradient(135deg, var(--orange), #d68538);
+    color: var(--navy);
+    padding: 44px 48px;
+    text-align: center;
+  }
+  .feature-strip strong {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-weight: 700; color: var(--navy);
+    display: block; line-height: 1.3;
+  }
+
+  /* ============ WHY ============ */
+  .why { background: white; padding: 100px 48px; }
+  .why-inner { max-width: 1100px; margin: 0 auto; }
+  .why-header {
+    text-align: center; max-width: 760px;
+    margin: 0 auto 60px;
+  }
+  .section-eyebrow {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.25em; color: var(--orange);
+    font-weight: 700; margin-bottom: 20px;
+  }
+  .why h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 600; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px;
+  }
+  .why h2 em { font-style: italic; color: var(--orange); }
+  .why-sub { font-size: 1.05rem; color: var(--text-dark); line-height: 1.6; }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .feature {
+    background: var(--surface);
+    border-radius: 0;
+    padding: 32px 30px;
+    border-left: 4px solid var(--orange);
+    transition: all 0.3s;
+  }
+  .feature:nth-child(2) { border-left-color: var(--green); }
+  .feature:nth-child(3) { border-left-color: var(--accent-blue); }
+  .feature:nth-child(4) { border-left-color: var(--mid-navy); }
+  .feature:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(6,3,68,0.08); }
+  .feature h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 12px; line-height: 1.3;
+  }
+  .feature p { color: var(--text-dark); font-size: 0.98rem; line-height: 1.6; }
+
+  /* ============ HOW IT WORKS ============ */
+  .how { background: var(--surface); padding: 100px 48px; }
+  .how-inner { max-width: 1200px; margin: 0 auto; }
+  .how-header { text-align: center; max-width: 680px; margin: 0 auto 60px; }
+  .how h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 600; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px;
+  }
+  .how h2 em { font-style: italic; color: var(--orange); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step {
+    background: white; border-radius: 10px;
+    padding: 32px 26px;
+    border-top: 4px solid var(--orange);
+    position: relative;
+  }
+  .step:nth-child(2) { border-top-color: var(--green); }
+  .step:nth-child(3) { border-top-color: var(--accent-blue); }
+  .step:nth-child(4) { border-top-color: var(--mid-navy); }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.82rem; color: var(--text-gray);
+    text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 14px;
+  }
+  .step h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 12px; line-height: 1.2;
+  }
+  .step p { color: var(--text-dark); font-size: 0.95rem; line-height: 1.6; }
+  .qr-placeholder {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 8px; padding: 16px; text-align: center;
+  }
+  .qr-box {
+    width: 72px; height: 72px;
+    background: var(--border); border-radius: 4px;
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: var(--text-gray);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .qr-label {
+    font-size: 0.7rem; color: var(--text-gray);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+
+  /* ============ FOR EVERYONE ============ */
+  .everyone { background: white; padding: 100px 48px; }
+  .everyone-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 56px; align-items: center;
+  }
+  .everyone-image {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--accent-blue), var(--light-blue));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-align: center; padding: 24px;
+    position: relative;
+  }
+  .everyone-text .section-eyebrow { color: var(--mid-navy); }
+  .everyone-text h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 600; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px;
+  }
+  .everyone-text h2 em { font-style: italic; color: var(--orange); }
+  .check-list { list-style: none; margin: 24px 0; }
+  .check-list li {
+    padding: 12px 0 12px 32px; position: relative;
+    font-size: 1.02rem; color: var(--text-dark);
+    line-height: 1.5; border-bottom: 1px solid var(--border);
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: '✓'; position: absolute; left: 0; top: 12px;
+    color: var(--green); font-weight: 700; font-size: 1.2rem;
+  }
+  .check-list li strong { color: var(--navy); font-weight: 700; }
+
+  /* ============ SENSEI / DON ============ */
+  .sensei {
+    background: var(--navy); color: white;
+    padding: 100px 48px; position: relative; overflow: hidden;
+  }
+  .sensei::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(64,84,130,0.3), transparent 60%);
+    pointer-events: none;
+  }
+  .sensei-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .sensei-quote-wrap {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 56px; align-items: center; margin-bottom: 56px;
+  }
+  .don-portrait {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--mid-navy), var(--accent-blue));
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.13em;
+    text-align: center; padding: 16px;
+    border: 4px solid var(--orange); position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .big-quote { border-left: 4px solid var(--orange); padding-left: 32px; }
+  .big-quote blockquote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-style: italic; color: white;
+    line-height: 1.55; font-weight: 400; margin-bottom: 18px;
+  }
+  .big-quote cite {
+    font-size: 0.78rem; color: var(--orange);
+    font-style: normal; text-transform: uppercase;
+    letter-spacing: 0.16em; font-weight: 700;
+  }
+  .sensei-bottom {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .sensei h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 600; color: white;
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 14px;
+  }
+  .sensei h2 em { font-style: italic; color: var(--orange); }
+  .sensei p { font-size: 1rem; color: rgba(255,255,255,0.78); line-height: 1.6; }
+  .sensei-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .sensei-stat { border-left: 2px solid var(--orange); padding-left: 16px; }
+  .sensei-stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--orange); line-height: 1; margin-bottom: 4px;
+  }
+  .sensei-stat-label {
+    font-size: 0.68rem; color: rgba(255,255,255,0.6);
+    text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
+  }
+
+  /* ============ ECOSYSTEM ============ */
+  .ecosystem { background: var(--surface); padding: 100px 48px; }
+  .ecosystem-inner { max-width: 1200px; margin: 0 auto; }
+  .ecosystem-header {
+    text-align: center; max-width: 720px;
+    margin: 0 auto 56px;
+  }
+  .ecosystem h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 600; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .ecosystem h2 em { font-style: italic; color: var(--orange); }
+  .ecosystem-sub { font-size: 1.05rem; color: var(--text-dark); line-height: 1.6; }
+  .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .product-card {
+    background: white; border-radius: 10px;
+    padding: 28px 18px; border-top: 3px solid var(--orange);
+    text-align: center; transition: all 0.3s;
+  }
+  .product-card:nth-child(2) { border-top-color: var(--green); }
+  .product-card:nth-child(3) { border-top-color: var(--accent-blue); }
+  .product-card:nth-child(4) { border-top-color: var(--mid-navy); }
+  .product-card:nth-child(5) { border-top-color: var(--green-2); }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(6,3,68,0.08); }
+  .product-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--surface); margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .product-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px; line-height: 1.3;
+  }
+  .product-card p {
+    font-size: 0.8rem; color: var(--text-gray);
+    line-height: 1.5; margin-bottom: 14px;
+  }
+  .product-link {
+    font-size: 0.75rem; color: var(--orange);
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .product-link:hover { color: var(--navy); }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    background: linear-gradient(135deg, var(--orange), #d68538);
+    color: var(--navy); padding: 90px 48px; text-align: center;
+  }
+  .final-cta-inner { max-width: 800px; margin: 0 auto; }
+  .final-cta h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--navy); margin-bottom: 18px;
+  }
+  .final-cta h2 em { font-style: italic; }
+  .final-cta-sub {
+    font-size: 1.1rem; color: var(--navy);
+    opacity: 0.85; line-height: 1.6; margin-bottom: 36px;
+  }
+  .btn-dark-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--navy); color: white;
+    padding: 22px 40px; border-radius: 6px;
+    font-weight: 700; font-size: 1rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .btn-dark-cta:hover { background: white; color: var(--navy); transform: translateY(-2px); }
+
+  /* ============ FOOTER ============ */
+  .footer { background: var(--navy); color: white; padding: 70px 48px 30px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 50px;
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 12px;
+  }
+  .footer-brand em { font-style: italic; color: var(--orange); }
+  .footer-tagline { color: rgba(255,255,255,0.6); font-size: 0.95rem; line-height: 1.5; max-width: 320px; }
+  .footer-col h4 {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--orange);
+    font-weight: 700; margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.7);
+    font-size: 0.92rem; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(255,255,255,0.5); font-size: 0.82rem;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 960px) {
+    .nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .crumb { padding: 90px 24px 14px; }
+    .hero { padding: 60px 24px 70px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-image { display: none; }
+    .feature-strip { padding: 32px 24px; }
+    .why, .how, .everyone, .sensei, .ecosystem, .final-cta { padding: 70px 24px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .everyone-inner { grid-template-columns: 1fr; gap: 36px; }
+    .everyone-image { display: none; }
+    .sensei-quote-wrap { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+    .don-portrait { width: 140px; height: 140px; margin: 0 auto; }
+    .big-quote { border-left: none; padding-left: 0; border-top: 4px solid var(--orange); padding-top: 24px; }
+    .sensei-bottom { grid-template-columns: 1fr; gap: 32px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer { padding: 50px 24px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 540px) {
+    .steps { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .hero-steps { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-brand">Swing <em>Factory</em></div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/#lineup">Products</a>
+    <a href="https://miyagiforgolf.com">Miyagi For Golf</a>
+    <a href="https://swingfactory.com/contact" class="nav-cta">Get the App</a>
+  </div>
+</nav>
+
+<!-- ============ BREADCRUMB ============ -->
+<div class="crumb">
+  <a href="/">Swing Factory</a><span>/</span><a href="/#lineup">Products</a><span>/</span>Golfer's Template
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Golfer's Template · golferstemplate.com</div>
+      <h1>Align your camera.<br><em>Align with great instruction.</em></h1>
+      <p class="hero-tagline">Use the <strong>Golfer's Template</strong> to capture perfect swing views for training — then let a Miyagi For Golf sensei take it from there.</p>
+      <div class="hero-steps">
+        <div class="hero-step"><div class="hero-step-num">1</div>Scan the QR</div>
+        <div class="hero-step-arrow">→</div>
+        <div class="hero-step"><div class="hero-step-num">2</div>Lay down the mat</div>
+        <div class="hero-step-arrow">→</div>
+        <div class="hero-step"><div class="hero-step-num">3</div>Align your camera</div>
+        <div class="hero-step-arrow">→</div>
+        <div class="hero-step"><div class="hero-step-num">4</div>Capture</div>
+      </div>
+      <div class="hero-ctas">
+        <a href="https://swingfactory.com/contact" class="btn-primary">Download the app →</a>
+        <a href="#how" class="btn-secondary">See how it works ↓</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      Golfer's Template — alignment mat for swing analysis
+      <!-- ★ REPLACE: Template product photo (front view) ★ -->
+      <div class="replace-tag">★ REPLACE: Template product photo (front view) ★</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE STRIP ============ -->
+<section class="feature-strip">
+  <div>
+    <strong>The only alignment mat built for the Golf Sensei app — consistent angles, consistent lessons, consistent improvement.</strong>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-header">
+      <div class="section-eyebrow">Why Golfer's Template</div>
+      <h2>The only mat designed to keep students and teachers <em>on the same page.</em></h2>
+      <p class="why-sub">Great instruction starts with a great video. The Template makes sure every swing is captured from the right angles — so your sensei can see exactly what you're doing, every session.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Consistent angles, session after session</h3>
+        <p>Camera placement marks on the mat mean every video looks like the last one — comparable, documentable, and ready to analyze.</p>
+      </div>
+      <div class="feature">
+        <h3>No guesswork for student or sensei</h3>
+        <p>Your position, your stance, your ball placement — all referenced on the mat. No correcting for camera angle. No re-shooting.</p>
+      </div>
+      <div class="feature">
+        <h3>Builds alignment into muscle memory</h3>
+        <p>Stance width, ball position, body angles — the more you step on it, the more correct alignment becomes automatic.</p>
+      </div>
+      <div class="feature">
+        <h3>Golf vocabulary at your feet</h3>
+        <p>Lead side, trail side, target line — the language your sensei uses is printed right on the mat from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-eyebrow">How it works</div>
+      <h2>Four steps to a <em>lesson-ready swing.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <h3>Scan the QR code</h3>
+        <p>Download the Golf Sensei app, create your profile, and you're ready to start submitting swings.</p>
+        <div class="qr-placeholder">
+          <div class="qr-box">QR code</div>
+          <!-- ★ REPLACE: Actual QR code image linking to Golf Sensei app download ★ -->
+          <div class="qr-label">Download Golf Sensei app</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <h3>Lay down the mat</h3>
+        <p>Any flat surface works — driveway, garage, range mat, basement. The Template handles the rest.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <h3>Align your camera</h3>
+        <p>Follow the marked positions on the mat for face-on and down-the-line. Perfect angles, every time.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <h3>Capture and submit</h3>
+        <p>Step into the stance reference, swing, and upload through the app. Your sensei delivers personalized analysis straight back to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR EVERYONE ============ -->
+<section class="everyone">
+  <div class="everyone-inner">
+    <div class="everyone-image">
+      Sensei analyzing a student's swing
+      <!-- ★ REPLACE: Swing analysis photo ★ -->
+      <div class="replace-tag">★ REPLACE: Swing analysis photo ★</div>
+    </div>
+    <div class="everyone-text">
+      <div class="section-eyebrow">For every golfer</div>
+      <h2>Built for <em>everyone</em> who wants real feedback.</h2>
+      <ul class="check-list">
+        <li><strong>Men, women, and juniors</strong> — every body type, every skill level</li>
+        <li><strong>Right-handed and left-handed</strong> — the mat flips for both</li>
+        <li><strong>Beginners through advanced</strong> — consistency always matters</li>
+        <li><strong>At home or at the range</strong> — anywhere flat, anywhere you train</li>
+        <li><strong>Pairs with the Golf Sensei app</strong> — submit and get coached by a certified Miyagi For Golf sensei</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SENSEI / DON ============ -->
+<section class="sensei">
+  <div class="sensei-inner">
+    <div class="sensei-quote-wrap">
+      <div class="don-portrait">
+        Don Peterson
+        <!-- ★ REPLACE: Photo of Don Peterson ★ -->
+        <div class="replace-tag" style="font-size:0.55rem;">★ REPLACE: Photo of Don ★</div>
+      </div>
+      <div class="big-quote">
+        <blockquote>"I designed the Golfer's Template so that students and teachers always speak the same language — and so that every lesson can be documented from the same angle, every single time. That's how real progress gets measured."</blockquote>
+        <cite>— Don Peterson &nbsp;·&nbsp; PGA Professional &nbsp;·&nbsp; Founder, Miyagi For Golf</cite>
+      </div>
+    </div>
+    <div class="sensei-bottom">
+      <div>
+        <h2>Send your swing to one of our <em>Golf Senseis.</em></h2>
+        <p>The Golf Sensei app and Miyagi For Golf's network of certified senseis bring the personalized feedback Don has delivered to over 100,000 students — to golfers everywhere.</p>
+      </div>
+      <div class="sensei-stats">
+        <div class="sensei-stat">
+          <div class="sensei-stat-num">40+</div>
+          <div class="sensei-stat-label">Years teaching</div>
+        </div>
+        <div class="sensei-stat">
+          <div class="sensei-stat-num">100K+</div>
+          <div class="sensei-stat-label">Private lessons</div>
+        </div>
+        <div class="sensei-stat">
+          <div class="sensei-stat-num">PGA 50</div>
+          <div class="sensei-stat-label">Top instructor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section class="ecosystem">
+  <div class="ecosystem-inner">
+    <div class="ecosystem-header">
+      <div class="section-eyebrow">The Miyagi For Golf system</div>
+      <h2>A complete system of tools designed to carry you through <em>your whole learning journey.</em></h2>
+      <p class="ecosystem-sub">Every tool in the Miyagi For Golf system works together — wherever you are in your game, there's something built for exactly where you are.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-icon">⛳</div>
+        <h4>Miyagi Ball System</h4>
+        <p>Three balls. One progression. Air swing to real golf.</p>
+        <a href="/miyagiball" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">✈️</div>
+        <h4>Golfer's Air Plane</h4>
+        <p>Swing plane taught through feel, not theory.</p>
+        <a href="/golfersairplane" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🤏</div>
+        <h4>Golf Grip Shim</h4>
+        <p>The small fix for the most common fault in golf.</p>
+        <a href="/golfgripshim" class="product-link">Learn more →</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">🎓</div>
+        <h4>Miyagi For Golf Course</h4>
+        <p>Belt-progression training. Online, your schedule.</p>
+        <a href="https://miyagiforgolf.learnworlds.com" class="product-link">Start learning →</a>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">📱</div>
+        <h4>Golf Sensei App</h4>
+        <p>Submit your swing. Get coached by a certified sensei.</p>
+        <a href="https://swingfactory.com/contact" class="product-link">Download →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2>Align your camera.<br><em>Align with great instruction.</em></h2>
+    <p class="final-cta-sub">Scan. Lay it down. Align your camera. Capture. Let a Miyagi For Golf sensei show you exactly what to work on next.</p>
+    <a href="https://swingfactory.com/contact" class="btn-dark-cta">Download the Golf Sensei app →</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Swing <em>Factory</em></div>
+        <p class="footer-tagline">Don Peterson's home for everything golf — the Miyagi For Golf system, a complete toolkit of training aids, and a certified sensei network redefining instruction worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>The system</h4>
+        <a href="https://miyagiforgolf.com">Miyagi For Golf →</a>
+        <a href="https://swingfactory.com/contact">Golf Sensei app →</a>
+        <a href="/miyagiball">Miyagi Ball System</a>
+        <a href="/golfersairplane">Golfer's Air Plane</a>
+        <a href="/golfgripshim">Golf Grip Shim</a>
+        <a href="/golferstoolbox">Golfer's Tool Box</a>
+        <a href="/golferstemplate">Golfer's Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>For visitors</h4>
+        <a href="/corporategolfentertainment">Corporate events</a>
+        <a href="/miyagimovement">The Movement</a>
+        <a href="/#story">About Don</a>
+        <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="tel:6789925600">(678) 992-5600</a>
+        <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
+      <div>swingfactory.com/golferstemplate</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

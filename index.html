@@ -46,14 +46,18 @@
    SWING FACTORY NAVBAR
 ========================== */
 
+      /* ==========================
+   SWING FACTORY NAVBAR
+========================== */
+
       .sf-navbar {
         background: #fff;
-        height: 100px;
+        min-height: 100px;
         border-bottom: 5px solid var(--green);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 50px;
+        padding: 0 40px;
         position: sticky;
         top: 0;
         z-index: 9999;
@@ -68,7 +72,7 @@
         list-style: none;
         display: flex;
         align-items: center;
-        gap: 55px;
+        gap: 32px;
       }
 
       .sf-menu li {
@@ -77,10 +81,11 @@
 
       .sf-menu li a {
         text-decoration: none;
-        color: #63cf4a;
-        font-size: 18px;
-        font-weight: 500;
+        color: var(--green);
+        font-size: 16px;
+        font-weight: 600;
         transition: 0.3s;
+        white-space: nowrap;
       }
 
       .sf-menu li a:hover {
@@ -88,8 +93,8 @@
       }
 
       .sf-menu span {
-        font-size: 12px;
-        margin-left: 6px;
+        font-size: 11px;
+        margin-left: 5px;
       }
 
       /* Dropdown */
@@ -98,47 +103,68 @@
         position: absolute;
         top: 100%;
         left: 0;
-        min-width: 250px;
+        min-width: 260px;
         background: #fff;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
         border-radius: 8px;
         display: none;
         padding: 10px 0;
-      }
-
-      .dropdown-menu li {
-        display: block;
+        z-index: 99999;
       }
 
       .dropdown-menu li a {
         display: block;
         color: #333;
-        padding: 12px 20px;
+        padding: 11px 18px;
         font-size: 15px;
+        font-weight: 500;
       }
 
       .dropdown-menu li a:hover {
-        background: #f7f7f7;
+        background: #f5f5f5;
+        color: var(--green);
       }
 
-      .dropdown:hover .dropdown-menu {
+      .dropdown:hover > .dropdown-menu {
         display: block;
       }
 
-      /* Miyagi Button */
+      /* Second Level Dropdown */
 
-      .miyagi-btn {
-        background: #63cf4a;
-        color: #fff;
-        text-decoration: none;
-        padding: 15px 25px;
-        border-radius: 6px;
-        font-size: 18px;
-        font-weight: 700;
+      .sub-dropdown {
+        position: relative;
       }
 
-      .miyagi-btn:hover {
+      .sub-dropdown-menu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 270px;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        border-radius: 8px;
+        display: none;
+        padding: 10px 0;
+      }
+
+      .sub-dropdown:hover > .sub-dropdown-menu {
+        display: block;
+      }
+
+      /* Book Now Button */
+
+      .book-now-btn {
+        background: var(--green);
+        color: #fff !important;
+        padding: 13px 22px;
+        border-radius: 6px;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+      }
+
+      .book-now-btn:hover {
         background: #55bd40;
+        color: #fff !important;
       }
 
       /* Responsive */
@@ -148,14 +174,24 @@
           flex-wrap: wrap;
           height: auto;
           padding: 20px;
+          gap: 20px;
         }
 
         .sf-menu {
-          gap: 20px;
           flex-wrap: wrap;
           justify-content: center;
+          gap: 22px;
+        }
+
+        .dropdown-menu,
+        .sub-dropdown-menu {
+          position: static;
+          box-shadow: none;
+          border: 1px solid #eee;
+          margin-top: 8px;
         }
       }
+
       /* .nav {
         background: var(--navy);
         padding: 0 28px;
@@ -389,6 +425,116 @@
         font-size: 11px;
         color: rgba(255, 255, 255, 0.48);
         line-height: 1.55;
+      }
+
+      /* ==========================
+      PRODUCT LOGO MARQUEE
+      ========================== */
+
+      .logo-marquee-section {
+        background: #ffffff;
+        padding: 26px 0;
+        border-top: 1px solid #eaeaea;
+        border-bottom: 1px solid #eaeaea;
+        overflow: hidden;
+      }
+
+      .logo-marquee-title {
+        text-align: center;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+
+      .logo-marquee {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .logo-marquee::before,
+      .logo-marquee::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 90px;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .logo-marquee::before {
+        left: 0;
+        background: linear-gradient(to right, #fff, transparent);
+      }
+
+      .logo-marquee::after {
+        right: 0;
+        background: linear-gradient(to left, #fff, transparent);
+      }
+
+      .logo-track {
+        display: flex;
+        align-items: center;
+        gap: 70px;
+        width: max-content;
+        animation: scrollLogos 32s linear infinite;
+      }
+
+      .logo-marquee:hover .logo-track {
+        animation-play-state: paused;
+      }
+
+      .logo-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 170px;
+        height: 80px;
+        text-decoration: none;
+      }
+
+      .logo-item img {
+        max-width: 160px;
+        max-height: 70px;
+        object-fit: contain;
+        /* filter: grayscale(100%); */
+        opacity: 0.8;
+        transition: 0.3s ease;
+      }
+
+      .logo-item:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.06);
+      }
+
+      @keyframes scrollLogos {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .logo-track {
+          gap: 45px;
+          animation-duration: 24s;
+        }
+
+        .logo-item {
+          min-width: 140px;
+        }
+
+        .logo-item img {
+          max-width: 130px;
+          max-height: 60px;
+        }
       }
 
       /* STATS */
@@ -1738,11 +1884,12 @@
           </div>
         </div>
       </nav> -->
+
       <nav class="sf-navbar">
         <div class="sf-logo">
           <a href="index.html">
             <img
-              src="swing-factory-golf-training-logo.png"
+              src="images/swing-factory-golf-training-logo.png"
               alt="Swing Factory"
             />
           </a>
@@ -1750,73 +1897,107 @@
 
         <ul class="sf-menu">
           <li class="dropdown">
-            <a href="golf-instruction.html">
-              Miyagi
-              <span>▼</span>
-            </a>
-
+            <a href="#">Golf Instruction &amp; Training <span>▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="pages/miyagiball.html">Miyagi Ball</a></li>
-              <li><a href="pages/miyagimovement.html">Miyagi Movement</a></li>
-              <li><a href="pages/kizamuputting.html">Kizamuputting</a></li>
+              <li>
+                <a href="pages/private-lessons-atlanta.html"
+                  >Private Lessons (Atlanta)</a
+                >
+              </li>
+
+              <li class="sub-dropdown">
+                <a href="#">Online Courses <span>▶</span></a>
+                <ul class="sub-dropdown-menu">
+                  <li>
+                    <a
+                      href="https://miyagiforgolf.learnworlds.com/payment?product_id=swing-factory-12-chapter-golf-swing-training-circuit&type=course&packageId=package_6a0884625cf86"
+                      >Miyagi For Golf</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://miyagiforgolf.learnworlds.com/payment?product_id=peripheralputting&type=course&packageId=package_690a36011c2a0"
+                      >Kizamu Putting System</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://miyagiforgolf.learnworlds.com/payment?product_id=start-golf-now&type=course&packageId=package_690a36011b74e"
+                      >Start Golf Now</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://miyagiforgolf.learnworlds.com/payment?"
+                      >Baseball Golf</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li>
+                <a href="pages/corporategolfentertainment.html"
+                  >Corporate Golf Entertainment</a
+                >
+              </li>
+              <li>
+                <a href="pages/golf-training-tools.html">Golf Training Tools</a>
+              </li>
             </ul>
           </li>
 
           <li class="dropdown">
-            <a href="products.html">
-              Products
-              <span>▼</span>
-            </a>
-
+            <a href="#">Products <span>▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="pages/golfersairplane.html">Golfer's Airplane</a></li>
-              <li><a href="pages/golferstoolbox.html">Golfer's Tool Box</a></li>
+              <li><a href="pages/miyagiball.html">Miyagi Ball System</a></li>
+              <li>
+                <a href="pages/golfersairplane.html">Golfer's Airplane</a>
+              </li>
               <li><a href="pages/golfgripshim.html">Golf Grip Shim</a></li>
-              <li><a href="pages/corporategolfentertainment.html">Corporate Golf Entertainment</a></li>
-
+              <li><a href="#">Golfer's Tee Box</a></li>
+              <li>
+                <a href="pages/golferstemplatenew.html">Golfer's Template</a>
+              </li>
+              <li>
+                <a href="pages/golferstoolbox.html">Golfer's Tool Box</a>
+              </li>
+              <li>
+                <a href="pages/kizamuputting.html">Kizamu Putting System</a>
+              </li>
             </ul>
           </li>
 
-          <!-- <li class="dropdown">
-            <a href="video-gallery.html">
-              Video Gallery
-              <span>▼</span>
-            </a>
-
+          <li class="dropdown">
+            <a href="#">Content &amp; Media <span>▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="live-shows.html">Live Shows</a></li>
-              <li><a href="recordings.html">Recordings</a></li>
+              <li>
+                <a
+                  href="https://www.youtube.com/channel/UC8M2evTZJR_2d6Y7fr_UwXg"
+                >
+                  Swing Factory Golf Show
+                </a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/c/DonaldPetersonGolf">
+                  Instruction Videos
+                </a>
+              </li>
+              <li><a href="blog.html">Articles &amp; Tips</a></li>
             </ul>
-          </li> -->
+          </li>
 
-          <!-- <li>
-            <a href="book-now.html">Book Now</a>
-          </li> -->
+          <li>
+            <a href="book-now.html" class="book-now-btn">Book Now</a>
+          </li>
 
-          <!-- <li>
-            <a href="contact.html">Contact Us</a>
-          </li> -->
-
-          <!-- <li class="dropdown">
-            <a href="about.html">
-              About Us
-              <span>▼</span>
-            </a>
-
+          <li class="dropdown">
+            <a href="#">About Us <span>▼</span></a>
             <ul class="dropdown-menu">
-              <li><a href="don-peterson.html">Don Peterson</a></li>
-              <li><a href="about.html">Our Story</a></li>
+              <li><a href="pages/don-peterson.html">Don Peterson</a></li>
+              <li><a href="pages/testimonials.html">Testimonials</a></li>
+              <li><a href="pages/faq.html">FAQ</a></li>
             </ul>
-          </li> -->
-
-          <!-- <li>
-            <a href="blog.html">Blogs</a>
-          </li> -->
+          </li>
         </ul>
-
-        <!-- <a href="https://miyagiforgolf.com" class="miyagi-btn">
-          Miyagi For Golf
-        </a> -->
       </nav>
 
       <!-- HERO -->
@@ -1857,6 +2038,48 @@
             <div class="path-s">
               Premium golf entertainment for Fortune 500 teams
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT LOGO SCROLLING BANNER -->
+      <section class="logo-marquee-section">
+        <div class="logo-marquee-title">Swing Factory Product Line</div>
+
+        <div class="logo-marquee">
+          <div class="logo-track">
+            <a href="https://miyagiforgolf.com" class="logo-item">
+              <img src="images/baseballgolf.jpeg" alt="Miyagi For Golf" />
+            </a>
+
+            <a href="https://miyagiball.com" class="logo-item">
+              <img src="images/golfersteebox.jpeg" alt="Miyagi Ball" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/gripshim.jpeg" alt="Golfer's Airplane" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/golferstemplate.jpeg" alt="Golfer's Airplane" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/golferstshirt.jpeg" alt="Golfer's Airplane" />
+            </a>
+            <a href="https://miyagiforgolf.com" class="logo-item">
+              <img src="images/baseballgolf.jpeg" alt="Miyagi For Golf" />
+            </a>
+
+            <a href="https://miyagiball.com" class="logo-item">
+              <img src="images/golfersteebox.jpeg" alt="Miyagi Ball" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/gripshim.jpeg" alt="Golfer's Airplane" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/golferstemplate.jpeg" alt="Golfer's Airplane" />
+            </a>
+            <a href="https://golfersairplane.com" class="logo-item">
+              <img src="images/golferstshirt.jpeg" alt="Golfer's Airplane" />
+            </a>
           </div>
         </div>
       </section>
