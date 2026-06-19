@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Don Peterson — PGA Top 50 Golf Instructor</title>
+    <meta name="description"
+        content="Don Peterson is a PGA Top 50 golf instructor with 30+ years of experience and over 100,000 lessons taught. Academy Director at Iron Horse Golf Club and creator of the Miyagi For Golf Method.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #060344;
+            --mid-navy: #1A3D6C;
+            --accent: #405482;
+            --light-blue: #6EC1E4;
+            --green: #63CF4A;
+            --orange: #FFA543;
+            --text-dark: #54595F;
+            --text-gray: #7A7A7A;
+            --surface: #F4F3EF;
+            --border: #E0DED8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* ── NAV STRIP ── */
+        .topbar {
+            background: var(--navy);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-brand {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .topbar-brand span {
+            color: var(--green);
+        }
+
+        .topbar-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .topbar-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.15s;
+        }
+
+        .topbar-links a:hover {
+            color: var(--white);
+        }
+
+        /* ── INTRO BANNER ── */
+        .intro-banner {
+            background: var(--mid-navy);
+            padding: 16px 32px;
+            text-align: center;
+        }
+
+        .intro-banner p {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin: 0;
+        }
+
+        /* ── PHOTO + CREDENTIALS ── */
+        .profile-section {
+            background: var(--navy);
+            padding: 64px 32px 72px;
+        }
+
+        .profile-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .profile-inner {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+        }
+
+        /* Photo column */
+        .photo-col {}
+
+        .photo-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid rgba(110, 193, 228, 0.25);
+            aspect-ratio: 3/4;
+            background: var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-frame-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            height: 100%;
+            width: 100%;
+        }
+
+        .photo-frame-placeholder svg {
+            width: 56px;
+            height: 56px;
+            opacity: 0.3;
+        }
+
+        .photo-frame-placeholder span {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            text-align: center;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* Credentials column */
+        .creds-col {}
+
+        .name-block {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .name-block h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .name-block h1 em {
+            font-style: italic;
+            color: var(--light-blue);
+        }
+
+        .name-block .title-line {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Stat row */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 500px) {
+            .stat-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px 14px 16px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+        }
+
+        /* Credential list */
+        .cred-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cred-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+        }
+
+        .cred-item-text {}
+
+        .cred-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .cred-item-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.4;
+        }
+
+        /* ── BIO SECTION ── */
+        .bio-section {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 72px 32px;
+        }
+
+        .bio-section .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 14px;
+        }
+
+        .bio-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            font-weight: 300;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 28px;
+            letter-spacing: -0.01em;
+        }
+
+        .bio-section h2 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .bio-section p {
+            font-size: 17px;
+            color: var(--text-dark);
+            line-height: 1.85;
+            margin-bottom: 22px;
+        }
+
+        .bio-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Pullquote */
+        .pullquote {
+            border-left: 4px solid var(--green);
+            margin: 40px 0;
+            padding: 4px 0 4px 28px;
+        }
+
+        .pullquote blockquote {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--navy);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .pullquote cite {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            font-style: normal;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* ── VIDEO SECTION ── */
+        .video-section {
+            background: var(--surface);
+            padding: 72px 32px 80px;
+        }
+
+        .video-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .video-header {
+            margin-bottom: 36px;
+        }
+
+        .video-header .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .video-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(26px, 3.5vw, 36px);
+            font-weight: 300;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .video-header p {
+            font-size: 15px;
+            color: var(--text-gray);
+            max-width: 560px;
+            line-height: 1.65;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        /* Placeholder thumbnail */
+        .video-thumb {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: var(--mid-navy);
+        }
+
+        .video-thumb-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: rgba(255, 255, 255, 0.7);
+            margin-left: 3px;
+        }
+
+        .video-thumb-inner .thumb-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Live embed — swap placeholder div for this when ready */
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+        }
+
+        .video-embed iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-meta {
+            padding: 16px 18px 20px;
+        }
+
+        .video-part {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 5px;
+        }
+
+        .video-title {
+            font-family: 'Fraunces', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--navy);
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .video-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.55;
+        }
+
+        /* ── FOOTER CTA ── */
+        .footer-cta {
+            background: var(--navy);
+            padding: 64px 32px;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 300;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .footer-cta p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 440px;
+            margin: 0 auto 28px;
+            line-height: 1.65;
+        }
+
+        .btn-green {
+            display: inline-block;
+            background: var(--green);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 13px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            margin: 0 6px 10px;
+            transition: opacity 0.15s;
+        }
+
+        .btn-green:hover {
+            opacity: 0.87;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            margin: 0 6px 10px;
+            transition: border-color 0.15s;
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="topbar">
+        <a class="topbar-brand" href="/">Swing<span>Factory</span></a>
+        <ul class="topbar-links">
+            <li><a href="/lessons">Lessons</a></li>
+            <li><a href="/courses">Online Courses</a></li>
+            <li><a href="/corporate-golf">Corporate</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="intro-banner">
+        <p>PGA Top 50 Instructor &nbsp;·&nbsp; Academy Director, Iron Horse Golf Club &nbsp;·&nbsp; 100,000+ Lessons
+            Taught</p>
+    </div>
+
+    <!-- PHOTO + CREDENTIALS -->
+    <section class="profile-section">
+        <div class="profile-inner">
+
+            <!-- LEFT: Photo -->
+            <div class="photo-col">
+                <div class="photo-frame">
+                    <!-- Replace this entire placeholder block with:
+             <img src="path/to/don-photo.jpg" alt="Don Peterson, PGA Top 50 Golf Instructor">
+             when the photo is ready -->
+                    <div class="photo-frame-placeholder">
+                        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="28" cy="20" r="10" stroke="white" stroke-width="1.5" />
+                            <path d="M8 48c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke="white" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>Add Photo Here</span>
+                    </div>
+                </div>
+                <p class="photo-caption">Don Peterson<br>Iron Horse Golf Club · Milton, GA</p>
+            </div>
+
+            <!-- RIGHT: Name + Stats + Credentials -->
+            <div class="creds-col">
+                <div class="name-block">
+                    <p class="eyebrow">About the Instructor</p>
+                    <h1>Don Peterson<br><em>PGA Top 50</em></h1>
+                    <p class="title-line">Golf Instructor · Author · Course Creator · Corporate Event Professional</p>
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat">
+                        <div class="stat-num">30+</div>
+                        <div class="stat-label">Years Teaching</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">100K+</div>
+                        <div class="stat-label">Lessons Taught</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">Top 50</div>
+                        <div class="stat-label">PGA Ranking</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">1 Major</div>
+                        <div class="stat-label">Champion Student</div>
+                    </div>
+                </div>
+
+                <div class="cred-list">
+                    <div class="cred-item">
+                        <div class="cred-item-text">
+                            <div class="cred-item-title">Academy Director — Iron Horse Golf Club</div>
+                            <div class="cred-item-sub">Milton, Georgia</div>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-item-text">
+                            <div class="cred-item-title">Featured Golf Professional — The Hotel at Avalon</div>
+                            <div class="cred-item-sub">Alpharetta, Georgia · IHG Hotels &amp; Resorts</div>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-item-text">
+                            <div class="cred-item-title">Notable Students</div>
+                            <div class="cred-item-sub">Todd Hamilton (2004 Open Champion) · Jeff Foxworthy · Brett Favre
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-item-text">
+                            <div class="cred-item-title">Fortune 500 Corporate Clients</div>
+                            <div class="cred-item-sub">AT&amp;T · Anheuser-Busch · RJ Reynolds · and more</div>
+                        </div>
+                    </div>
+                    <div class="cred-item">
+                        <div class="cred-item-text">
+                            <div class="cred-item-title">Creator — Miyagi For Golf Method</div>
+                            <div class="cred-item-sub">Online courses · Miyagi Ball System · Golfer's Tool Box</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BIO -->
+    <div class="bio-section">
+        <p class="section-label">In Don's Words</p>
+        <h2>What Started as The Swing Factory<br><em>Became Miyagi For Golf</em></h2>
+
+        <p>Don came to a simple conclusion early in his teaching career: the golf swing is too complex to learn all at
+            once. The same way circuit training in basketball breaks athletic movement into steps small enough to
+            actually master, Don believed the swing could be made genuinely learnable by isolating its parts and
+            training each one before connecting them. That idea became The Swing Factory — built on one core belief: you
+            cannot learn proper motion and ball contact at the same time. They fight each other.</p>
+
+        <div class="pullquote">
+            <blockquote>"My biggest coaching breakthrough came by accident — 22 beginners, a gym, and a parquet floor I
+                refused to damage. The constraints changed how I taught that day. The results changed how I've taught
+                ever since."</blockquote>
+            <cite>— Don Peterson</cite>
+        </div>
+
+        <p>What those 22 students proved — without meaning to — was that removing ball contact from the learning process
+            doesn't slow progress. It accelerates it. The swing develops cleaner, faster, with fewer bad habits baked
+            in. That accidental breakthrough reshaped everything Don thought he knew about how golf is best taught, and
+            The Swing Factory evolved into what it is today: Miyagi For Golf.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+        <div class="video-inner">
+            <div class="video-header">
+                <p class="section-label">Interview Series</p>
+                <h2>Hear It From Don</h2>
+                <p>Don sits down to talk through the moments that shaped his philosophy, the students who challenged him
+                    to think differently, and why he believes every golfer deserves to know what he knows.</p>
+            </div>
+
+            <div class="video-grid">
+
+                <!-- VIDEO 1 -->
+                <div class="video-card">
+                    <!-- PLACEHOLDER: replace this block with the .video-embed block below when ready -->
+                    <div class="video-thumb">
+                        <div class="video-thumb-inner">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                            </div>
+                            <span class="thumb-label">Video coming soon</span>
+                        </div>
+                    </div>
+                    <!-- LIVE EMBED (swap in when ready):
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen loading="lazy"></iframe>
+        </div>
+        -->
+                    <div class="video-meta">
+                        <div class="video-part">Part 1</div>
+                        <div class="video-title">How 30 Years Changed Everything I Thought I Knew</div>
+                        <p class="video-desc">Don on the moment he realized the industry had it wrong — and what he did
+                            about it.</p>
+                    </div>
+                </div>
+
+                <!-- VIDEO 2 -->
+                <div class="video-card">
+                    <div class="video-thumb">
+                        <div class="video-thumb-inner">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                            </div>
+                            <span class="thumb-label">Video coming soon</span>
+                        </div>
+                    </div>
+                    <!-- LIVE EMBED (swap in when ready):
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen loading="lazy"></iframe>
+        </div>
+        -->
+                    <div class="video-meta">
+                        <div class="video-part">Part 2</div>
+                        <div class="video-title">Teaching a Major Champion and What I Learned From It</div>
+                        <p class="video-desc">What coaching Todd Hamilton in 2004 revealed about how champions are truly
+                            made.</p>
+                    </div>
+                </div>
+
+                <!-- VIDEO 3 -->
+                <div class="video-card">
+                    <div class="video-thumb">
+                        <div class="video-thumb-inner">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                            </div>
+                            <span class="thumb-label">Video coming soon</span>
+                        </div>
+                    </div>
+                    <!-- LIVE EMBED (swap in when ready):
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen loading="lazy"></iframe>
+        </div>
+        -->
+                    <div class="video-meta">
+                        <div class="video-part">Part 3</div>
+                        <div class="video-title">Why Your Practice Swing Is Already Perfect</div>
+                        <p class="video-desc">The core idea behind the Miyagi For Golf Method — and why most golfers
+                            never discover it.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <div class="footer-cta">
+        <h2>Ready to Work With Don?</h2>
+        <p>Private lessons, corporate golf events, or online courses you can start today — there's a path for every
+            golfer.</p>
+        <a href="/courses" class="btn-green">Explore Online Courses</a>
+        <a href="/corporate-golf" class="btn-outline">Corporate Events</a>
+    </div>
+
+</body>
+
+</html>

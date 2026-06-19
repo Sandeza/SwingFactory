@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Miyagi For Golf</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f5ee;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+                url('https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            min-height: 50vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            color: white;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* SECTION */
+
+        .testimonials {
+            padding: 90px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: #1d3b2a;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* CARDS */
+
+        /* .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 35px;
+        }
+
+        .quote-mark {
+            font-size: 4rem;
+            color: #caa54b;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .name {
+            font-size: 1.4rem;
+            color: #1d3b2a;
+            font-weight: bold;
+        }
+
+        .role {
+            color: #888;
+            margin-top: 4px;
+        } */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #efece5;
+            color: #222;
+        }
+
+        .testimonials-section {
+            padding: 80px 30px;
+        }
+
+        .testimonial-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+
+        .testimonial-card {
+            background: #f7f7f7;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-header img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .client-info h3 {
+            font-size: 28px;
+            color: #111;
+            margin-bottom: 6px;
+        }
+
+        .client-info p {
+            font-size: 16px;
+            color: #777;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stars {
+            color: #f7c948;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .review-date {
+            color: #777;
+            font-size: 15px;
+        }
+
+        @media(max-width: 768px) {
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-card {
+                padding: 25px;
+            }
+
+            .client-info h3 {
+                font-size: 22px;
+            }
+
+            .testimonial-text {
+                font-size: 16px;
+            }
+        }
+
+        /* CTA */
+
+        .cta {
+            background: #1d3b2a;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #caa54b;
+            color: #111;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card img {
+                height: 350px;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Student Success Stories</h1>
+            <p>
+                Discover how golfers of all skill levels transformed their game
+                through Miyagi For Golf instruction and training methods.
+            </p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <!-- <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Students Say</h2>
+                <p>Real golfers. Real results.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="card">
+                    <img src="../images/testimonial1.png" alt="Sata Green">
+
+                    <div class="card-content">
+                        <div class="quote-mark">“</div>
+
+                        <p class="quote">
+                            I was a beginner when Don walked me through his
+                            Miyagi For Golf drills. I'll never forget how surprised
+                            and elated I was when my first shot went so far!
+                        </p>
+
+                        <div class="name">Sata Green</div>
+                        <div class="role">Miyagi For Golf Student</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="../images/testimonial2.png" alt="Anthony Austin">
+
+                    <div class="card-content">
+                        <div class="quote-mark">“</div>
+
+                        <p class="quote">
+                            Don's methods certainly worked for me! I highly
+                            recommend his instruction to anyone who struggles
+                            to swing well. His style of training is nothing
+                            short of brilliant.
+                        </p>
+
+                        <div class="name">Anthony Austin</div>
+                        <div class="role">Miyagi For Golf Student</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="testimonials-section">
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="../images/testimonial1.png" alt="Sata Green">
+                    <div class="client-info">
+                        <h3>Sata Green</h3>
+                        <p>Miyagi For Golf Student</p>
+                    </div>
+                </div>
+
+                <p class="testimonial-text">
+                    I was a beginner when Don walked me through his Miyagi For Golf drills.
+                    I'll never forget how surprised and elated I was when my first shot went so far!
+                </p>
+
+                <div class="testimonial-footer">
+                    <div class="stars">★★★★★</div>
+                    <div class="review-date">Reviewed on 01/01/2026</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="../images/testimonial2.png" alt="Anthony Austin">
+                    <div class="client-info">
+                        <h3>Anthony Austin</h3>
+                        <p>Miyagi For Golf Student</p>
+                    </div>
+                </div>
+
+                <p class="testimonial-text">
+                    Don's methods certainly worked for me! I highly recommend his instruction
+                    to anyone who struggles to swing well. His style of training is nothing short of brilliant.
+                </p>
+
+                <div class="testimonial-footer">
+                    <div class="stars">★★★★★</div>
+                    <div class="review-date">Reviewed on 01/02/2026</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready To Improve Your Golf Game?</h2>
+
+        <p>
+            Join golfers who have discovered a simpler, more effective way
+            to swing through Miyagi For Golf.
+        </p>
+
+        <a href="./../index.html" class="cta-btn">Start Learning Today</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Miyagi For Golf. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Miyagi'd Live | Don Peterson Golf</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #060344;
+            --mid-navy: #1A3D6C;
+            --accent-blue: #405482;
+            --light-blue: #6EC1E4;
+            --green: #63CF4A;
+            --orange: #FFA543;
+            --surface: #F4F3EF;
+            --border: #E0DED8;
+            --text-dark: #54595F;
+            --text-gray: #7A7A7A;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* ── NAV STRIP ── */
+        .topbar {
+            background: var(--navy);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .topbar-brand {
+            font-family: 'Fraunces', serif;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+        }
+
+        .topbar-back {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topbar-back svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--navy);
+            padding: 72px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, transparent 0%, var(--green) 30%, var(--green) 70%, transparent 100%);
+            opacity: 0.6;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ── SWING ARC DIVIDER ── */
+        .arc-divider {
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            padding-bottom: 0;
+            line-height: 0;
+        }
+
+        .arc-divider svg {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* ── CARDS SECTION ── */
+        .cards-section {
+            padding: 60px 2rem 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        /* ── SINGLE CARD ── */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 36px 32px 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(6, 3, 68, 0.10);
+            transform: translateY(-3px);
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .badge-private {
+            background: #E8F4FF;
+            color: var(--mid-navy);
+        }
+
+        .badge-group {
+            background: #EAF9E2;
+            color: #2a6b14;
+        }
+
+        .badge-travel {
+            background: #FFF4E6;
+            color: #7a4100;
+        }
+
+        .badge-corp {
+            background: #F0EEF8;
+            color: #352580;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .icon-private {
+            background: var(--navy);
+        }
+
+        .icon-group {
+            background: var(--green);
+        }
+
+        .icon-travel {
+            background: var(--orange);
+        }
+
+        .icon-corp {
+            background: var(--mid-navy);
+        }
+
+        .card-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 28px;
+        }
+
+        /* ── EMAIL CAPTURE (Private card) ── */
+        .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .email-form label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--navy);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .email-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .email-row input[type="email"] {
+            flex: 1;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--navy);
+            outline: none;
+            transition: border-color 0.15s;
+            background: var(--surface);
+        }
+
+        .email-row input[type="email"]:focus {
+            border-color: var(--green);
+            background: #fff;
+        }
+
+        .email-row input[type="email"]::placeholder {
+            color: var(--text-gray);
+        }
+
+        .btn-submit {
+            padding: 8px;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+        .btn-submit:hover {
+            background: var(--mid-navy);
+        }
+
+        .email-note {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        .email-success {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: #EAF9E2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            color: #2a6b14;
+            font-weight: 500;
+        }
+
+        .email-success svg {
+            width: 18px;
+            height: 18px;
+            stroke: #2a6b14;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* ── LEARN MORE BTN ── */
+        .btn-learn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: 1.5px solid var(--navy);
+            color: var(--navy);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+            align-self: flex-start;
+        }
+
+        .btn-learn:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .btn-learn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.15s;
+        }
+
+        .btn-learn-green {
+            border-color: var(--green);
+            color: #2a6b14;
+        }
+
+        .btn-learn-green:hover {
+            background: var(--green);
+            color: var(--navy);
+        }
+
+        .btn-learn-orange {
+            border-color: var(--orange);
+            color: #7a4100;
+        }
+
+        .btn-learn-orange:hover {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        .btn-learn-corp {
+            border-color: var(--mid-navy);
+            color: var(--mid-navy);
+        }
+
+        .btn-learn-corp:hover {
+            background: var(--mid-navy);
+            color: #fff;
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 3, 68, 0.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 18px;
+            padding: 44px 40px 40px;
+            max-width: 540px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-gray);
+            font-size: 1.4rem;
+            line-height: 1;
+            padding: 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--navy);
+        }
+
+        .modal-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .modal-body {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+
+        .modal-body ul {
+            padding-left: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .modal-body ul li {
+            margin-bottom: 6px;
+        }
+
+        .modal-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 24px 0;
+        }
+
+        .modal-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            background: var(--navy);
+            color: #fff;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .modal-cta:hover {
+            background: var(--mid-navy);
+        }
+
+        /* ── FOOTER STRIP ── */
+        .footer-strip {
+            background: var(--navy);
+            text-align: center;
+            padding: 32px 2rem;
+        }
+
+        .footer-strip p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .footer-strip a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 52px 1.25rem 64px;
+            }
+
+            .cards-section {
+                padding: 44px 1.25rem 60px;
+            }
+
+            .modal {
+                padding: 36px 24px 28px;
+            }
+
+            .email-row {
+                flex-direction: column;
+            }
+
+            .email-row input[type="email"] {
+                width: 100%;
+            }
+
+            .btn-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <nav class="topbar">
+        <a href="https://swingfactory.com" class="topbar-brand">Swing Factory Golf</a>
+        <a href="https://miyagiforgolf.com" class="topbar-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M5 12l5-5M5 12l5 5" />
+            </svg>
+            Miyagi For Golf
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-eyebrow">In-Person Training with Don Peterson</p>
+        <h1 class="hero-title">Get Miyagi'd <em>Live</em></h1>
+        <p class="hero-sub">The Miyagi Method works. Experiencing it in person — with Don — works faster. Choose the
+            format that fits your game and your life.</p>
+    </section>
+
+    <!-- ARC DIVIDER -->
+    <div class="arc-divider">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="48">
+            <path d="M0,0 Q360,48 720,32 Q1080,16 1440,48 L1440,0 Z" fill="#060344" />
+        </svg>
+    </div>
+
+    <!-- CARDS -->
+    <section class="cards-section">
+        <p class="section-label">Choose Your Experience</p>
+        <div class="cards-grid">
+
+            <!-- CARD 1: Private Lessons -->
+            <div class="card">
+                <span class="card-badge badge-private">Private Instruction</span>
+                <div class="card-icon icon-private">
+                    <!-- person with golf club icon -->
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="5" r="2.2" />
+                        <path d="M12 9v7m0 0-2.5 4M12 16l2.5 4" />
+                        <path d="M8.5 11.5c1 1 2.5 1.5 3.5 1.5s2.5-.5 3.5-1.5" />
+                    </svg>
+                </div>
+                <h2 class="card-title">One-on-One with Don</h2>
+                <p class="card-desc">Private sessions at Iron Horse Golf Club in Milton or The Hotel at Avalon in
+                    Alpharetta. Don works directly with your swing using the full Miyagi Method — movement first, ball
+                    never lies. 30+ years and 100,000 lessons focused entirely on you.</p>
+
+                <div class="email-form">
+                    <label for="email-input">Leave your email — Don will reach out</label>
+                    <div class="email-row">
+                        <input type="email" id="email-input" placeholder="your@email.com" autocomplete="email">
+                        <button class="btn-submit" onclick="handleEmailSubmit()">Send</button>
+                    </div>
+                    <p class="email-note">No contact forms, no call centers. Don reviews these personally and reaches
+                        out when he has availability.</p>
+                    <div class="email-success" id="email-success">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Got it — Don will be in touch.
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: Group Clinics -->
+            <div class="card">
+                <span class="card-badge badge-group">Group Sessions</span>
+                <div class="card-icon icon-group">
+                    <!-- group icon -->
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="6" r="2" />
+                        <circle cx="15" cy="6" r="2" />
+                        <path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" />
+                    </svg>
+                </div>
+                <h2 class="card-title">Group Clinics in Atlanta</h2>
+                <p class="card-desc">Small-group sessions at Iron Horse or Avalon — ideal for beginners looking to build
+                    the right swing from day one, or experienced golfers who want to train together. Don brings the same
+                    Miyagi curriculum to a group setting without sacrificing hands-on attention.</p>
+                <a href="#" class="btn-learn btn-learn-green" onclick="openModal('group'); return false;">
+                    Learn more
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- CARD 3: Travel to You -->
+            <div class="card">
+                <span class="card-badge badge-travel">Don Travels to You</span>
+                <div class="card-icon icon-travel">
+                    <!-- airplane icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 16.5H2l2-5h3l2-8 2 .5-.5 7.5h7l1.5-3 1.5.5-1 3h2l.5 2.5z" />
+                    </svg>
+                </div>
+                <h2 class="card-title">Take the Method Anywhere</h2>
+                <p class="card-desc">Don is available for destination instruction — private retreats, resort clinics,
+                    and golf travel experiences. Bring the Miyagi Method to your club, your course, or your favorite
+                    destination. Minimum engagement and travel details discussed directly.</p>
+                <a href="#" class="btn-learn btn-learn-orange" onclick="openModal('travel'); return false;">
+                    Learn more
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- CARD 4: Corporate Golf Entertainment -->
+            <div class="card">
+                <span class="card-badge badge-corp">Corporate &amp; Events</span>
+                <div class="card-icon icon-corp">
+                    <!-- trophy/star icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </div>
+                <h2 class="card-title">Corporate Golf Entertainment</h2>
+                <p class="card-desc">Don has entertained Fortune 500 clients including AT&T, Anheuser-Busch, and RJ
+                    Reynolds. From skills challenges to full golf entertainment experiences, Don delivers a show
+                    alongside real instruction — memorable for any corporate outing or client event.</p>
+                <a href="https://corporategolfentertainment.com" target="_blank" rel="noopener"
+                    class="btn-learn btn-learn-corp">
+                    Visit corporate site
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-strip">
+        <p>© 2025 Don Peterson Golf · <a href="https://miyagiforgolf.com">Miyagi For Golf</a> · <a
+                href="https://swingfactory.com">Swing Factory Golf</a></p>
+    </footer>
+
+    <!-- MODAL: Group -->
+    <div class="modal-overlay" id="modal-group" onclick="closeModalOnOverlay(event, 'group')">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('group')" aria-label="Close">×</button>
+            <p class="modal-eyebrow">Group Sessions · Atlanta</p>
+            <h2 class="modal-title">Learn Together, Progress Faster</h2>
+            <div class="modal-body">
+                <p>Don's group clinics run at two Atlanta-area venues:</p>
+                <ul>
+                    <li><strong>Iron Horse Golf Club</strong> — Milton, GA</li>
+                    <li><strong>The Hotel at Avalon</strong> — Alpharetta, GA</li>
+                </ul>
+                <p style="margin-top:14px;">Sessions are kept intentionally small so Don can give each participant real
+                    attention. Whether you're brand new to the game or shaking off bad habits, the group format adds
+                    energy to the learning process without sacrificing the fundamentals.</p>
+                <p style="margin-top:12px;">Group sessions are scheduled periodically. Leave your email in the Private
+                    Instruction card to be added to the notification list, or contact Don directly through Swing
+                    Factory.</p>
+            </div>
+            <hr class="modal-divider">
+            <a href="https://swingfactory.com/contact" class="modal-cta">
+                Contact Don
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- MODAL: Travel -->
+    <div class="modal-overlay" id="modal-travel" onclick="closeModalOnOverlay(event, 'travel')">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('travel')" aria-label="Close">×</button>
+            <p class="modal-eyebrow">Destination Instruction</p>
+            <h2 class="modal-title">Don Will Come to You</h2>
+            <div class="modal-body">
+                <p>The Miyagi Method travels. Don is available for:</p>
+                <ul>
+                    <li>Private golf retreats and destination sessions</li>
+                    <li>Resort or club clinics — small group or individual</li>
+                    <li>Multi-day instruction packages at your venue</li>
+                    <li>International travel considered for the right fit</li>
+                </ul>
+                <p style="margin-top:14px;">Each travel engagement is custom-scoped. Reach out with your location,
+                    dates, and group size — Don's team will get back to you with what's possible.</p>
+            </div>
+            <hr class="modal-divider">
+            <a href="https://swingfactory.com/contact" class="modal-cta">
+                Inquire About Travel
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function handleEmailSubmit() {
+            var input = document.getElementById('email-input');
+            var success = document.getElementById('email-success');
+            var row = document.querySelector('.email-row');
+            var note = document.querySelector('.email-note');
+            var label = document.querySelector('.email-form label');
+            if (!input.value || !/\S+@\S+\.\S+/.test(input.value)) {
+                input.style.borderColor = '#FF3535';
+                input.focus();
+                setTimeout(function () { input.style.borderColor = ''; }, 1500);
+                return;
+            }
+            row.style.display = 'none';
+            note.style.display = 'none';
+            label.style.display = 'none';
+            success.style.display = 'flex';
+        }
+
+        function openModal(id) {
+            document.getElementById('modal-' + id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById('modal-' + id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function closeModalOnOverlay(e, id) {
+            if (e.target === e.currentTarget) closeModal(id);
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                ['group', 'travel'].forEach(function (id) { closeModal(id); });
+            }
+        });
+    </script>
+</body>
+
+</html>
