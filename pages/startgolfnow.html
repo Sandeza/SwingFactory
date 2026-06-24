@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Golf Now — Free Beginner Course | Don Peterson, PGA Top 50</title>
+    <meta name="description"
+        content="Start Golf Now is the free beginner golf course from PGA Top 50 instructor Don Peterson. Learn etiquette, swing basics, cart rules, and vocabulary — so you feel confident your very first round.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #54595F;
+            background: #F4F3EF;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Tokens ── */
+        :root {
+            --navy: #060344;
+            --mid-navy: #1A3D6C;
+            --accent-blue: #405482;
+            --light-blue: #6EC1E4;
+            --green: #63CF4A;
+            --green2: #61CE70;
+            --orange: #FFA543;
+            --red: #FF3535;
+            --text-dark: #54595F;
+            --text-gray: #7A7A7A;
+            --surface: #F4F3EF;
+            --border: #E0DED8;
+            --white: #ffffff;
+        }
+
+        /* ── Typography helpers ── */
+        .fraunces {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+
+        .inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ── Utility ── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container--wide {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ──────────────────────────────────────
+     TOP BAR
+  ────────────────────────────────────── */
+        .topbar {
+            background: var(--navy);
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .topbar__brand {
+            font-family: 'Fraunces', serif;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .topbar__brand span {
+            color: var(--green);
+        }
+
+        .topbar__links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .topbar__links a {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .topbar__links a:hover {
+            color: var(--green);
+        }
+
+        /* ──────────────────────────────────────
+     HERO
+  ────────────────────────────────────── */
+        .hero {
+            background: var(--mid-navy);
+            padding: 80px 24px 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle golf-green texture overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 80% 20%, rgba(99, 207, 74, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 90%, rgba(255, 165, 67, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero__inner {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero__eyebrow {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 28px;
+        }
+
+        .hero__title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .hero__title em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .hero__tagline {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1rem, 2.2vw, 1.3rem);
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 28px;
+            letter-spacing: 0.01em;
+        }
+
+        .hero__desc {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        .hero__cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--green);
+            color: var(--navy);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            border-radius: 3px;
+            transition: background 0.2s, transform 0.15s;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #7cde60;
+            transform: translateY(-1px);
+        }
+
+        .hero__free-note {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        /* ──────────────────────────────────────
+     PROBLEM STRIP
+  ────────────────────────────────────── */
+        .problem {
+            background: var(--navy);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .problem__quote {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 680px;
+            margin: 0 auto 12px;
+            line-height: 1.55;
+        }
+
+        .problem__attr {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        /* ──────────────────────────────────────
+     SCORECARD SECTION
+  ────────────────────────────────────── */
+        .scorecard-section {
+            padding: 80px 24px;
+            background: var(--surface);
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--text-gray);
+            max-width: 560px;
+            margin-bottom: 48px;
+            line-height: 1.65;
+        }
+
+        /* The scorecard table — this is the signature element */
+        .scorecard {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            max-width: 760px;
+        }
+
+        .scorecard__header {
+            background: var(--mid-navy);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 14px 24px;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .scorecard__header-label {
+            font-family: 'Fraunces', serif;
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .scorecard__header-badge {
+            background: var(--green);
+            color: var(--navy);
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        .scorecard__row {
+            display: grid;
+            grid-template-columns: 40px 1fr auto;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .scorecard__row:last-child {
+            border-bottom: none;
+        }
+
+        .scorecard__row:hover {
+            background: #f9f8f5;
+        }
+
+        .scorecard__hole {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            flex-shrink: 0;
+        }
+
+        .scorecard__content {}
+
+        .scorecard__topic {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .scorecard__detail {
+            font-size: 0.82rem;
+            color: var(--text-gray);
+            line-height: 1.45;
+        }
+
+        .scorecard__check {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .scorecard__check svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--navy);
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        /* ──────────────────────────────────────
+     WHO IT'S FOR
+  ────────────────────────────────────── */
+        .for-section {
+            padding: 72px 24px;
+            background: var(--white);
+        }
+
+        .for-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .for-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 28px 24px;
+        }
+
+        .for-card__icon {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .for-card__title {
+            font-family: 'Fraunces', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .for-card__desc {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ──────────────────────────────────────
+     INSTRUCTOR
+  ────────────────────────────────────── */
+        .instructor {
+            background: var(--mid-navy);
+            padding: 72px 24px;
+        }
+
+        .instructor__inner {
+            max-width: 760px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .instructor__photo-block {
+            text-align: center;
+        }
+
+        .instructor__photo {
+            width: 100%;
+            max-width: 220px;
+            aspect-ratio: 3/4;
+            background: var(--accent-blue);
+            border-radius: 3px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.78rem;
+            font-style: italic;
+            letter-spacing: 0.02em;
+            overflow: hidden;
+        }
+
+        .instructor__name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .instructor__pga {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .instructor__bio-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .instructor__headline {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        .instructor__body {
+            font-size: 0.93rem;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .instructor__stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .instructor__stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            padding: 14px 8px;
+        }
+
+        .instructor__stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--green);
+            display: block;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .instructor__stat-label {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            line-height: 1.3;
+        }
+
+        /* ──────────────────────────────────────
+     PULL QUOTE
+  ────────────────────────────────────── */
+        .pull-quote {
+            background: var(--surface);
+            padding: 64px 24px;
+            text-align: center;
+        }
+
+        .pull-quote__text {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--navy);
+            max-width: 680px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+
+        .pull-quote__text em {
+            color: var(--green);
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .pull-quote__attr {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+        }
+
+        /* ──────────────────────────────────────
+     CTA BLOCK
+  ────────────────────────────────────── */
+        .cta-block {
+            background: var(--navy);
+            padding: 80px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-block::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(99, 207, 74, 0.12) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta-block__inner {
+            position: relative;
+        }
+
+        .cta-block__free-badge {
+            display: inline-block;
+            background: var(--green);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+        }
+
+        .cta-block__title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .cta-block__sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.65;
+        }
+
+        .cta-block__btn {
+            display: inline-block;
+            background: var(--green);
+            color: var(--navy);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 18px 52px;
+            border-radius: 3px;
+            transition: background 0.2s, transform 0.15s;
+            margin-bottom: 14px;
+        }
+
+        .cta-block__btn:hover {
+            background: #7cde60;
+            transform: translateY(-2px);
+        }
+
+        .cta-block__note {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.38);
+            display: block;
+            font-style: italic;
+        }
+
+        /* ──────────────────────────────────────
+     NEXT STEP BRIDGE (MFG upsell)
+  ────────────────────────────────────── */
+        .bridge {
+            background: var(--white);
+            padding: 64px 24px;
+        }
+
+        .bridge__inner {
+            max-width: 760px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .bridge__copy {}
+
+        .bridge__label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 10px;
+        }
+
+        .bridge__title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.25;
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+        }
+
+        .bridge__body {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .bridge__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--mid-navy);
+            border-bottom: 2px solid var(--green);
+            padding-bottom: 2px;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+        }
+
+        .bridge__link:hover {
+            color: var(--green);
+        }
+
+        .bridge__card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 28px;
+            border-left: 4px solid var(--green);
+        }
+
+        .bridge__card-course {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .bridge__card-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .bridge__card-desc {
+            font-size: 0.83rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .bridge__card-cta {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 10px 22px;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+
+        .bridge__card-cta:hover {
+            background: var(--mid-navy);
+        }
+
+        /* ──────────────────────────────────────
+     FOOTER
+  ────────────────────────────────────── */
+        .footer {
+            background: var(--navy);
+            padding: 36px 24px;
+            text-align: center;
+        }
+
+        .footer__brand {
+            font-family: 'Fraunces', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .footer__links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .footer__links a {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer__links a:hover {
+            color: var(--green);
+        }
+
+        .footer__copy {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ──────────────────────────────────────
+     RESPONSIVE
+  ────────────────────────────────────── */
+        @media (max-width: 680px) {
+            .instructor__inner {
+                grid-template-columns: 1fr;
+            }
+
+            .instructor__photo-block {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-align: left;
+            }
+
+            .instructor__photo {
+                width: 90px;
+                min-width: 90px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                margin: 0;
+            }
+
+            .instructor__stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .bridge__inner {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar__links {
+                display: none;
+            }
+
+            .scorecard__row {
+                grid-template-columns: 36px 1fr auto;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+
+            .scorecard__header {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── TOP BAR ── -->
+    <nav class="topbar">
+        <div class="topbar__brand">
+            <span>Swing Factory</span> Golf Training
+        </div>
+        <ul class="topbar__links">
+            <li><a href="https://swingfactory.com">Home</a></li>
+            <li><a href="https://miyagiforgolf.com">Miyagi For Golf</a></li>
+            <li><a href="https://swingfactory.com/contact/">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="hero__inner">
+            <div class="hero__eyebrow">Free Course — No Credit Card Required</div>
+            <h1 class="hero__title">
+                Start <em>Golf Now</em>
+            </h1>
+            <p class="hero__tagline">"Where Confidence Grows and Insecurity Goes."</p>
+            <p class="hero__desc">
+                Don't let the first tee be the most stressful place on earth. This free course from PGA Top 50
+                instructor Don Peterson gives you everything you need to show up comfortable, confident, and ready to
+                enjoy the game from day one.
+            </p>
+            <div class="hero__cta-group">
+                <a href="https://miyagiforgolf.learnworlds.com/course/start-golf-now" class="btn-primary">
+                    Get the Free Course →
+                </a>
+                <span class="hero__free-note">Free. Instant access. No credit card.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PROBLEM STRIP ── -->
+    <section class="problem">
+        <blockquote class="problem__quote">
+            "Don't start golf on the wrong foot. Golfers who learn incorrectly struggle to improve — and it's much
+            harder to unlearn bad habits than to build good ones from the start."
+        </blockquote>
+        <p class="problem__attr">— Don Peterson, PGA Top 50 Instructor</p>
+    </section>
+
+    <!-- ── SCORECARD ── -->
+    <section class="scorecard-section">
+        <div class="container">
+            <p class="section-label">What You'll Learn</p>
+            <h2 class="section-title">Your First Round<br>Scorecard</h2>
+            <p class="section-sub">Every first-time golfer worries about the same things. We cover all of them — so you
+                arrive ready.</p>
+
+            <div class="scorecard">
+                <div class="scorecard__header">
+                    <span class="scorecard__header-label">Start Golf Now — Beginner Course</span>
+                    <span class="scorecard__header-badge">All Included Free</span>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">1</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">How to Book a Tee Time</div>
+                        <div class="scorecard__detail">Navigate golf courses, tee time apps, and walk-on etiquette —
+                            before you ever show up.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">2</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">How to Drive a Golf Cart</div>
+                        <div class="scorecard__detail">Cart rules, 90-degree rule, cart path etiquette — the basics no
+                            one teaches but everyone expects you to know.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">3</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">Golf Etiquette & Unwritten Rules</div>
+                        <div class="scorecard__detail">Silence on the backswing, pace of play, replacing divots — the
+                            social code that makes other golfers welcome you back.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">4</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">The 10 Rules for Beginning Golfers</div>
+                        <div class="scorecard__detail">The essential rules framework for playing alongside experienced
+                            golfers without slowing the round or embarrassing yourself.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">5</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">Golf Terms & Vocabulary</div>
+                        <div class="scorecard__detail">Hosel. Shank. Chunk. "You have the honor." "You're away."
+                            Understand everything being said around you on the course.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="scorecard__row">
+                    <div class="scorecard__hole">6</div>
+                    <div class="scorecard__content">
+                        <div class="scorecard__topic">Simple Swing Drills to Start Right</div>
+                        <div class="scorecard__detail">Don Peterson's fundamental movement drills built on 30 years of
+                            beginner instruction — the same foundation that feeds into Miyagi For Golf.</div>
+                    </div>
+                    <div class="scorecard__check">
+                        <svg viewBox="0 0 16 16">
+                            <polyline points="2,8 6,13 14,4" />
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHO IT'S FOR ── -->
+    <section class="for-section">
+        <div class="container">
+            <p class="section-label">Who This Is For</p>
+            <h2 class="section-title">Perfect For You If…</h2>
+            <div class="for-grid">
+                <div class="for-card">
+                    <div class="for-card__icon">🏌️</div>
+                    <div class="for-card__title">Complete Beginners</div>
+                    <div class="for-card__desc">Never held a club. Want to learn right the first time instead of picking
+                        up bad habits that haunt you for years.</div>
+                </div>
+                <div class="for-card">
+                    <div class="for-card__icon">🤝</div>
+                    <div class="for-card__title">Corporate Golfers</div>
+                    <div class="for-card__desc">Your boss invited you to the charity scramble. You need to show up as a
+                        participant — not a liability.</div>
+                </div>
+                <div class="for-card">
+                    <div class="for-card__icon">⛳</div>
+                    <div class="for-card__title">Golf-Curious Adults</div>
+                    <div class="for-card__desc">You've always wanted to try the game but didn't know where to start.
+                        This is the starting line.</div>
+                </div>
+                <div class="for-card">
+                    <div class="for-card__icon">👨‍👩‍👧</div>
+                    <div class="for-card__title">Families & Friends</div>
+                    <div class="for-card__desc">Someone you love plays. You want to join them. Start Golf Now gets you
+                        course-ready together.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── INSTRUCTOR ── -->
+    <section class="instructor">
+        <div class="instructor__inner">
+            <div class="instructor__photo-block">
+                <div class="instructor__photo">
+                    <!-- Replace src with Don's photo -->
+                    Don Peterson photo
+                </div>
+                <div class="instructor__name">Don Peterson</div>
+                <div class="instructor__pga">PGA Professional · Top 50 Instructor</div>
+            </div>
+            <div class="instructor__bio">
+                <p class="instructor__bio-label">Your Instructor</p>
+                <h3 class="instructor__headline">30 Years. 100,000 Lessons. One Philosophy.</h3>
+                <p class="instructor__body">
+                    Don Peterson is an Academy Director at Iron Horse Golf Club in Milton, GA and Featured Golf
+                    Professional at The Hotel at Avalon in Alpharetta. He's taught beginners, Fortune 500 executives,
+                    and touring professionals with the same core belief: the golf swing must be built in the right
+                    sequence, from the first lesson.
+                </p>
+                <p class="instructor__body">
+                    His students include 2004 Open Champion Todd Hamilton, comedian Jeff Foxworthy, and NFL Hall of
+                    Famer Brett Favre. His corporate clients include AT&T, Anheuser-Busch, and RJ Reynolds. Start Golf
+                    Now distills his beginner philosophy into a free resource for anyone stepping onto a course for the
+                    first time.
+                </p>
+                <div class="instructor__stats">
+                    <div class="instructor__stat">
+                        <span class="instructor__stat-num">30+</span>
+                        <span class="instructor__stat-label">Years Teaching</span>
+                    </div>
+                    <div class="instructor__stat">
+                        <span class="instructor__stat-num">100K+</span>
+                        <span class="instructor__stat-label">Lessons Taught</span>
+                    </div>
+                    <div class="instructor__stat">
+                        <span class="instructor__stat-num">Top 50</span>
+                        <span class="instructor__stat-label">PGA Instructor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PULL QUOTE ── -->
+    <section class="pull-quote">
+        <blockquote class="pull-quote__text">
+            "By controlling the environment, we eliminate negative feedback and negative results. Students learn faster,
+            practice perfectly, and gain confidence through <em>positive feedback and positive results.</em>"
+        </blockquote>
+        <p class="pull-quote__attr">— Don Peterson</p>
+    </section>
+
+    <!-- ── CTA BLOCK ── -->
+    <section class="cta-block">
+        <div class="cta-block__inner">
+            <div class="cta-block__free-badge">100% Free</div>
+            <h2 class="cta-block__title">Your Golf Journey<br>Starts Here</h2>
+            <p class="cta-block__sub">
+                Start Golf Now is free — always has been, always will be. Get instant access and be ready for your first
+                round faster than you think.
+            </p>
+            <a href="https://miyagiforgolf.learnworlds.com/course/start-golf-now" class="cta-block__btn">
+                Start Golf Now — It's Free →
+            </a>
+            <span class="cta-block__note">No credit card. No commitment. Just golf.</span>
+        </div>
+    </section>
+
+    <!-- ── BRIDGE TO MFG ── -->
+    <section class="bridge">
+        <div class="bridge__inner">
+            <div class="bridge__copy">
+                <p class="bridge__label">What's Next</p>
+                <h3 class="bridge__title">Ready to Build a Real Swing?</h3>
+                <p class="bridge__body">
+                    Start Golf Now gets you comfortable on the course. Miyagi For Golf is where you build the swing — a
+                    proven method developed over 30 years that trains motion before ball contact, so your fundamentals
+                    are real before the pressure of a real ball.
+                </p>
+                <a href="https://miyagiforgolf.com" class="bridge__link">
+                    Learn about Miyagi For Golf →
+                </a>
+            </div>
+            <div>
+                <div class="bridge__card">
+                    <div class="bridge__card-course">Next Course</div>
+                    <div class="bridge__card-title">Miyagi For Golf</div>
+                    <div class="bridge__card-desc">
+                        The flagship training system. Movement before the ball. Sequence before speed. The method behind
+                        30 years of results — now available online.
+                    </div>
+                    <a href="https://miyagiforgolf.com" class="bridge__card-cta">Explore the Course</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="footer__brand">Swing Factory Golf Training</div>
+        <ul class="footer__links">
+            <li><a href="https://swingfactory.com">Home</a></li>
+            <li><a href="https://miyagiforgolf.com">Miyagi For Golf</a></li>
+            <li><a href="https://swingfactory.com/about/">About Don Peterson</a></li>
+            <li><a href="https://swingfactory.com/golf-instruction/mobile-instruction/">Corporate Golf</a></li>
+            <li><a href="https://swingfactory.com/contact/">Contact</a></li>
+        </ul>
+        <p class="footer__copy">© 2026 Swing Factory Golf Training, LLC. All Rights Reserved. · <a
+                href="https://swingfactory.com/privacy-policy/" style="color:rgba(255,255,255,0.3)">Privacy Policy</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Swing Sensei — Miyagi For Golf</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #060344;
+            --mid-navy: #1A3D6C;
+            --accent-blue: #405482;
+            --light-blue: #6EC1E4;
+            --green: #63CF4A;
+            --green2: #61CE70;
+            --orange: #FFA543;
+            --red: #FF3535;
+            --text-dark: #54595F;
+            --text-gray: #7A7A7A;
+            --surface: #F4F3EF;
+            --border: #E0DED8;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 68px;
+            border-bottom: 3px solid var(--green);
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .nav-logo-top {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo-sub {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-links .nav-cta a {
+            background: var(--green);
+            color: var(--navy);
+            padding: 9px 20px;
+            border-radius: 4px;
+            letter-spacing: 0.06em;
+        }
+
+        .nav-links .nav-cta a:hover {
+            background: var(--orange);
+            color: var(--white);
+        }
+
+        /* ── MASTHEAD ── */
+        .masthead {
+            background: var(--navy);
+            padding: 60px 40px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .masthead::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(99, 207, 74, 0.04) 40px,
+                    rgba(99, 207, 74, 0.04) 41px);
+            pointer-events: none;
+        }
+
+        .masthead-eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 16px;
+        }
+
+        .masthead h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: clamp(52px, 8vw, 96px);
+            line-height: 0.92;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            position: relative;
+        }
+
+        .masthead h1 em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .masthead-tagline {
+            margin-top: 20px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── CATEGORY BAR ── */
+        .category-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            height: 56px;
+        }
+
+        .category-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            flex-shrink: 0;
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.18s;
+            background: transparent;
+            color: var(--text-gray);
+            border-color: var(--border);
+        }
+
+        .cat-pill:hover,
+        .cat-pill.active {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+        }
+
+        .cat-pill.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--navy);
+        }
+
+        /* ── LAYOUT ── */
+        .page-body {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 60px;
+        }
+
+        /* ── HERO FEATURED POST ── */
+        .hero-post {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--navy);
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 460px;
+        }
+
+        .hero-post-image {
+            background: linear-gradient(135deg, var(--mid-navy) 0%, var(--accent-blue) 50%, var(--navy) 100%);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 32px;
+            min-height: 460px;
+        }
+
+        /* Decorative golf-circle graphic */
+        .hero-post-image::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            border: 60px solid rgba(99, 207, 74, 0.12);
+        }
+
+        .hero-post-image::after {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 30px solid rgba(255, 165, 67, 0.15);
+        }
+
+        .hero-img-label {
+            position: relative;
+            z-index: 2;
+            background: var(--orange);
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 3px;
+        }
+
+        .hero-post-content {
+            padding: 52px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .post-category {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 16px;
+        }
+
+        .hero-post-content h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 40px;
+            line-height: 1.05;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero-post-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 14px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.2s;
+            align-self: flex-start;
+        }
+
+        .btn-primary:hover {
+            background: var(--orange);
+            color: var(--white);
+        }
+
+        .btn-primary svg {
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ── POST GRID ── */
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .post-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.22s, box-shadow 0.22s;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(6, 3, 68, 0.12);
+        }
+
+        .card-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+        }
+
+        .card-image-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Card image color variants */
+        .card-img-1 {
+            background: linear-gradient(135deg, #1A3D6C 0%, #405482 100%);
+        }
+
+        .card-img-2 {
+            background: linear-gradient(135deg, #060344 0%, #1A3D6C 60%, #63CF4A22 100%);
+        }
+
+        .card-img-3 {
+            background: linear-gradient(135deg, #405482 0%, #6EC1E4 100%);
+        }
+
+        .card-img-4 {
+            background: linear-gradient(135deg, #1A3D6C 0%, #FFA54322 80%, #060344 100%);
+        }
+
+        .card-img-5 {
+            background: linear-gradient(135deg, #060344 0%, #63CF4A22 100%);
+        }
+
+        .card-img-6 {
+            background: linear-gradient(135deg, #405482 0%, #060344 100%);
+        }
+
+        /* Decorative circles on cards */
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 20px solid rgba(255, 255, 255, 0.06);
+            z-index: 1;
+        }
+
+        .card-cat-tag {
+            position: relative;
+            z-index: 2;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: var(--green);
+            color: var(--navy);
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-body h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 21px;
+            line-height: 1.2;
+            color: var(--navy);
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-gray);
+            font-weight: 500;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-read-time {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .card-read-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-read-link:hover {
+            color: var(--green);
+        }
+
+        /* ── LOAD MORE ── */
+        .load-more-wrap {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 14px 40px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .sidebar-widget {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .widget-header {
+            background: var(--navy);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .widget-header h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .widget-header .widget-accent {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            flex-shrink: 0;
+        }
+
+        .widget-body {
+            padding: 24px;
+        }
+
+        /* Email widget */
+        .email-widget .widget-header {
+            background: var(--green);
+        }
+
+        .email-widget .widget-header h4 {
+            color: var(--navy);
+        }
+
+        .email-widget .widget-accent {
+            background: var(--navy);
+        }
+
+        .email-widget .widget-body p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        .email-form input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .email-form input:focus {
+            border-color: var(--navy);
+        }
+
+        .email-form button {
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 13px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .email-form button:hover {
+            background: var(--green);
+            color: var(--navy);
+        }
+
+        /* Course CTA widget */
+        .course-widget {
+            background: var(--navy);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-widget::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 30px solid rgba(99, 207, 74, 0.1);
+        }
+
+        .course-widget-body {
+            padding: 28px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-widget-eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .course-widget-body h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 26px;
+            line-height: 1.1;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .course-widget-body h3 em {
+            font-style: italic;
+            color: var(--green);
+        }
+
+        .course-widget-body p {
+            font-size: 13px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 24px;
+        }
+
+        .course-widget-body .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Pull quote widget */
+        .pullquote-widget {
+            background: var(--surface);
+            border: 2px solid var(--green);
+        }
+
+        .pullquote-widget .widget-body {
+            padding: 28px 24px;
+            position: relative;
+        }
+
+        .pullquote-mark {
+            font-family: 'Fraunces', serif;
+            font-size: 80px;
+            line-height: 0.6;
+            color: var(--green);
+            opacity: 0.3;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .pullquote-widget blockquote {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 19px;
+            line-height: 1.45;
+            color: var(--navy);
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .pullquote-cite {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--orange);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Recent posts list */
+        .recent-posts {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .recent-post-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .recent-post-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .recent-post-item:first-child {
+            padding-top: 0;
+        }
+
+        .recent-num {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--border);
+            line-height: 1;
+            flex-shrink: 0;
+            width: 32px;
+            transition: color 0.2s;
+        }
+
+        .recent-post-item:hover .recent-num {
+            color: var(--green);
+        }
+
+        .recent-post-info h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .recent-post-info span {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        /* ── PULL QUOTE BREAK (full-width) ── */
+        .quote-break {
+            grid-column: 1 / -1;
+            background: var(--navy);
+            border-radius: 8px;
+            padding: 52px 64px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .quote-break::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 32px;
+            font-family: 'Fraunces', serif;
+            font-size: 260px;
+            color: rgba(99, 207, 74, 0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-break-bar {
+            width: 4px;
+            height: 100px;
+            background: var(--green);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .quote-break blockquote {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: clamp(22px, 3vw, 32px);
+            line-height: 1.4;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-break cite {
+            display: block;
+            margin-top: 16px;
+            font-family: 'Inter', sans-serif;
+            font-style: normal;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        /* ── TOPIC SECTIONS ── */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 40px;
+            font-size: 13px;
+            margin-top: 40px;
+            border-top: 3px solid var(--green);
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        footer a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .page-body {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-post {
+                grid-template-columns: 1fr;
+                grid-column: 1;
+            }
+
+            .hero-post-image {
+                min-height: 280px;
+            }
+
+            .quote-break {
+                grid-column: 1;
+            }
+
+            .load-more-wrap {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .masthead {
+                padding: 48px 20px 40px;
+            }
+
+            .page-body {
+                padding: 40px 20px;
+            }
+
+            .hero-post-content {
+                padding: 32px 28px;
+            }
+
+            .hero-post-content h2 {
+                font-size: 28px;
+            }
+
+            .post-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-break {
+                padding: 40px 28px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .quote-break-bar {
+                width: 60px;
+                height: 4px;
+            }
+
+            .category-bar {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">
+            <span class="nav-logo-top">Miyagi For Golf</span>
+            <span class="nav-logo-sub">Golf Swing Sensei</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Miyagi Online</a></li>
+            <li><a href="#">Miyagi Live</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li class="nav-cta"><a href="#">Start Free →</a></li>
+        </ul>
+    </nav>
+
+    <!-- MASTHEAD -->
+    <div class="masthead">
+        <span class="masthead-eyebrow">The Blog</span>
+        <h1>Golf Swing<br><em>Sensei</em></h1>
+        <p class="masthead-tagline">30 years of teaching. One method. Your best swing.</p>
+    </div>
+
+    <!-- CATEGORY BAR -->
+    <div class="category-bar">
+        <button class="cat-pill active">All Posts</button>
+        <button class="cat-pill">Swing Mechanics</button>
+        <button class="cat-pill">Mental Game</button>
+        <button class="cat-pill">Miyagi Ball</button>
+        <button class="cat-pill">Beginner Guides</button>
+        <button class="cat-pill">Drills & Practice</button>
+        <button class="cat-pill">Course Management</button>
+        <button class="cat-pill">Baseball Golf</button>
+        <button class="cat-pill">Equipment</button>
+    </div>
+
+    <!-- PAGE BODY -->
+    <div class="page-body">
+
+        <!-- HERO FEATURED POST -->
+        <article class="hero-post">
+            <div class="hero-post-image">
+                <span class="hero-img-label">⭐ Featured Post</span>
+            </div>
+            <div class="hero-post-content">
+                <div class="post-category">Swing Mechanics</div>
+                <h2>Why Your Practice Swing Is Better Than Your Real Swing</h2>
+                <p>The answer isn't confidence — it's the ball. Every problem in your golf swing traces back to one
+                    moment: when the club meets the ball. Here's the method that removes that moment until you're ready
+                    for it.</p>
+                <a href="#" class="btn-primary">
+                    Read the Full Post
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <div class="hero-meta">
+                    <span>
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+                            <path d="M6.5 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                        </svg>
+                        8 min read
+                    </span>
+                    <span>June 18, 2026</span>
+                    <span>Don Peterson · PGA Top 50</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- MAIN CONTENT COLUMN -->
+        <main>
+            <div class="section-label">Latest Posts</div>
+
+            <div class="post-grid">
+
+                <!-- POST 1 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-1"></div>
+                        <span class="card-cat-tag">Miyagi Ball</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>The 3-Act Method: How the Miyagi Ball System Actually Works</h3>
+                        <p>Build it. Train it. Confirm it. Three acts, one swing. Here's the full breakdown of why
+                            sequence matters more than repetition.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">6 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POST 2 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-2"></div>
+                        <span class="card-cat-tag">Beginner Guides</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Don't Start Golf Failing Like Everyone Else</h3>
+                        <p>Most beginners start with a small ball on the ground and spend years unlearning what that
+                            taught them. There's a better way in.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">5 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POST 3 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-3"></div>
+                        <span class="card-cat-tag">Drills & Practice</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>22 Beginners, A Gym Floor, and the Lesson That Changed Everything</h3>
+                        <p>The parquet floor I refused to damage became the constraint that rewrote three decades of
+                            teaching. Here's what happened that day.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">7 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POST 4 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-4"></div>
+                        <span class="card-cat-tag">Baseball Golf</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>If You Played Baseball, You're Already Halfway There</h3>
+                        <p>The skills you developed on the diamond don't disappear on the fairway. Here's how to use
+                            them instead of fight them.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">6 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POST 5 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-5"></div>
+                        <span class="card-cat-tag">Mental Game</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Motion and Ball Contact Cannot Be Learned at the Same Time</h3>
+                        <p>This is the single principle that underpins the entire MFG system — and why most range
+                            sessions make your swing worse, not better.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">5 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POST 6 -->
+                <article class="post-card">
+                    <div class="card-image">
+                        <div class="card-image-bg card-img-6"></div>
+                        <span class="card-cat-tag">Swing Mechanics</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>The Golfer's Airplane: Why Your Swing Has a Runway Problem</h3>
+                        <p>The approach angle that works for your driver is destroying your irons. The Golfer's Airplane
+                            tool exists because of exactly this.</p>
+                        <div class="card-meta">
+                            <span class="card-read-time">8 min read</span>
+                            <a href="#" class="card-read-link">Read →</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div><!-- /post-grid -->
+
+            <!-- QUOTE BREAK -->
+            <div style="margin-top: 48px;">
+                <div class="quote-break">
+                    <div class="quote-break-bar"></div>
+                    <blockquote>
+                        "My biggest coaching breakthrough came by accident — 22 beginners, a gym, and a parquet floor I
+                        refused to damage. The constraints changed how I taught that day. The results changed how I've
+                        taught ever since."
+                        <cite>— Don Peterson · PGA Top 50 · 30 Years · 100,000+ Lessons</cite>
+                    </blockquote>
+                </div>
+            </div>
+
+            <div class="load-more-wrap" style="margin-top: 40px;">
+                <button class="btn-outline">Load More Posts</button>
+            </div>
+
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- EMAIL CAPTURE -->
+            <div class="sidebar-widget email-widget">
+                <div class="widget-header">
+                    <div class="widget-accent"></div>
+                    <h4>Get Sensei Notes</h4>
+                </div>
+                <div class="widget-body">
+                    <p>Weekly swing tips, method breakdowns, and early access to new courses — straight from the dojo.
+                    </p>
+                    <div class="email-form">
+                        <input type="text" placeholder="Your first name">
+                        <input type="email" placeholder="Your email address">
+                        <button type="button">Join the Dojo →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COURSE CTA -->
+            <div class="sidebar-widget course-widget">
+                <div class="course-widget-body">
+                    <div class="course-widget-eyebrow">Flagship Course</div>
+                    <h3>Miyagi<br><em>For Golf</em></h3>
+                    <p>The complete swing-building system. Movement first. Miyagi Ball second. Real ball confirms it. No
+                        shortcuts.</p>
+                    <a href="https://learn.miyagiforgolf.com" class="btn-primary">
+                        Start the Course
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PULL QUOTE -->
+            <div class="sidebar-widget pullquote-widget">
+                <div class="widget-body">
+                    <span class="pullquote-mark">"</span>
+                    <blockquote>Beginners — don't start golf failing like everyone else. Miyagi Ball. For your best
+                        swing.</blockquote>
+                    <div class="pullquote-cite">— Don Peterson</div>
+                </div>
+            </div>
+
+            <!-- RECENT POSTS -->
+            <div class="sidebar-widget">
+                <div class="widget-header">
+                    <div class="widget-accent"></div>
+                    <h4>Popular Posts</h4>
+                </div>
+                <div class="widget-body">
+                    <ul class="recent-posts">
+                        <li class="recent-post-item">
+                            <span class="recent-num">01</span>
+                            <div class="recent-post-info">
+                                <h5>Why the Miyagi Ball Works When Nothing Else Did</h5>
+                                <span>Miyagi Ball · 6 min read</span>
+                            </div>
+                        </li>
+                        <li class="recent-post-item">
+                            <span class="recent-num">02</span>
+                            <div class="recent-post-info">
+                                <h5>The Circuit Training Approach to Golf Instruction</h5>
+                                <span>Drills & Practice · 5 min read</span>
+                            </div>
+                        </li>
+                        <li class="recent-post-item">
+                            <span class="recent-num">03</span>
+                            <div class="recent-post-info">
+                                <h5>Todd Hamilton Won the Open. Here's What He Worked On.</h5>
+                                <span>Swing Mechanics · 9 min read</span>
+                            </div>
+                        </li>
+                        <li class="recent-post-item">
+                            <span class="recent-num">04</span>
+                            <div class="recent-post-info">
+                                <h5>What Corporate Golf Events Taught Me About Teaching</h5>
+                                <span>Mental Game · 4 min read</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MIYAGI BALL PRODUCT CTA -->
+            <div class="sidebar-widget" style="background: var(--orange); border: none;">
+                <div style="padding: 28px 24px; position: relative; overflow: hidden;">
+                    <div
+                        style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.1);">
+                    </div>
+                    <div
+                        style="font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; opacity: 0.7;">
+                        The Training Tool</div>
+                    <h3
+                        style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 24px; line-height: 1.1; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px;">
+                        Miyagi Ball System</h3>
+                    <p style="font-size: 13px; line-height: 1.6; color: rgba(6,3,68,0.75); margin-bottom: 20px;">The
+                        large-ball training system that removes bad results and grooves the correct sequence. Act 2 of
+                        the method.</p>
+                    <a href="https://miyagiball.com"
+                        style="display: inline-block; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 24px; border-radius: 4px; text-decoration: none;">Learn
+                        More →</a>
+                </div>
+            </div>
+
+        </aside>
+
+    </div><!-- /page-body -->
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Golf Swing Sensei</strong> — The Miyagi For Golf Blog</p>
+        <p style="margin-top: 8px;">By <a href="#">Don Peterson</a> · PGA Top 50 Instructor · Academy Director, Iron
+            Horse Golf Club · <a href="#">miyagiforgolf.com</a></p>
+        <p style="margin-top: 12px; font-size: 12px; opacity: 0.5;">© 2026 Miyagi For Golf · Swing Factory Golf · All
+            rights reserved.</p>
+    </footer>
+
+    <script>
+        // Category filter interaction
+        document.querySelectorAll('.cat-pill').forEach(pill => {
+            pill.addEventListener('click', function () {
+                document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
