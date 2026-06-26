@@ -1,579 +1,1623 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baseball Golf — Use the skills you developed in baseball for your best golf swing.</title>
-<meta name="description" content="Don Peterson's Baseball Golf Method teaches former baseball players to use the athletic skills they already have for a powerful, consistent golf swing. Online course now available.">
-<meta property="og:title" content="Baseball Golf — Don Peterson, PGA">
-<meta property="og:description" content="You already have 80% of a great golf swing. You just don't know it yet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#060344;
-  --mid:#1A3D6C;
-  --accent:#405482;
-  --sky:#6EC1E4;
-  --green:#63CF4A;
-  --orange:#FFA543;
-  --red:#FF3535;
-  --warm:#F4F3EF;
-  --border:#E0DED8;
-  --muted:#54595F;
-  --light-muted:#7A7A7A;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;color:#333;font-size:15px;line-height:1.6;background:#fff;overflow-x:hidden}
-.page{margin:0 auto;background:#fff}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseball Golf — Use the skills you developed in baseball for your best golf swing.</title>
+  <meta name="description"
+    content="Don Peterson's Baseball Golf Method teaches former baseball players to use the athletic skills they already have for a powerful, consistent golf swing. Online course now available.">
+  <meta property="og:title" content="Baseball Golf — Don Peterson, PGA">
+  <meta property="og:description" content="You already have 80% of a great golf swing. You just don't know it yet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-/* ── NAV ── */
-.nav{background:var(--navy);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
-.nav-logo{display:flex;flex-direction:column;line-height:1}
-.nav-logo-top{font-family:'Fraunces',serif;font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.12em;text-transform:uppercase}
-.nav-logo-main{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#fff}
-.nav-logo-main span{color:var(--orange)}
-.nav-links{display:flex;gap:20px;align-items:center}
-.nav-links a{color:rgba(255,255,255,.65);font-size:12px;text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-btn{background:var(--orange);color:#fff!important;padding:8px 18px;border-radius:6px;font-weight:700!important;font-size:12px!important;letter-spacing:.02em}
+    :root {
+      --navy: #060344;
+      --mid: #1A3D6C;
+      --accent: #405482;
+      --sky: #6EC1E4;
+      --green: #63CF4A;
+      --orange: #FFA543;
+      --red: #FF3535;
+      --warm: #F4F3EF;
+      --border: #E0DED8;
+      --muted: #54595F;
+      --light-muted: #7A7A7A;
+    }
 
-/* ── HERO ── */
-.hero{background:var(--navy);padding:70px 40px 60px;position:relative;overflow:hidden}
-.hero-bg-text{position:absolute;font-family:'Fraunces',serif;font-size:260px;font-weight:900;color:rgba(255,255,255,.025);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:-.03em;line-height:1}
-.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
-.hero-eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:16px}
-.hero h1{font-family:'Fraunces',serif;font-size:64px;font-weight:900;color:#fff;line-height:1.0;margin-bottom:6px;letter-spacing:-.01em}
-.hero h1 em{color:var(--orange);font-style:italic}
-.hero-sub{font-size:16px;color:rgba(255,255,255,.6);line-height:1.75;max-width:420px;margin-bottom:32px}
-.hero-sub strong{color:#fff}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
-.btn-orange{background:var(--orange);color:#fff;padding:14px 30px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none;display:inline-block;letter-spacing:.01em;transition:opacity .2s}
-.btn-orange:hover{opacity:.88}
-.btn-ghost{background:transparent;color:#fff;padding:13px 28px;border-radius:7px;font-size:14px;border:1.5px solid rgba(255,255,255,.28);text-decoration:none;display:inline-block;transition:border-color .2s}
-.btn-ghost:hover{border-color:rgba(255,255,255,.6)}
-.hero-proof{display:flex;flex-wrap:wrap;gap:10px}
-.proof-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:30px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.65)}
-.proof-pill i{font-size:13px;color:var(--orange)}
+    html {
+      scroll-behavior: smooth
+    }
 
-/* Hero visual card */
-.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
-.formula-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.formula-block{text-align:center}
-.formula-label{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.formula-val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:#fff;line-height:1}
-.formula-val.bad{color:var(--red)}
-.formula-op{font-size:22px;color:rgba(255,255,255,.25);font-weight:300}
-.formula-eq{font-size:22px;color:var(--orange);font-weight:700}
-.formula-divider{border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
-.stat-row{display:flex;gap:16px;justify-content:center}
-.stat-item{text-align:center}
-.stat-num{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--orange);line-height:1}
-.stat-lbl{font-size:10px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
-.hero-quote{font-size:12px;color:rgba(255,255,255,.45);line-height:1.65;font-style:italic;text-align:center;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      font-size: 15px;
+      line-height: 1.6;
+      background: #fff;
+      overflow-x: hidden
+    }
 
-/* ── INSIGHT BAND ── */
-.insight-band{background:var(--orange);padding:28px 40px;display:flex;align-items:center;gap:16px}
-.insight-band i{font-size:28px;color:#fff;opacity:.7;flex-shrink:0}
-.insight-text{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:#fff;line-height:1.3}
-.insight-text em{font-style:italic;opacity:.85}
+    .page {
+      margin: 0 auto;
+      background: #fff
+    }
 
-/* ── SECTIONS ── */
-.sec{padding:52px 40px}
-.sec-alt{padding:52px 40px;background:var(--warm)}
-.sec-navy{padding:52px 40px;background:var(--navy)}
-.sec-mid{padding:52px 40px;background:var(--mid)}
-.label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--light-muted);margin-bottom:10px}
-.label-light{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:rgba(255,255,255,.38);margin-bottom:10px}
-.sec-title{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1.15;margin-bottom:10px}
-.sec-title-light{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:10px}
-.sec-title em,.sec-title-light em{color:var(--orange);font-style:italic}
-.sec-sub{font-size:14px;color:var(--muted);line-height:1.8;max-width:600px;margin-bottom:28px}
-.sec-sub-light{font-size:14px;color:rgba(255,255,255,.58);line-height:1.8;max-width:600px;margin-bottom:28px}
+    /* ── NAV ── */
+    .nav {
+      background: var(--navy);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200
+    }
 
-/* ── TWO COLUMNS ── */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.two-col-center{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1
+    }
 
-/* ── PROBLEM/SOLUTION ── */
-.diagnosis-card{background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden}
-.diagnosis-header{padding:16px 20px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.diagnosis-header.bad{background:#fff5f5;border-bottom:1px solid #ffe0e0;color:var(--red)}
-.diagnosis-header.good{background:#f5fff2;border-bottom:1px solid #d4f0cc;color:#2a7a1a}
-.diagnosis-header i{font-size:16px}
-.diagnosis-body{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-.diag-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);line-height:1.6}
-.diag-row i{font-size:15px;flex-shrink:0;margin-top:2px}
-.diag-row i.bad{color:var(--red)}
-.diag-row i.good{color:var(--green)}
+    .nav-logo-top {
+      font-family: 'Fraunces', serif;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
 
-/* ── STORY QUOTE ── */
-.story-block{border-left:4px solid var(--orange);padding:20px 22px;background:#fffaf4;border-radius:0 10px 10px 0;margin:24px 0}
-.story-block p{font-size:14px;color:var(--muted);line-height:1.8;font-style:italic}
-.story-block p + p{margin-top:10px}
+    .nav-logo-main {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff
+    }
 
-/* ── WHAT TRANSFERS ── */
-.transfer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
-.transfer-card{border-radius:10px;padding:20px;border:1px solid}
-.transfer-card.keep{background:#f5fff2;border-color:#c6e8be}
-.transfer-card.drop{background:#fff5f5;border-color:#f5c6c6}
-.tc-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.tc-label.keep{color:#2a7a1a}
-.tc-label.drop{color:var(--red)}
-.tc-title{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--navy)}
-.tc-body{font-size:12px;color:var(--muted);line-height:1.6}
+    .nav-logo-main span {
+      color: var(--orange)
+    }
 
-/* ── FORMULA SECTION ── */
-.formula-full{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:32px 0}
-.fblock{text-align:center;padding:20px 24px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:120px}
-.fblock-label{font-size:10px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-.fblock-val{font-family:'Fraunces',serif;font-size:32px;font-weight:900;line-height:1}
-.fblock-val.bad{color:var(--red)}
-.fblock-val.result{color:var(--orange)}
-.fop{font-family:'Fraunces',serif;font-size:36px;color:rgba(255,255,255,.2);line-height:1}
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center
+    }
 
-/* ── COURSE SECTION ── */
-.course-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)}
-.course-top{background:var(--navy);padding:28px 28px 22px;position:relative;overflow:hidden}
-.course-top::before{content:'⚾';position:absolute;font-size:180px;right:-20px;top:-20px;opacity:.04;line-height:1}
-.course-badge{display:inline-block;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
-.course-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:6px}
-.course-title span{color:var(--orange);font-style:italic}
-.course-subtitle{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65}
-.course-body{padding:24px 28px}
-.course-includes{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.ci-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);line-height:1.55}
-.ci-row i{font-size:15px;color:var(--green);flex-shrink:0;margin-top:2px}
-.course-price{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.price-big{font-family:'Fraunces',serif;font-size:40px;font-weight:700;color:var(--navy);line-height:1}
-.price-note{font-size:13px;color:var(--light-muted);line-height:1.5}
+    .nav-links a {
+      color: rgba(255, 255, 255, .65);
+      font-size: 12px;
+      text-decoration: none;
+      transition: color .2s
+    }
 
-/* ── PARTS ── */
-.parts-list{display:flex;flex-direction:column;gap:12px}
-.part{display:flex;gap:16px;align-items:flex-start}
-.part-num{width:36px;height:36px;border-radius:8px;background:var(--navy);color:var(--orange);font-family:'Fraunces',serif;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.part-body{}
-.part-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}
-.part-desc{font-size:12px;color:var(--muted);line-height:1.6}
+    .nav-links a:hover {
+      color: #fff
+    }
 
-/* ── ATHLETES ── */
-.athletes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.athlete{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px}
-.athlete-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
-.athlete-sport{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px}
-.athlete-detail{font-size:12px;color:rgba(255,255,255,.6);line-height:1.55;font-style:italic}
+    .nav-btn {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+      letter-spacing: .02em
+    }
 
-/* ── TESTIMONIALS ── */
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.testi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px}
-.testi-stars{color:var(--orange);font-size:13px;margin-bottom:8px;letter-spacing:2px}
-.testi-quote{font-size:13px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:12px;border-left:3px solid var(--orange);padding-left:12px}
-.testi-name{font-size:11px;font-weight:700;color:var(--navy)}
-.testi-sub{font-size:11px;color:var(--light-muted)}
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 70px 40px 60px;
+      position: relative;
+      overflow: hidden
+    }
 
-/* ── DON ── */
-.don-grid{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:start}
-.don-photo{background:var(--mid);border-radius:10px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.3);gap:10px}
-.don-photo i{font-size:42px}
-.don-photo-lbl{font-size:11px;text-align:center;padding:0 12px}
-.don-name{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
-.don-titles{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:14px}
-.creds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.cred{background:var(--warm);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--muted)}
-.quote-block{border-left:3px solid var(--orange);padding-left:14px;font-size:13px;color:var(--muted);line-height:1.8;font-style:italic}
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Fraunces', serif;
+      font-size: 260px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .025);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -.03em;
+      line-height: 1
+    }
 
-/* ── CTA ── */
-.cta-band{background:var(--navy);padding:56px 40px;text-align:center;position:relative;overflow:hidden}
-.cta-band::before{content:'⚾';position:absolute;font-size:400px;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.025;pointer-events:none;line-height:1}
-.cta-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
-.cta-title{font-family:'Fraunces',serif;font-size:52px;font-weight:900;color:#fff;line-height:1.05;margin-bottom:12px;position:relative;z-index:2}
-.cta-title em{color:var(--orange);font-style:italic}
-.cta-sub{font-size:15px;color:rgba(255,255,255,.55);max-width:500px;margin:0 auto 32px;line-height:1.75;position:relative;z-index:2}
-.cta-price-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;flex-wrap:wrap;position:relative;z-index:2}
-.cta-price{font-family:'Fraunces',serif;font-size:48px;font-weight:700;color:var(--orange)}
-.cta-price-note{font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;text-align:left}
-.guarantee{font-size:12px;color:rgba(255,255,255,.3);margin-top:16px;position:relative;z-index:2}
-.guarantee i{vertical-align:-2px}
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: center
+    }
 
-/* ── ECO / FOOTER ── */
-.eco-band{background:var(--warm);padding:24px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.eco-l{font-size:13px;color:var(--muted);line-height:1.6}
-.eco-l strong{color:var(--navy)}
-.eco-links{display:flex;gap:8px;flex-wrap:wrap}
-.eco-link{background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:11px;color:var(--mid);font-weight:600;text-decoration:none}
-.footer{background:var(--navy);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.footer-l{color:rgba(255,255,255,.55);font-size:12px}
-.footer-l strong{color:#fff}
-.footer-r{font-size:11px;color:rgba(255,255,255,.3)}
-.footer-r a{color:var(--sky);text-decoration:none}
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 16px
+    }
 
-/* ── STICKY ── */
-.sticky-cta{position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:2px solid var(--orange);padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:18px;z-index:300;flex-wrap:wrap}
-.sticky-txt{font-size:13px;color:rgba(255,255,255,.7)}
-.sticky-txt strong{color:#fff}
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.0;
+      margin-bottom: 6px;
+      letter-spacing: -.01em
+    }
 
-/* ── DIVIDER ── */
-.divider{height:1px;background:var(--border);margin:0}
-.divider-light{height:1px;background:rgba(255,255,255,.1);margin:0}
+    .hero h1 em {
+      color: var(--orange);
+      font-style: italic
+    }
 
-@media(max-width:680px){
-  .hero-inner,.two-col,.two-col-center{grid-template-columns:1fr}
-  .athletes-grid,.testi-grid,.transfer-grid{grid-template-columns:1fr 1fr}
-  .hero h1{font-size:42px}
-  .formula-full{gap:10px}
-  .don-grid{grid-template-columns:1fr}
-}
-</style>
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, .6);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 32px
+    }
+
+    .hero-sub strong {
+      color: #fff
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: .01em;
+      transition: opacity .2s
+    }
+
+    .btn-orange:hover {
+      opacity: .88
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 7px;
+      font-size: 14px;
+      border: 1.5px solid rgba(255, 255, 255, .28);
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .2s
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, .6)
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 30px;
+      padding: 7px 14px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .65)
+    }
+
+    .proof-pill i {
+      font-size: 13px;
+      color: var(--orange)
+    }
+
+    /* Hero visual card */
+    .hero-card {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px
+    }
+
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .formula-block {
+      text-align: center
+    }
+
+    .formula-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .4);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 4px
+    }
+
+    .formula-val {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1
+    }
+
+    .formula-val.bad {
+      color: var(--red)
+    }
+
+    .formula-op {
+      font-size: 22px;
+      color: rgba(255, 255, 255, .25);
+      font-weight: 300
+    }
+
+    .formula-eq {
+      font-size: 22px;
+      color: var(--orange);
+      font-weight: 700
+    }
+
+    .formula-divider {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding-top: 16px
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center
+    }
+
+    .stat-item {
+      text-align: center
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .38);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: 3px
+    }
+
+    .hero-quote {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .45);
+      line-height: 1.65;
+      font-style: italic;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 16px
+    }
+
+    /* ── INSIGHT BAND ── */
+    .insight-band {
+      background: var(--orange);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .insight-band i {
+      font-size: 28px;
+      color: #fff;
+      opacity: .7;
+      flex-shrink: 0
+    }
+
+    .insight-text {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3
+    }
+
+    .insight-text em {
+      font-style: italic;
+      opacity: .85
+    }
+
+    /* ── SECTIONS ── */
+    .sec {
+      padding: 52px 40px
+    }
+
+    .sec-alt {
+      padding: 52px 40px;
+      background: var(--warm)
+    }
+
+    .sec-navy {
+      padding: 52px 40px;
+      background: var(--navy)
+    }
+
+    .sec-mid {
+      padding: 52px 40px;
+      background: var(--mid)
+    }
+
+    .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--light-muted);
+      margin-bottom: 10px
+    }
+
+    .label-light {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: rgba(255, 255, 255, .38);
+      margin-bottom: 10px
+    }
+
+    .sec-title {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 10px
+    }
+
+    .sec-title-light {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 10px
+    }
+
+    .sec-title em,
+    .sec-title-light em {
+      color: var(--orange);
+      font-style: italic
+    }
+
+    .sec-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 28px
+    }
+
+    .sec-sub-light {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .58);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-bottom: 28px
+    }
+
+    /* ── TWO COLUMNS ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start
+    }
+
+    .two-col-center {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center
+    }
+
+    /* ── PROBLEM/SOLUTION ── */
+    .diagnosis-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .diagnosis-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .diagnosis-header.bad {
+      background: #fff5f5;
+      border-bottom: 1px solid #ffe0e0;
+      color: var(--red)
+    }
+
+    .diagnosis-header.good {
+      background: #f5fff2;
+      border-bottom: 1px solid #d4f0cc;
+      color: #2a7a1a
+    }
+
+    .diagnosis-header i {
+      font-size: 16px
+    }
+
+    .diagnosis-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .diag-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .diag-row i {
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px
+    }
+
+    .diag-row i.bad {
+      color: var(--red)
+    }
+
+    .diag-row i.good {
+      color: var(--green)
+    }
+
+    /* ── STORY QUOTE ── */
+    .story-block {
+      border-left: 4px solid var(--orange);
+      padding: 20px 22px;
+      background: #fffaf4;
+      border-radius: 0 10px 10px 0;
+      margin: 24px 0
+    }
+
+    .story-block p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-style: italic
+    }
+
+    .story-block p+p {
+      margin-top: 10px
+    }
+
+    /* ── WHAT TRANSFERS ── */
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px
+    }
+
+    .transfer-card {
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid
+    }
+
+    .transfer-card.keep {
+      background: #f5fff2;
+      border-color: #c6e8be
+    }
+
+    .transfer-card.drop {
+      background: #fff5f5;
+      border-color: #f5c6c6
+    }
+
+    .tc-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    .tc-label.keep {
+      color: #2a7a1a
+    }
+
+    .tc-label.drop {
+      color: var(--red)
+    }
+
+    .tc-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--navy)
+    }
+
+    .tc-body {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    /* ── FORMULA SECTION ── */
+    .formula-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 32px 0
+    }
+
+    .fblock {
+      text-align: center;
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .12);
+      min-width: 120px
+    }
+
+    .fblock-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .38);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 8px
+    }
+
+    .fblock-val {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1
+    }
+
+    .fblock-val.bad {
+      color: var(--red)
+    }
+
+    .fblock-val.result {
+      color: var(--orange)
+    }
+
+    .fop {
+      font-family: 'Fraunces', serif;
+      font-size: 36px;
+      color: rgba(255, 255, 255, .2);
+      line-height: 1
+    }
+
+    /* ── COURSE SECTION ── */
+    .course-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .06)
+    }
+
+    .course-top {
+      background: var(--navy);
+      padding: 28px 28px 22px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .course-top::before {
+      content: '⚾';
+      position: absolute;
+      font-size: 180px;
+      right: -20px;
+      top: -20px;
+      opacity: .04;
+      line-height: 1
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 12px
+    }
+
+    .course-title {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 6px
+    }
+
+    .course-title span {
+      color: var(--orange);
+      font-style: italic
+    }
+
+    .course-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.65
+    }
+
+    .course-body {
+      padding: 24px 28px
+    }
+
+    .course-includes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px
+    }
+
+    .ci-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55
+    }
+
+    .ci-row i {
+      font-size: 15px;
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px
+    }
+
+    .course-price {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap
+    }
+
+    .price-big {
+      font-family: 'Fraunces', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--light-muted);
+      line-height: 1.5
+    }
+
+    /* ── PARTS ── */
+    .parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .part {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start
+    }
+
+    .part-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--orange);
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .part-body {}
+
+    .part-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px
+    }
+
+    .part-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    /* ── ATHLETES ── */
+    .athletes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .athlete {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      padding: 16px
+    }
+
+    .athlete-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px
+    }
+
+    .athlete-sport {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: 6px
+    }
+
+    .athlete-detail {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .6);
+      line-height: 1.55;
+      font-style: italic
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .testi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px
+    }
+
+    .testi-stars {
+      color: var(--orange);
+      font-size: 13px;
+      margin-bottom: 8px;
+      letter-spacing: 2px
+    }
+
+    .testi-quote {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--orange);
+      padding-left: 12px
+    }
+
+    .testi-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .testi-sub {
+      font-size: 11px;
+      color: var(--light-muted)
+    }
+
+    /* ── DON ── */
+    .don-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: start
+    }
+
+    .don-photo {
+      background: var(--mid);
+      border-radius: 10px;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .3);
+      gap: 10px
+    }
+
+    .don-photo i {
+      font-size: 42px
+    }
+
+    .don-photo-lbl {
+      font-size: 11px;
+      text-align: center;
+      padding: 0 12px
+    }
+
+    .don-name {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px
+    }
+
+    .don-titles {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 14px
+    }
+
+    .creds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px
+    }
+
+    .cred {
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--orange);
+      padding-left: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-style: italic
+    }
+
+    /* ── CTA ── */
+    .cta-band {
+      background: var(--navy);
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .cta-band::before {
+      content: '⚾';
+      position: absolute;
+      font-size: 400px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: .025;
+      pointer-events: none;
+      line-height: 1
+    }
+
+    .cta-kicker {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 14px
+    }
+
+    .cta-title {
+      font-family: 'Fraunces', serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2
+    }
+
+    .cta-title em {
+      color: var(--orange);
+      font-style: italic
+    }
+
+    .cta-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, .55);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.75;
+      position: relative;
+      z-index: 2
+    }
+
+    .cta-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2
+    }
+
+    .cta-price {
+      font-family: 'Fraunces', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--orange)
+    }
+
+    .cta-price-note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .4);
+      line-height: 1.5;
+      text-align: left
+    }
+
+    .guarantee {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .3);
+      margin-top: 16px;
+      position: relative;
+      z-index: 2
+    }
+
+    .guarantee i {
+      vertical-align: -2px
+    }
+
+    /* ── ECO / FOOTER ── */
+    .eco-band {
+      background: var(--warm);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .eco-l {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .eco-l strong {
+      color: var(--navy)
+    }
+
+    .eco-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .eco-link {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 11px;
+      color: var(--mid);
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .footer {
+      background: var(--navy);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .footer-l {
+      color: rgba(255, 255, 255, .55);
+      font-size: 12px
+    }
+
+    .footer-l strong {
+      color: #fff
+    }
+
+    .footer-r {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .3)
+    }
+
+    .footer-r a {
+      color: var(--sky);
+      text-decoration: none
+    }
+
+    /* ── STICKY ── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 2px solid var(--orange);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 300;
+      flex-wrap: wrap
+    }
+
+    .sticky-txt {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .7)
+    }
+
+    .sticky-txt strong {
+      color: #fff
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0
+    }
+
+    .divider-light {
+      height: 1px;
+      background: rgba(255, 255, 255, .1);
+      margin: 0
+    }
+
+    @media(max-width:680px) {
+
+      .hero-inner,
+      .two-col,
+      .two-col-center {
+        grid-template-columns: 1fr
+      }
+
+      .athletes-grid,
+      .testi-grid,
+      .transfer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .hero h1 {
+        font-size: 42px
+      }
+
+      .formula-full {
+        gap: 10px
+      }
+
+      .don-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="page">
+  <div class="page">
 
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav-logo">
-    <div class="nav-logo-top">Don Peterson, PGA</div>
-    <div class="nav-logo-main">Baseball <span>Golf</span></div>
-  </div>
-  <div class="nav-links">
-    <a href="#method">The Method</a>
-    <a href="#course">The Course</a>
-    <a href="#don">About Don</a>
-    <a href="#order" class="nav-btn">Enroll Now</a>
-  </div>
-</nav>
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="nav-logo-top">Don Peterson, PGA</div>
+        <div class="nav-logo-main">Baseball <span>Golf</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#method">The Method</a>
+        <a href="#course">The Course</a>
+        <a href="#don">About Don</a>
+        <a href="#order" class="nav-btn">Enroll Now</a>
+      </div>
+    </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-text">BASEBALL GOLF</div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">Don Peterson, PGA · 30+ Years · 100,000+ Lessons</div>
-      <h1>You already<br>have <em>80%</em><br>of it.</h1>
-      <p class="hero-sub">Use the skills you developed in baseball for your best golf swing. You learned to rotate. To load. To drive from the ground up. <strong>That's exactly what golf requires.</strong> You just need someone to aim what you already have.</p>
-      <div class="hero-btns">
-        <a href="#order" class="btn-orange">Enroll in the Course →</a>
-        <a href="#method" class="btn-ghost">See the method</a>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg-text">BASEBALL GOLF</div>
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">Don Peterson, PGA · 30+ Years · 100,000+ Lessons</div>
+          <h1>You already<br>have <em>80%</em><br>of it.</h1>
+          <p class="hero-sub">Use the skills you developed in baseball for your best golf swing. You learned to rotate.
+            To load. To drive from the ground up. <strong>That's exactly what golf requires.</strong> You just need
+            someone to aim what you already have.</p>
+          <div class="hero-btns">
+            <a href="#order" class="btn-orange">Enroll in the Course →</a>
+            <a href="#method" class="btn-ghost">See the method</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-pill"><i class="ti ti-award"></i>PGA Top 50 Instructor (3×)</div>
+            <div class="proof-pill"><i class="ti ti-users"></i>100,000+ lessons taught</div>
+            <div class="proof-pill"><i class="ti ti-book"></i>Best-selling book</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div>
+            <div
+              style="font-size:10px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">
+              The core diagnosis</div>
+            <div class="formula-row">
+              <div class="formula-block">
+                <div class="formula-label">Cause</div>
+                <div class="formula-val bad" style="font-size:22px">Lift</div>
+              </div>
+              <div class="formula-op">+</div>
+              <div class="formula-block">
+                <div class="formula-label">Cause</div>
+                <div class="formula-val bad" style="font-size:22px">Flip</div>
+              </div>
+              <div class="formula-eq">=</div>
+              <div class="formula-block">
+                <div class="formula-label">Result</div>
+                <div class="formula-val bad" style="font-size:22px">Slice</div>
+              </div>
+            </div>
+          </div>
+          <div class="formula-divider">
+            <div style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:14px">The slice you
+              can't get rid of isn't because you played baseball. It's because nobody told you your throwing motions are
+              the fix — and that embracing your athleticism is how the game is supposed to be played.</div>
+            <div class="stat-row">
+              <div class="stat-item">
+                <div class="stat-num">80%</div>
+                <div class="stat-lbl">already in you</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">27</div>
+                <div class="stat-lbl">precision drills</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">30+</div>
+                <div class="stat-lbl">years proven</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-quote">"Although this book may not be the first time someone has made the connection between
+            the athletic motions shared by baseball and golf, the presentation of concepts, drills and training routines
+            is the most comprehensive connection yet."<br><strong
+              style="color:rgba(255,255,255,.55);font-style:normal">— Davey Johnson, New York Mets</strong></div>
+        </div>
       </div>
-      <div class="hero-proof">
-        <div class="proof-pill"><i class="ti ti-award"></i>PGA Top 50 Instructor (3×)</div>
-        <div class="proof-pill"><i class="ti ti-users"></i>100,000+ lessons taught</div>
-        <div class="proof-pill"><i class="ti ti-book"></i>Best-selling book</div>
-      </div>
+    </section>
+
+    <!-- INSIGHT BAND -->
+    <div class="insight-band">
+      <i class="ti ti-bulb"></i>
+      <div class="insight-text">Throwers find golf. Hitters fight it. <em>This course is for both — and it explains
+          why.</em></div>
     </div>
-    <div class="hero-card">
-      <div>
-        <div style="font-size:10px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">The core diagnosis</div>
-        <div class="formula-row">
-          <div class="formula-block">
-            <div class="formula-label">Cause</div>
-            <div class="formula-val bad" style="font-size:22px">Lift</div>
+
+    <!-- THE PROBLEM -->
+    <section class="sec-navy" id="method">
+      <div class="label-light">Why baseball players struggle</div>
+      <div class="sec-title-light">You stopped being an athlete the second you<br><em>saw the ball on the ground.</em>
+      </div>
+      <p class="sec-sub-light">A pitcher who played fifteen years has a beautiful swing on day one. A hitter with the
+        same athleticism fights a slice for twenty years. Same locker room. Same genetics. Here's the difference.</p>
+
+      <div class="formula-full">
+        <div class="fblock">
+          <div class="fblock-label">The ball is low</div>
+          <div class="fblock-val bad">LIFT</div>
+        </div>
+        <div class="fop">+</div>
+        <div class="fblock">
+          <div class="fblock-label">The ball is small</div>
+          <div class="fblock-val bad">FLIP</div>
+        </div>
+        <div class="fop">=</div>
+        <div class="fblock">
+          <div class="fblock-label">Every. Time.</div>
+          <div class="fblock-val result">SLICE</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;max-width:640px">
+        <div
+          style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px">
+          <div
+            style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--red);flex-shrink:0;line-height:1;margin-top:2px">
+            1</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">The Lift — the ball is on the
+              ground, the brain tries to get under it</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7">Arms go up. Shoulders tilt. The
+              swing gets steep — nothing like the rotational motion your body makes at a chest-high pitch. Baseball gave
+              you the right swing. The ground triggers the wrong one.</div>
           </div>
-          <div class="formula-op">+</div>
-          <div class="formula-block">
-            <div class="formula-label">Cause</div>
-            <div class="formula-val bad" style="font-size:22px">Flip</div>
-          </div>
-          <div class="formula-eq">=</div>
-          <div class="formula-block">
-            <div class="formula-label">Result</div>
-            <div class="formula-val bad" style="font-size:22px">Slice</div>
+        </div>
+        <div
+          style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px">
+          <div
+            style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--red);flex-shrink:0;line-height:1;margin-top:2px">
+            2</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">The Flip — the ball is sitting
+              still, the brain panics and scoops it</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7">The wrists break down at impact. The
+              lag dies. Fat shot or top — every time. Not your baseball. The stationary ball.</div>
           </div>
         </div>
       </div>
-      <div class="formula-divider">
-        <div style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:14px">The slice you can't get rid of isn't because you played baseball. It's because nobody told you your throwing motions are the fix — and that embracing your athleticism is how the game is supposed to be played.</div>
-        <div class="stat-row">
-          <div class="stat-item"><div class="stat-num">80%</div><div class="stat-lbl">already in you</div></div>
-          <div class="stat-item"><div class="stat-num">27</div><div class="stat-lbl">precision drills</div></div>
-          <div class="stat-item"><div class="stat-num">30+</div><div class="stat-lbl">years proven</div></div>
+
+      <div style="margin-top:22px;font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;max-width:580px">This course
+        trains you how your athleticism can work in your golf swing. The fix is to embrace your baseball throwing
+        motions — not fight them.</div>
+    </section>
+
+    <!-- WHAT TRANSFERS -->
+    <section class="sec-alt">
+      <div class="label">The Sort</div>
+      <div class="sec-title">Keep what works.<br><em>Leave the rest at home plate.</em></div>
+      <p class="sec-sub">The Baseball Golf Method is built on a simple principle: separate the baseball that transfers
+        from the baseball that doesn't. Most players have never had anyone do this for them.</p>
+      <div class="transfer-grid" style="grid-template-columns:1fr 1fr;max-width:640px">
+        <div class="transfer-card keep">
+          <div class="tc-label keep">✓ Transfers directly</div>
+          <div class="tc-title">The throwing motion</div>
+          <div class="tc-body">Step. Load. Rotate. Release. The pitcher's wind-up and the golfer's takeaway are the same
+            motion in different clothes. The most expensive part of your golf swing is already installed.</div>
+        </div>
+        <div class="transfer-card drop">
+          <div class="tc-label drop">✗ Leave it at home plate</div>
+          <div class="tc-title">Squash the bug</div>
+          <div class="tc-body">Pinning the back foot prevents the hips from clearing. The club gets stuck. This one cue
+            from your baseball days is directly responsible for your slice.</div>
         </div>
       </div>
-      <div class="hero-quote">"Although this book may not be the first time someone has made the connection between the athletic motions shared by baseball and golf, the presentation of concepts, drills and training routines is the most comprehensive connection yet."<br><strong style="color:rgba(255,255,255,.55);font-style:normal">— Davey Johnson, New York Mets</strong></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- INSIGHT BAND -->
-<div class="insight-band">
-  <i class="ti ti-bulb"></i>
-  <div class="insight-text">Throwers find golf. Hitters fight it. <em>This course is for both — and it explains why.</em></div>
-</div>
-
-<!-- THE PROBLEM -->
-<section class="sec-navy" id="method">
-  <div class="label-light">Why baseball players struggle</div>
-  <div class="sec-title-light">You stopped being an athlete the second you<br><em>saw the ball on the ground.</em></div>
-  <p class="sec-sub-light">A pitcher who played fifteen years has a beautiful swing on day one. A hitter with the same athleticism fights a slice for twenty years. Same locker room. Same genetics. Here's the difference.</p>
-
-  <div class="formula-full">
-    <div class="fblock">
-      <div class="fblock-label">The ball is low</div>
-      <div class="fblock-val bad">LIFT</div>
-    </div>
-    <div class="fop">+</div>
-    <div class="fblock">
-      <div class="fblock-label">The ball is small</div>
-      <div class="fblock-val bad">FLIP</div>
-    </div>
-    <div class="fop">=</div>
-    <div class="fblock">
-      <div class="fblock-label">Every. Time.</div>
-      <div class="fblock-val result">SLICE</div>
-    </div>
-  </div>
-
-  <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;max-width:640px">
-    <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px">
-      <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--red);flex-shrink:0;line-height:1;margin-top:2px">1</div>
-      <div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">The Lift — the ball is on the ground, the brain tries to get under it</div><div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7">Arms go up. Shoulders tilt. The swing gets steep — nothing like the rotational motion your body makes at a chest-high pitch. Baseball gave you the right swing. The ground triggers the wrong one.</div></div>
-    </div>
-    <div style="display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:18px">
-      <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--red);flex-shrink:0;line-height:1;margin-top:2px">2</div>
-      <div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">The Flip — the ball is sitting still, the brain panics and scoops it</div><div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7">The wrists break down at impact. The lag dies. Fat shot or top — every time. Not your baseball. The stationary ball.</div></div>
-    </div>
-  </div>
-
-  <div style="margin-top:22px;font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;max-width:580px">This course trains you how your athleticism can work in your golf swing. The fix is to embrace your baseball throwing motions — not fight them.</div>
-</section>
-
-<!-- WHAT TRANSFERS -->
-<section class="sec-alt">
-  <div class="label">The Sort</div>
-  <div class="sec-title">Keep what works.<br><em>Leave the rest at home plate.</em></div>
-  <p class="sec-sub">The Baseball Golf Method is built on a simple principle: separate the baseball that transfers from the baseball that doesn't. Most players have never had anyone do this for them.</p>
-  <div class="transfer-grid" style="grid-template-columns:1fr 1fr;max-width:640px">
-    <div class="transfer-card keep">
-      <div class="tc-label keep">✓ Transfers directly</div>
-      <div class="tc-title">The throwing motion</div>
-      <div class="tc-body">Step. Load. Rotate. Release. The pitcher's wind-up and the golfer's takeaway are the same motion in different clothes. The most expensive part of your golf swing is already installed.</div>
-    </div>
-    <div class="transfer-card drop">
-      <div class="tc-label drop">✗ Leave it at home plate</div>
-      <div class="tc-title">Squash the bug</div>
-      <div class="tc-body">Pinning the back foot prevents the hips from clearing. The club gets stuck. This one cue from your baseball days is directly responsible for your slice.</div>
-    </div>
-  </div>
-</section>
-
-<!-- STORY SECTION -->
-<section class="sec" id="story">
-  <div class="label">From the lesson tee</div>
-  <div class="two-col-center">
-    <div>
-      <div class="sec-title">The man in<br>the <em>baseball cap.</em></div>
-      <div class="story-block">
-        <p>"Coach, I gotta warn you. I played baseball. I think it's screwing up my golf swing."</p>
-        <p>I've heard this sentence so many times I could finish it for him. He hits a few balls. The ball goes right. Then more right. He turns to me, palms up. <em>"See? Baseball. Killing me."</em></p>
-        <p>He's wrong. Not about the slice — the slice is real. He's wrong about the cause.</p>
-      </div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8">By the end of his fourth lesson, he was hitting baseballs off a knee-high tee with a perfect rotational swing. By the end of his eighth lesson, he was hitting golf balls off the turf with the same swing.</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-top:12px">He didn't change his baseball. He changed his understanding of what golf actually asked of a baseball-built body.</p>
-    </div>
-    <div>
-      <div style="background:var(--warm);border-radius:12px;padding:28px">
-        <div style="font-size:11px;color:var(--light-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px">Athletes who found it</div>
-        <div class="athletes-grid" style="grid-template-columns:1fr 1fr">
-          <div class="athlete" style="background:#fff;border-color:var(--border)">
-            <div class="athlete-name" style="color:var(--navy)">John Smoltz</div>
-            <div class="athlete-sport" style="color:var(--light-muted)">MLB pitcher</div>
-            <div class="athlete-detail" style="color:var(--muted)">Sub-2 handicap. Thrower. Finds golf.</div>
+    <!-- STORY SECTION -->
+    <section class="sec" id="story">
+      <div class="label">From the lesson tee</div>
+      <div class="two-col-center">
+        <div>
+          <div class="sec-title">The man in<br>the <em>baseball cap.</em></div>
+          <div class="story-block">
+            <p>"Coach, I gotta warn you. I played baseball. I think it's screwing up my golf swing."</p>
+            <p>I've heard this sentence so many times I could finish it for him. He hits a few balls. The ball goes
+              right. Then more right. He turns to me, palms up. <em>"See? Baseball. Killing me."</em></p>
+            <p>He's wrong. Not about the slice — the slice is real. He's wrong about the cause.</p>
           </div>
-          <div class="athlete" style="background:#fff;border-color:var(--border)">
-            <div class="athlete-name" style="color:var(--navy)">Tom Glavine</div>
-            <div class="athlete-sport" style="color:var(--light-muted)">MLB pitcher</div>
-            <div class="athlete-detail" style="color:var(--muted)">2.8 handicap. Same motion, different ball.</div>
-          </div>
-          <div class="athlete" style="background:#fff;border-color:var(--border)">
-            <div class="athlete-name" style="color:var(--navy)">Sam Byrd</div>
-            <div class="athlete-sport" style="color:var(--light-muted)">NY Yankees → PGA</div>
-            <div class="athlete-detail" style="color:var(--muted)">6 PGA Tour wins. Called longest hitter by Bobby Jones.</div>
-          </div>
-          <div class="athlete" style="background:#fff;border-color:var(--border)">
-            <div class="athlete-name" style="color:var(--navy)">John Brodie</div>
-            <div class="athlete-sport" style="color:var(--light-muted)">NFL QB</div>
-            <div class="athlete-detail" style="color:var(--muted)">From quarterback to the Senior PGA Tour.</div>
-          </div>
+          <p style="font-size:14px;color:var(--muted);line-height:1.8">By the end of his fourth lesson, he was hitting
+            baseballs off a knee-high tee with a perfect rotational swing. By the end of his eighth lesson, he was
+            hitting golf balls off the turf with the same swing.</p>
+          <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-top:12px">He didn't change his baseball. He
+            changed his understanding of what golf actually asked of a baseball-built body.</p>
         </div>
-        <div style="margin-top:14px;font-size:12px;color:var(--light-muted);line-height:1.65;font-style:italic;border-top:1px solid var(--border);padding-top:14px">Throwers find golf. Hitters fight it. The course gives hitters what throwers already have — naturally.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- THE COURSE -->
-<section class="sec-alt" id="course">
-  <div class="label">The online course</div>
-  <div class="sec-title">Baseball Golf —<br><em>The Complete Method.</em></div>
-  <p class="sec-sub">27 precision drills. A ground-up training system built over 30 years on the lesson tee. Now available as a complete online course through Miyagi For Golf on LearnWorlds.</p>
-  <div class="two-col-center">
-    <div class="course-card">
-      <div class="course-top">
-        <div class="course-badge">Online Course · LearnWorlds</div>
-        <div class="course-title">Baseball <span>Golf</span></div>
-        <div class="course-subtitle">Train Your Body to Play Great Golf Using the Natural Motions of Baseball — Don Peterson with Phil Nero</div>
-      </div>
-      <div class="course-body">
-        <div class="course-includes">
-          <div class="ci-row"><i class="ti ti-video"></i>Complete video instruction — all 27 drills demonstrated</div>
-          <div class="ci-row"><i class="ti ti-books"></i>The Sort — exactly what transfers from baseball and what doesn't</div>
-          <div class="ci-row"><i class="ti ti-line-height"></i>Elevated training progression — ball off the ground until your swing is built</div>
-          <div class="ci-row"><i class="ti ti-hand-stop"></i>Wrist work — the release baseball players have never made before</div>
-          <div class="ci-row"><i class="ti ti-target"></i>The aim system — how to stop swinging at the ball and start swinging through it</div>
-          <div class="ci-row"><i class="ti ti-users"></i>Access to the Miyagi For Golf student community</div>
-          <div class="ci-row"><i class="ti ti-refresh"></i>Lifetime access — learn at your own pace</div>
-        </div>
-        <div class="course-price">
-          <div class="price-big">$97</div>
-          <div class="price-note">One-time purchase<br>Lifetime access · All devices</div>
-        </div>
-        <a href="https://learn.miyagiforgolf.com" class="btn-orange" style="width:100%;text-align:center;display:block">Enroll Now — $97 →</a>
-      </div>
-    </div>
-    <div>
-      <div class="label" style="margin-bottom:16px">What you'll cover</div>
-      <div class="parts-list">
-        <div class="part">
-          <div class="part-num">1</div>
-          <div class="part-body">
-            <div class="part-name">The Sort</div>
-            <div class="part-desc">What baseball gave you. What baseball cost you. And how to tell the difference once and for all.</div>
-          </div>
-        </div>
-        <div class="part">
-          <div class="part-num">2</div>
-          <div class="part-body">
-            <div class="part-name">The Reclaim</div>
-            <div class="part-desc">The throwing motion, the wind-up, the body that throws itself, the delivery. Aiming your baseball-built athleticism at a golf ball.</div>
-          </div>
-        </div>
-        <div class="part">
-          <div class="part-num">3</div>
-          <div class="part-body">
-            <div class="part-name">The Wrist Work</div>
-            <div class="part-desc">The release baseball players have never made. Different from baseball. Different from the flip. Specific, trainable, and it works.</div>
-          </div>
-        </div>
-        <div class="part">
-          <div class="part-num">4</div>
-          <div class="part-body">
-            <div class="part-name">Elevated Training</div>
-            <div class="part-desc">Ball off the ground and stays off until your swing is built — then comes back to the turf in stages. Stop practicing failure.</div>
+        <div>
+          <div style="background:var(--warm);border-radius:12px;padding:28px">
+            <div
+              style="font-size:11px;color:var(--light-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px">
+              Athletes who found it</div>
+            <div class="athletes-grid" style="grid-template-columns:1fr 1fr">
+              <div class="athlete" style="background:#fff;border-color:var(--border)">
+                <div class="athlete-name" style="color:var(--navy)">John Smoltz</div>
+                <div class="athlete-sport" style="color:var(--light-muted)">MLB pitcher</div>
+                <div class="athlete-detail" style="color:var(--muted)">Sub-2 handicap. Thrower. Finds golf.</div>
+              </div>
+              <div class="athlete" style="background:#fff;border-color:var(--border)">
+                <div class="athlete-name" style="color:var(--navy)">Tom Glavine</div>
+                <div class="athlete-sport" style="color:var(--light-muted)">MLB pitcher</div>
+                <div class="athlete-detail" style="color:var(--muted)">2.8 handicap. Same motion, different ball.</div>
+              </div>
+              <div class="athlete" style="background:#fff;border-color:var(--border)">
+                <div class="athlete-name" style="color:var(--navy)">Sam Byrd</div>
+                <div class="athlete-sport" style="color:var(--light-muted)">NY Yankees → PGA</div>
+                <div class="athlete-detail" style="color:var(--muted)">6 PGA Tour wins. Called longest hitter by Bobby
+                  Jones.</div>
+              </div>
+              <div class="athlete" style="background:#fff;border-color:var(--border)">
+                <div class="athlete-name" style="color:var(--navy)">John Brodie</div>
+                <div class="athlete-sport" style="color:var(--light-muted)">NFL QB</div>
+                <div class="athlete-detail" style="color:var(--muted)">From quarterback to the Senior PGA Tour.</div>
+              </div>
+            </div>
+            <div
+              style="margin-top:14px;font-size:12px;color:var(--light-muted);line-height:1.65;font-style:italic;border-top:1px solid var(--border);padding-top:14px">
+              Throwers find golf. Hitters fight it. The course gives hitters what throwers already have — naturally.
+            </div>
           </div>
         </div>
       </div>
-      <div style="margin-top:20px;background:var(--navy);border-radius:10px;padding:18px">
-        <div style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:6px">Part of the Miyagi For Golf ecosystem</div>
-        <div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.65">Baseball Golf is course 3 in the full Miyagi For Golf curriculum — after Start Golf Now (free) and Miyagi For Golf (flagship). Take it standalone or as part of the complete system.</div>
-        <a href="https://miyagiforgolf.com" style="display:inline-block;margin-top:12px;font-size:12px;color:var(--sky);text-decoration:none">Learn about the full system →</a>
+    </section>
+
+    <!-- THE COURSE -->
+    <section class="sec-alt" id="course">
+      <div class="label">The online course</div>
+      <div class="sec-title">Baseball Golf —<br><em>The Complete Method.</em></div>
+      <p class="sec-sub">27 precision drills. A ground-up training system built over 30 years on the lesson tee. Now
+        available as a complete online course through Miyagi For Golf on LearnWorlds.</p>
+      <div class="two-col-center">
+        <div class="course-card">
+          <div class="course-top">
+            <div class="course-badge">Online Course · LearnWorlds</div>
+            <div class="course-title">Baseball <span>Golf</span></div>
+            <div class="course-subtitle">Train Your Body to Play Great Golf Using the Natural Motions of Baseball — Don
+              Peterson with Phil Nero</div>
+          </div>
+          <div class="course-body">
+            <div class="course-includes">
+              <div class="ci-row"><i class="ti ti-video"></i>Complete video instruction — all 27 drills demonstrated
+              </div>
+              <div class="ci-row"><i class="ti ti-books"></i>The Sort — exactly what transfers from baseball and what
+                doesn't</div>
+              <div class="ci-row"><i class="ti ti-line-height"></i>Elevated training progression — ball off the ground
+                until your swing is built</div>
+              <div class="ci-row"><i class="ti ti-hand-stop"></i>Wrist work — the release baseball players have never
+                made before</div>
+              <div class="ci-row"><i class="ti ti-target"></i>The aim system — how to stop swinging at the ball and
+                start swinging through it</div>
+              <div class="ci-row"><i class="ti ti-users"></i>Access to the Miyagi For Golf student community</div>
+              <div class="ci-row"><i class="ti ti-refresh"></i>Lifetime access — learn at your own pace</div>
+            </div>
+            <div class="course-price">
+              <div class="price-big">$97</div>
+              <div class="price-note">One-time purchase<br>Lifetime access · All devices</div>
+            </div>
+            <a href="https://learn.miyagiforgolf.com" class="btn-orange"
+              style="width:100%;text-align:center;display:block">Enroll Now — $97 →</a>
+          </div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:16px">What you'll cover</div>
+          <div class="parts-list">
+            <div class="part">
+              <div class="part-num">1</div>
+              <div class="part-body">
+                <div class="part-name">The Sort</div>
+                <div class="part-desc">What baseball gave you. What baseball cost you. And how to tell the difference
+                  once and for all.</div>
+              </div>
+            </div>
+            <div class="part">
+              <div class="part-num">2</div>
+              <div class="part-body">
+                <div class="part-name">The Reclaim</div>
+                <div class="part-desc">The throwing motion, the wind-up, the body that throws itself, the delivery.
+                  Aiming your baseball-built athleticism at a golf ball.</div>
+              </div>
+            </div>
+            <div class="part">
+              <div class="part-num">3</div>
+              <div class="part-body">
+                <div class="part-name">The Wrist Work</div>
+                <div class="part-desc">The release baseball players have never made. Different from baseball. Different
+                  from the flip. Specific, trainable, and it works.</div>
+              </div>
+            </div>
+            <div class="part">
+              <div class="part-num">4</div>
+              <div class="part-body">
+                <div class="part-name">Elevated Training</div>
+                <div class="part-desc">Ball off the ground and stays off until your swing is built — then comes back to
+                  the turf in stages. Stop practicing failure.</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;background:var(--navy);border-radius:10px;padding:18px">
+            <div style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:6px">Part of the Miyagi For Golf
+              ecosystem</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.65">Baseball Golf is course 3 in the
+              full Miyagi For Golf curriculum — after Start Golf Now (free) and Miyagi For Golf (flagship). Take it
+              standalone or as part of the complete system.</div>
+            <a href="https://miyagiforgolf.com"
+              style="display:inline-block;margin-top:12px;font-size:12px;color:var(--sky);text-decoration:none">Learn
+              about the full system →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="sec">
+      <div class="label">What students say</div>
+      <div class="sec-title">From the lesson tee<br>to the <em>first tee.</em></div>
+      <div style="margin-bottom:24px"></div>
+      <div class="testi-grid">
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"I played college ball and fought a slice for fifteen years. Two weeks into this
+            program I understood what I'd been doing wrong. The lift and the flip — nobody ever named it for me before."
+          </div>
+          <div class="testi-name">Mike D.</div>
+          <div class="testi-sub">Former college shortstop · Atlanta, GA</div>
+        </div>
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"The elevated training progression is the breakthrough. Getting the ball off the
+            ground until my swing was built — that's when everything clicked. My baseball finally started working for
+            me."</div>
+          <div class="testi-name">Tom R.</div>
+          <div class="testi-sub">Recreational softball player · Alpharetta, GA</div>
+        </div>
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"Don explained throwers vs. hitters and I immediately knew which category my problems
+            came from. The course is built around that distinction. Most precise golf instruction I've ever taken."
+          </div>
+          <div class="testi-name">Kevin B.</div>
+          <div class="testi-sub">Former pitcher · Miyagi For Golf student</div>
+        </div>
+      </div>
+      <div
+        style="margin-top:22px;background:var(--warm);border-radius:10px;padding:20px 24px;display:flex;align-items:start;gap:14px">
+        <div style="font-size:28px;color:var(--orange);flex-shrink:0;margin-top:-4px">"</div>
+        <div>
+          <div style="font-size:14px;color:var(--muted);line-height:1.8;font-style:italic">Don Peterson's Baseball Golf
+            Swing Method is certainly one of the most creative and comprehensive ideas for improving your game that I
+            have ever seen. It takes what you already know how to do, and turns it into a powerful and consistent golf
+            swing.</div>
+          <div style="margin-top:8px;font-size:12px;color:var(--light-muted);font-weight:600">— Lorin Anderson, Former
+            Managing Editor, GOLF Magazine · Creator of the GOLF Magazine Top 100 Teachers program</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT DON -->
+    <div class="divider"></div>
+    <section class="sec" id="don">
+      <div class="label">The instructor behind Baseball Golf</div>
+      <div class="don-grid">
+        <div class="don-photo">
+          <div class="don-photo-lbl"><img style="height: 181px;" src="../images/don.png" alt=""></div>
+        </div>
+        <div>
+          <div class="don-name">Don Peterson, PGA</div>
+          <div class="don-titles">Academy Director, Iron Horse Golf Club · Featured Pro, Hotel at Avalon, Alpharetta
+            GA<br>Author · Inventor · Golf Range Magazine Top 50 Instructor (3×)</div>
+          <div class="creds">
+            <span class="cred">PGA Top 50 Instructor (2009, 2010, 2011)</span>
+            <span class="cred">100,000+ lessons</span>
+            <span class="cred">30+ years teaching</span>
+            <span class="cred">Golf Range Magazine</span>
+            <span class="cred">Author, Baseball Golf</span>
+            <span class="cred">Creator, Miyagi For Golf</span>
+          </div>
+          <div class="quote-block">"I started teaching the baseball-to-golf transfer in the 1980s. The science caught up
+            about thirty years later. This book — and this course — isn't a translation of someone else's research. It's
+            the field manual the research is now confirming."</div>
+          <div style="margin-top:16px;font-size:12px;color:var(--light-muted)">Notable students</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">
+            <span class="cred">Todd Hamilton — 2004 Open Champion</span>
+            <span class="cred">Jeff Foxworthy</span>
+            <span class="cred">Brett Favre</span>
+            <span class="cred">Many of the Atlanta Braves</span>
+            <span class="cred">AT&T</span>
+            <span class="cred">Anheuser-Busch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" id="order">
+      <div class="cta-kicker">Ready to stop fighting it?</div>
+      <div class="cta-title">Put the<br><em>athlete back.</em></div>
+      <p class="cta-sub">Use the skills you developed in baseball for your best golf swing. One course. One price.
+        Everything you need to stop practicing failure.</p>
+      <div class="cta-price-row">
+        <div class="cta-price">$97</div>
+        <div class="cta-price-note">One-time purchase<br>Lifetime access · All devices</div>
+      </div>
+      <a href="https://learn.miyagiforgolf.com" class="btn-orange"
+        style="font-size:16px;padding:16px 44px;letter-spacing:.02em">Enroll in Baseball Golf — $97 →</a>
+      <p class="guarantee"><i class="ti ti-shield-check"></i> 30-day satisfaction guarantee · Delivered via Miyagi For
+        Golf on LearnWorlds · Part of the Miyagi For Golf ecosystem</p>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <div class="eco-band">
+      <div class="eco-l"><strong>Part of the Miyagi For Golf training ecosystem</strong><br>Baseball Golf is one course
+        in Don Peterson's complete golf training system.</div>
+      <div class="eco-links">
+        <a href="https://miyagiforgolf.com" class="eco-link">miyagiforgolf.com ↗</a>
+        <a href="https://swingfactory.com" class="eco-link">swingfactory.com ↗</a>
+        <a href="https://miyagiball.com" class="eco-link">miyagiball.com ↗</a>
       </div>
     </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-l"><strong>Baseball Golf</strong> · baseballgolfswingmethod.com · Iron Horse Golf Club, Milton,
+        GA · (678) 992-5600</div>
+      <div class="footer-r">© 2026 Miyagi For Golf Holdings, LLC · <a
+          href="https://swingfactory.com/privacy-policy/">Privacy</a> · <a
+          href="https://swingfactory.com/terms-of-service/">Terms</a></div>
+    </footer>
+
   </div>
-</section>
 
-<!-- TESTIMONIALS -->
-<section class="sec">
-  <div class="label">What students say</div>
-  <div class="sec-title">From the lesson tee<br>to the <em>first tee.</em></div>
-  <div style="margin-bottom:24px"></div>
-  <div class="testi-grid">
-    <div class="testi">
-      <div class="testi-stars">★★★★★</div>
-      <div class="testi-quote">"I played college ball and fought a slice for fifteen years. Two weeks into this program I understood what I'd been doing wrong. The lift and the flip — nobody ever named it for me before."</div>
-      <div class="testi-name">Mike D.</div>
-      <div class="testi-sub">Former college shortstop · Atlanta, GA</div>
-    </div>
-    <div class="testi">
-      <div class="testi-stars">★★★★★</div>
-      <div class="testi-quote">"The elevated training progression is the breakthrough. Getting the ball off the ground until my swing was built — that's when everything clicked. My baseball finally started working for me."</div>
-      <div class="testi-name">Tom R.</div>
-      <div class="testi-sub">Recreational softball player · Alpharetta, GA</div>
-    </div>
-    <div class="testi">
-      <div class="testi-stars">★★★★★</div>
-      <div class="testi-quote">"Don explained throwers vs. hitters and I immediately knew which category my problems came from. The course is built around that distinction. Most precise golf instruction I've ever taken."</div>
-      <div class="testi-name">Kevin B.</div>
-      <div class="testi-sub">Former pitcher · Miyagi For Golf student</div>
-    </div>
+  <!-- STICKY CTA -->
+  <div class="sticky-cta">
+    <span class="sticky-txt"><strong>Baseball Golf</strong> — Use the skills you developed in baseball for your best
+      golf swing.</span>
+    <a href="#order" class="btn-orange" style="font-size:13px;padding:9px 20px">Enroll Now — $97</a>
   </div>
-  <div style="margin-top:22px;background:var(--warm);border-radius:10px;padding:20px 24px;display:flex;align-items:start;gap:14px">
-    <div style="font-size:28px;color:var(--orange);flex-shrink:0;margin-top:-4px">"</div>
-    <div>
-      <div style="font-size:14px;color:var(--muted);line-height:1.8;font-style:italic">Don Peterson's Baseball Golf Swing Method is certainly one of the most creative and comprehensive ideas for improving your game that I have ever seen. It takes what you already know how to do, and turns it into a powerful and consistent golf swing.</div>
-      <div style="margin-top:8px;font-size:12px;color:var(--light-muted);font-weight:600">— Lorin Anderson, Former Managing Editor, GOLF Magazine · Creator of the GOLF Magazine Top 100 Teachers program</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT DON -->
-<div class="divider"></div>
-<section class="sec" id="don">
-  <div class="label">The instructor behind Baseball Golf</div>
-  <div class="don-grid">
-    <div class="don-photo"><i class="ti ti-user" aria-hidden="true"></i><div class="don-photo-lbl">Don's photo goes here</div></div>
-    <div>
-      <div class="don-name">Don Peterson, PGA</div>
-      <div class="don-titles">Academy Director, Iron Horse Golf Club · Featured Pro, Hotel at Avalon, Alpharetta GA<br>Author · Inventor · Golf Range Magazine Top 50 Instructor (3×)</div>
-      <div class="creds">
-        <span class="cred">PGA Top 50 Instructor (2009, 2010, 2011)</span>
-        <span class="cred">100,000+ lessons</span>
-        <span class="cred">30+ years teaching</span>
-        <span class="cred">Golf Range Magazine</span>
-        <span class="cred">Author, Baseball Golf</span>
-        <span class="cred">Creator, Miyagi For Golf</span>
-      </div>
-      <div class="quote-block">"I started teaching the baseball-to-golf transfer in the 1980s. The science caught up about thirty years later. This book — and this course — isn't a translation of someone else's research. It's the field manual the research is now confirming."</div>
-      <div style="margin-top:16px;font-size:12px;color:var(--light-muted)">Notable students</div>
-      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">
-        <span class="cred">Todd Hamilton — 2004 Open Champion</span>
-        <span class="cred">Jeff Foxworthy</span>
-        <span class="cred">Brett Favre</span>
-        <span class="cred">Many of the Atlanta Braves</span>
-        <span class="cred">AT&T</span>
-        <span class="cred">Anheuser-Busch</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-band" id="order">
-  <div class="cta-kicker">Ready to stop fighting it?</div>
-  <div class="cta-title">Put the<br><em>athlete back.</em></div>
-  <p class="cta-sub">Use the skills you developed in baseball for your best golf swing. One course. One price. Everything you need to stop practicing failure.</p>
-  <div class="cta-price-row">
-    <div class="cta-price">$97</div>
-    <div class="cta-price-note">One-time purchase<br>Lifetime access · All devices</div>
-  </div>
-  <a href="https://learn.miyagiforgolf.com" class="btn-orange" style="font-size:16px;padding:16px 44px;letter-spacing:.02em">Enroll in Baseball Golf — $97 →</a>
-  <p class="guarantee"><i class="ti ti-shield-check"></i> 30-day satisfaction guarantee · Delivered via Miyagi For Golf on LearnWorlds · Part of the Miyagi For Golf ecosystem</p>
-</section>
-
-<!-- ECOSYSTEM -->
-<div class="eco-band">
-  <div class="eco-l"><strong>Part of the Miyagi For Golf training ecosystem</strong><br>Baseball Golf is one course in Don Peterson's complete golf training system.</div>
-  <div class="eco-links">
-    <a href="https://miyagiforgolf.com" class="eco-link">miyagiforgolf.com ↗</a>
-    <a href="https://swingfactory.com" class="eco-link">swingfactory.com ↗</a>
-    <a href="https://miyagiball.com" class="eco-link">miyagiball.com ↗</a>
-  </div>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-l"><strong>Baseball Golf</strong> · baseballgolfswingmethod.com · Iron Horse Golf Club, Milton, GA · (678) 992-5600</div>
-  <div class="footer-r">© 2026 Miyagi For Golf Holdings, LLC · <a href="https://swingfactory.com/privacy-policy/">Privacy</a> · <a href="https://swingfactory.com/terms-of-service/">Terms</a></div>
-</footer>
-
-</div>
-
-<!-- STICKY CTA -->
-<div class="sticky-cta">
-  <span class="sticky-txt"><strong>Baseball Golf</strong> — Use the skills you developed in baseball for your best golf swing.</span>
-  <a href="#order" class="btn-orange" style="font-size:13px;padding:9px 20px">Enroll Now — $97</a>
-</div>
 
 </body>
+
 </html>
