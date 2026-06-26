@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — Miyagi For Golf</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #060344;
+            --mid-navy: #1A3D6C;
+            --accent-blue: #405482;
+            --light-blue: #6EC1E4;
+            --green: #63CF4A;
+            --green2: #61CE70;
+            --orange: #FFA543;
+            --red: #FF3535;
+            --text-dark: #54595F;
+            --text-gray: #7A7A7A;
+            --surface: #F4F3EF;
+            --border: #E0DED8;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        /* ── HERO ─────────────────────────────────────────────── */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--mid-navy) 100%);
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(99, 207, 74, 0.03) 40px,
+                    rgba(99, 207, 74, 0.03) 41px);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--light-blue);
+            max-width: 540px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+        }
+
+        .tagline-strip {
+            display: inline-block;
+            background: rgba(99, 207, 74, 0.12);
+            border: 1px solid rgba(99, 207, 74, 0.3);
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--green2);
+            letter-spacing: 0.02em;
+        }
+
+        /* ── LAYOUT ───────────────────────────────────────────── */
+        .faq-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+
+        /* ── CATEGORY NAV ─────────────────────────────────────── */
+        .cat-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 48px;
+            justify-content: center;
+        }
+
+        .cat-btn {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--light-blue);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .cat-btn:hover,
+        .cat-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--navy);
+        }
+
+        /* ── CATEGORY SECTION ─────────────────────────────────── */
+        .faq-section {
+            margin-bottom: 52px;
+        }
+
+        .section-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.08em;
+            color: var(--orange);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 165, 67, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label .icon {
+            font-size: 1.2rem;
+        }
+
+        /* ── ACCORDION ────────────────────────────────────────── */
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            transition: color 0.2s;
+        }
+
+        .faq-question:hover {
+            color: var(--light-blue);
+        }
+
+        .faq-question.open {
+            color: var(--green);
+        }
+
+        .faq-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            line-height: 1;
+            color: var(--light-blue);
+            margin-top: 2px;
+            transition: transform 0.3s, background 0.2s, border-color 0.2s;
+        }
+
+        .faq-question.open .faq-icon {
+            transform: rotate(45deg);
+            background: var(--green);
+            border-color: var(--green);
+            color: var(--navy);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.25s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 600px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 0 22px;
+            font-size: 0.97rem;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .faq-answer-inner strong {
+            color: var(--light-blue);
+            font-weight: 500;
+        }
+
+        /* ── CTA FOOTER ───────────────────────────────────────── */
+        .cta-block {
+            margin-top: 60px;
+            background: linear-gradient(135deg, var(--mid-navy), var(--accent-blue));
+            border: 1px solid rgba(110, 193, 228, 0.2);
+            border-radius: 8px;
+            padding: 48px 36px;
+            text-align: center;
+        }
+
+        .cta-block h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            letter-spacing: 0.06em;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .cta-block p {
+            font-size: 0.97rem;
+            font-weight: 300;
+            color: var(--light-blue);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--green);
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 4px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--green2);
+            transform: translateY(-1px);
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────────── */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 60px 20px 48px;
+            }
+
+            .faq-wrapper {
+                padding: 40px 20px 60px;
+            }
+
+            .cta-block {
+                padding: 36px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .faq-answer,
+            .faq-icon,
+            .btn-primary {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-eyebrow">Miyagi For Golf · Swing Factory Golf</p>
+        <h1>Got <span>Questions?</span></h1>
+        <p class="hero-sub">Everything you need to know about our method, locations, products, and what makes this
+            approach to golf unlike anything you've tried before.</p>
+        <span class="tagline-strip">"Golf isn't hard. The way we teach it is."</span>
+    </section>
+
+    <!-- FAQ CONTENT -->
+    <div class="faq-wrapper">
+
+        <!-- CATEGORY NAV -->
+        <nav class="cat-nav" aria-label="FAQ categories">
+            <!-- <button class="cat-btn active" onclick="scrollTo('about')">About Don</button>
+      <button class="cat-btn" onclick="scrollTo('method')">The Method</button>
+      <button class="cat-btn" onclick="scrollTo('lessons')">Lessons</button>
+      <button class="cat-btn" onclick="scrollTo('online')">Online Training</button>
+      <button class="cat-btn" onclick="scrollTo('products')">Products</button>
+      <button class="cat-btn" onclick="scrollTo('sites')">Our Websites</button>
+      <button class="cat-btn" onclick="scrollTo('ai')">AI & Tech</button> -->
+
+            <button class="cat-btn active" onclick="scrollToSection(event, 'about')">About Don</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'method')">The Method</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'lessons')">Lessons</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'online')">Online Training</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'products')">Products</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'sites')">Our Websites</button>
+            <button class="cat-btn" onclick="scrollToSection(event, 'ai')">AI & Tech</button>
+        </nav>
+
+
+
+        <!-- SECTION: About Don -->
+        <section class="faq-section" id="about">
+            <h2 class="section-label"><span class="icon">🏌️</span> About Don Peterson</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Who is Don Peterson?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Don Peterson is a <strong>PGA Professional with over 40 years of teaching experience</strong>
+                        and more than 100,000 lessons taught. He is the founder of Miyagi For Golf and Swing Factory
+                        Golf, holds a GRAA Top 50 Growth of the Game designation, and has coached everyone from total
+                        beginners to touring professionals. Don is based in the North Metro Atlanta area and teaches
+                        across a simulator network spanning Roswell, Alpharetta, and surrounding communities.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Who are some of Don's notable students?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Don has worked with 2004 Open Champion <strong>Todd Hamilton</strong>, Champions Tour player
+                        <strong>Tim Simpson</strong>, NFL Hall of Famer <strong>Brett Favre</strong> (for his very first
+                        golf lesson), and comedian <strong>Jeff Foxworthy</strong>, among many others.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Does Don still teach in person?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Yes. Don teaches across a North Metro Atlanta simulator network. He also offers online
+                        instruction through MiyagiForGolf.com for students anywhere in the world.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: The Method -->
+        <section class="faq-section" id="method">
+            <h2 class="section-label"><span class="icon">⚾</span> The Method</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the Miyagi For Golf method?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        MFG is built on a simple truth: <strong>golf isn't hard — the way we teach it is.</strong> The
+                        method uses errorless learning principles and a specific sequence: <strong>motion before tool,
+                            tool before target.</strong> You learn to move correctly before you ever pick up a club.
+                        Like Mr. Miyagi's teaching style, the right habits are built naturally — before you even realize
+                        you're learning golf.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the Baseball Golf Swing connection?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Every golfer already knows how to swing — they just don't know it yet. The baseball swing and
+                        the golf swing are the same motion. The only difference is the angle. <strong>Take your
+                            horizontal baseball swing, tilt your upper body from the hips more toward the ground, and
+                            the motion doesn't change — the angle does.</strong> That's the foundation of everything we
+                        teach.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the Belt progression system?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        The MFG curriculum is organized into three tiers: <strong>White Belt → Green Belt → Black
+                            Belt.</strong> White Belt covers foundational motion. Green Belt introduces the club and the
+                        target. Black Belt is where it all comes together on the course. Each level builds directly on
+                        the last — no skipping steps, no bad habits.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the Kizamu Putting Method?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Kizamu is Don's proprietary putting system built on implicit motor learning. You build a
+                        <strong>Constant Stroke</strong>, sear the ball's path into your visual memory using
+                        high-contrast LED balls on a black mat (we call this <strong>The Sear</strong>), then develop
+                        distance control through feel. The result is a putting stroke your brain owns — not one you have
+                        to consciously think about on the green.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Lessons -->
+        <section class="faq-section" id="lessons">
+            <h2 class="section-label"><span class="icon">📍</span> Lessons & Locations</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Where can I take lessons with Don?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Don teaches across a North Metro Atlanta simulator network including <strong>Iron Horse Golf
+                            Club, Back Nine Golf Roswell, X-Golf, Golf Envy, Fairway Social Alpharetta, Georgia Swing
+                            Shack,</strong> and Private Fairway locations.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is this method right for beginners?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Absolutely — beginners are ideal students. Errorless learning means you build correct habits
+                        from rep one. <strong>There are no bad patterns to unlearn.</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Do you offer lessons for women and seniors?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Yes — and with great results. The baseball swing connection makes the method accessible
+                        regardless of age, flexibility, or athletic background. We also offer ladies-specific clinics
+                        including <strong>TEEquila Night, Shaken Not Shanked, Martinis & Mulligans, Mimosas &
+                            Miyagi,</strong> and <strong>Ladies Golf Society</strong> sessions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Do you offer corporate golf entertainment?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Yes. Don has delivered corporate golf experiences for Fortune 500 companies including
+                        <strong>Anheuser-Busch, AT&T, RJ Reynolds,</strong> and <strong>IHG Hotels.</strong> Contact us
+                        to discuss your event.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Online Training -->
+        <section class="faq-section" id="online">
+            <h2 class="section-label"><span class="icon">🎓</span> Online Training</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Do you offer online instruction?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        Yes. <strong>MFG Online Training</strong> is available through our LearnWorlds platform at
+                        MiyagiForGolf.com. Learn the full MFG method from anywhere in the world, on your schedule.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is online training right for total beginners?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        It's perfect for you. The MFG system was specifically designed so that complete beginners learn
+                        correctly from the very first rep. No prior golf experience required.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Products -->
+        <section class="faq-section" id="products">
+            <h2 class="section-label"><span class="icon">🛠️</span> Products & Training Aids</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What products does Miyagi For Golf offer?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        The MFG product line includes the <strong>Miyagi Ball System, Golfer's Air Plane</strong>
+                        (inflatable swing ring), <strong>Grip Shim, Golfer's Tee Box, Golfer's Tool Box, Golfer's
+                            Template,</strong> and the <strong>Golfer's Zen App.</strong> Several products are in final
+                        development — join the waitlist at MiyagiForGolf.com to be first in line.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the Miyagi Ball System?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        The Miyagi Ball System is a <strong>three-ball training progression</strong> using oversized
+                        balls in three sizes:<br><br>
+                        🟢 <strong>Foundation</strong> — Green, 97mm<br>
+                        🟡 <strong>Bridge</strong> — Yellow, 74mm<br>
+                        🔵 <strong>Confirmation</strong> — Blue, 51mm<br><br>
+                        Each ball is paired with a matching tee and trains your swing from the ground up using the MFG
+                        sequence of motion before tool before target. It's unlike anything else in golf instruction.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Our Websites -->
+        <section class="faq-section" id="sites">
+            <h2 class="section-label"><span class="icon">💻</span> SwingFactory.com & MiyagiForGolf.com</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is SwingFactory.com?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        SwingFactory.com is the <strong>30-year home of Don's teaching brand</strong> in the Atlanta
+                        area. It's the hub for local lessons, corporate golf, and Swing Factory Golf Partners
+                        programming across the North Metro simulator network.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    How is SwingFactory.com different from MiyagiForGolf.com?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        <strong>SwingFactory.com</strong> is rooted in Atlanta — focused on in-person instruction, local
+                        events, and the Swing Factory legacy.<br><br>
+                        <strong>MiyagiForGolf.com</strong> is the global brand — home to online courses, training
+                        products, the AI teaching system, and the full Miyagi Movement.<br><br>
+                        Both sites run on the same teaching philosophy: motion before tool, tool before target.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: AI & Tech -->
+        <section class="faq-section" id="ai">
+            <h2 class="section-label"><span class="icon">🤖</span> AI & Technology</h2>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What is the MFG AI Teaching System?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        We're building an <strong>AI-powered version of Don Peterson</strong> — a Golf Sensei chat
+                        interface trained on decades of lessons, drills, and teaching philosophy. Available 24/7 at
+                        MiyagiForGolf.com to answer your golf questions, prescribe drills, and guide your practice
+                        sessions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    When will the AI system be available?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                    <div class="faq-answer-inner">
+                        It's in active development now. <strong>Join the MFG email list at MiyagiForGolf.com</strong> to
+                        be notified the moment it launches.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BLOCK -->
+        <div class="cta-block">
+            <h2>Still Have Questions?</h2>
+            <p>Reach out directly — Don and the team are happy to help you find the right path into the Miyagi Movement.
+            </p>
+            <a href="#contact" class="btn-primary">Get In Touch</a>
+        </div>
+
+    </div><!-- /faq-wrapper -->
+
+    <script>
+        // Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                const isOpen = btn.classList.contains('open');
+
+                document.querySelectorAll('.faq-question.open').forEach(b => {
+                    b.classList.remove('open');
+                    b.setAttribute('aria-expanded', 'false');
+                    b.nextElementSibling.classList.remove('open');
+                });
+
+                if (!isOpen) {
+                    btn.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                    answer.classList.add('open');
+                }
+            });
+        });
+
+
+        // Category nav smooth scroll
+        function scrollToSection(event, id) {
+            const el = document.getElementById(id);
+
+            if (el) {
+                el.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>
