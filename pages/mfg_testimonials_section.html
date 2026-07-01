@@ -1,0 +1,235 @@
+<style>
+  :root {
+    --mfg-navy: #060344;
+    --mfg-mid: #1A3D6C;
+    --mfg-accent: #405482;
+    --mfg-green: #63CF4A;
+    --mfg-gold: #FFA543;
+    --mfg-light: #6EC1E4
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .section-head {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px
+  }
+
+  .section-head h2 {
+    font-size: 2rem;
+    color: var(--mfg-navy);
+    font-weight: 400
+  }
+
+  .section-head p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-family: sans-serif
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    padding: 0 1rem 2rem
+  }
+
+  .card {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+  }
+
+  .card.featured {
+    border: 2px solid var(--mfg-green);
+    position: relative
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 1rem;
+    background: var(--mfg-green);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #E6F1FB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mfg-mid);
+    flex-shrink: 0;
+    font-family: sans-serif
+  }
+
+  .avatar.green {
+    background: #e8f9e1;
+    color: #2a7a10
+  }
+
+  .source {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: sans-serif
+  }
+
+  .name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    font-family: sans-serif
+  }
+
+  blockquote {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-primary);
+    border-left: 3px solid var(--mfg-navy);
+    padding-left: 12px;
+    border-radius: 0;
+    font-family: Georgia, serif;
+    font-style: italic
+  }
+
+  .card.featured blockquote {
+    border-left-color: var(--mfg-green)
+  }
+
+  .context {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface-1);
+    border-radius: 8px;
+    padding: 9px 11px;
+    line-height: 1.6;
+    font-family: sans-serif
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<h2 class="sr-only">Testimonials for Don Peterson, PGA Professional and founder of Miyagi For Golf</h2>
+
+<div class="section-head">
+  <h2>What They're Saying</h2>
+  <p>From Tour champions to Fortune 500 companies</p>
+</div>
+
+<div class="grid">
+
+  <div class="card featured">
+    <span class="featured-badge">Open Champion</span>
+    <div class="card-header">
+      <div class="avatar green">TH</div>
+      <div>
+        <p class="source">Todd Hamilton</p>
+        <p class="name">PGA Tour Winner · The Open Champion, Royal Troon</p>
+      </div>
+    </div>
+    <blockquote>"When my swing broke down, I turned to Don for help. Four Japan Tour wins in 2003 led to a PGA Tour
+      card, and in 2004 I won the Honda Classic, earned Rookie of the Year, and claimed The Open Championship at Royal
+      Troon."</blockquote>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">TS</div>
+      <div>
+        <p class="source">Tim Simpson</p>
+        <p class="name">PGA Tour Pro · 1990 Walt Disney Classic Champion</p>
+      </div>
+    </div>
+    <blockquote>"Don has a tremendous knowledge of the fundamentals of the golf swing and an outstanding teaching eye."
+    </blockquote>
+    <p class="context">Tim Simpson is widely regarded as one of the best ball strikers to play the PGA Tour. His
+      endorsement of Don's technical knowledge carries particular credibility.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">AB</div>
+      <div>
+        <p class="source">Anheuser-Busch, Inc.</p>
+        <p class="name">Ronley F. Williams, Sr. Market Manager</p>
+      </div>
+    </div>
+    <blockquote>"Thanks to your coaching skills, patience and love of the game, you have greatly improved my game and
+      given me a new love for the game."</blockquote>
+    <p class="context">Williams had been declining golf tournament invitations due to lack of confidence — until working
+      with Don. Anheuser-Busch went on to seek a formal corporate golf relationship with The Swing Factory.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">AB</div>
+      <div>
+        <p class="source">Anheuser-Busch, Inc.</p>
+        <p class="name">Jim Stehle, Senior Key Account Manager</p>
+      </div>
+    </div>
+    <blockquote>"Your ability to make customers relax and enjoy themselves is a real asset. It's amazing — with all the
+      distractions at the trade show, you were still able to concentrate on each student and give them the individual
+      attention needed."</blockquote>
+    <p class="context">Stehle's letter documented Don's performance at a corporate trade show environment —
+      high-distraction, high-volume — where his ability to personalize instruction to each participant stood out.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">YE</div>
+      <div>
+        <p class="source">Your Event Solution</p>
+        <p class="name">Linda D. Bagley</p>
+      </div>
+    </div>
+    <blockquote>"Don Peterson receives my highest mark of approval."</blockquote>
+    <p class="context">Bagley's letter highlighted Don's professionalism and the quality of the experience he delivers
+      at corporate and event settings.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">EL</div>
+      <div>
+        <p class="source">Eli Lilly and Company</p>
+        <p class="name">Chuck Forcier, Atlanta</p>
+      </div>
+    </div>
+    <blockquote>"The program was so successful that physicians began requesting additional symposiums. The personalized
+      instruction videos became valuable sales tools going forward."</blockquote>
+    <p class="context">Eli Lilly used Don's golf instruction as a physician recruitment and relationship strategy. The
+      program exceeded expectations — doctors who attended began requesting more events.</p>
+  </div>
+
+</div>

@@ -130,6 +130,25 @@
         /* ──────────────────────────────────────
      HERO
   ────────────────────────────────────── */
+        .hero__book {
+            margin: 40px auto;
+            max-width: 320px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero__book img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, .25));
+            transition: transform .3s ease;
+        }
+
+        .hero__book img:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
         .hero {
             background: var(--mid-navy);
             padding: 80px 24px 72px;
@@ -908,6 +927,9 @@
                 instructor Don Peterson gives you everything you need to show up comfortable, confident, and ready to
                 enjoy the game from day one.
             </p>
+            <div class="hero__book">
+                <img src="../images/startgolfnow.jpg" alt="Start Golf Now by Don Peterson">
+            </div>
             <div class="hero__cta-group">
                 <a href="https://miyagiforgolf.learnworlds.com/course/start-golf-now" class="btn-primary">
                     Get the Free Course →
@@ -1067,7 +1089,7 @@
         <div class="instructor__inner">
             <div class="instructor__photo-block">
                 <div class="instructor__photo">
-                   <img src="../images/don.png" alt="">
+                    <img src="../images/don.png" alt="">
                 </div>
                 <div class="instructor__name">Don Peterson</div>
                 <div class="instructor__pga">PGA Professional · Top 50 Instructor</div>

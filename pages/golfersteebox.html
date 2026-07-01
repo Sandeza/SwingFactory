@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golfer's Tee Box — Elevate your golf. Five teaching tools in one box. From PGA Top 50 instructor Don Peterson.</title>
+<meta name="description" content="The Golfer's Tee Box is five teaching tools in one — the patented Shallow Impact Shelf that shows the perfect path to the ball, an elevated training platform with five height settings, the Shank Stopper visual guide, the Stroke Length Gauge for putting, and the official Baseball Golf companion. The utility knife of golf training aids. Pre-order now.">
+<meta property="og:title" content="Golfer's Tee Box — Elevate Your Golf">
+<meta property="og:description" content="Three ways to use one box. From PGA Top 50 instructor Don Peterson. Pre-order open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://golfersteebox.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #060344;
+    --mid-navy: #1A3D6C;
+    --accent-blue: #405482;
+    --light-blue: #6EC1E4;
+    --green: #63CF4A;
+    --green-2: #61CE70;
+    --orange: #FFA543;
+    --red: #FF3535;
+    --text-dark: #54595F;
+    --text-gray: #7A7A7A;
+    --surface: #F4F3EF;
+    --border: #E0DED8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-dark);
+    background: white;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { color: var(--navy); font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; }
+  .nav-brand em { font-style: italic; color: var(--orange); font-weight: 600; }
+  .nav-links {
+    display: flex; gap: 28px;
+    font-size: 0.85rem; color: var(--text-dark);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: var(--navy) !important;
+    padding: 10px 20px; border-radius: 4px;
+    font-weight: 700; letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--navy); color: white !important; }
+
+  /* ============ TOP CRUMB ============ */
+  .crumb {
+    background: var(--surface);
+    padding: 90px 48px 14px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--text-gray);
+    text-align: center;
+    font-weight: 600;
+  }
+  .crumb a { color: var(--orange); }
+  .crumb a:hover { color: var(--navy); }
+  .crumb span { color: var(--text-gray); margin: 0 10px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 80px 48px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,165,67,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -300px; left: -200px;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(110,193,228,0.10), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 22px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,165,67,0.4);
+    border-radius: 100px;
+    background: rgba(255,165,67,0.08);
+  }
+  .preorder-pill {
+    background: var(--orange);
+    color: var(--navy);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: white;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.4;
+    margin-bottom: 26px;
+    border-left: 3px solid var(--orange);
+    padding: 6px 0 6px 22px;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .hero-sub strong { color: white; font-weight: 600; }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: var(--navy);
+    padding: 18px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    border: 2px solid var(--orange);
+  }
+  .btn-primary:hover {
+    background: white;
+    border-color: white;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    padding: 16px 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+  .hero-image {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--mid-navy), var(--accent-blue));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    /* padding: 30px; */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+  .hero-image-content {
+    position: relative;
+    z-index: 2;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .replace-tag {
+    position: absolute;
+    bottom: 14px; left: 14px; right: 14px;
+    background: rgba(0,0,0,0.55);
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    color: var(--orange);
+    text-align: center;
+    letter-spacing: 0.1em;
+    z-index: 3;
+  }
+
+  /* ============ TRIPTYCH (in hero) ============ */
+  .triptych-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .triptych-eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .triptych-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: white;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .triptych-title em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .triptych {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .tri-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 24px 20px;
+    transition: all 0.25s;
+  }
+  .tri-card:hover {
+    background: rgba(255,165,67,0.08);
+    border-color: rgba(255,165,67,0.4);
+    transform: translateY(-4px);
+  }
+  .tri-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .tri-name {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tri-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .tri-card p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  /* ============ DEEP DIVE — SHALLOW IMPACT SHELF ============ */
+  .deep {
+    background: white;
+    padding: 100px 48px;
+  }
+  .deep-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .deep:nth-of-type(even) .deep-inner {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .deep:nth-of-type(even) .deep-image-wrap {
+    order: 2;
+  }
+  .deep:nth-of-type(even) .deep-text {
+    order: 1;
+  }
+  .deep.bg-surface { background: var(--surface); }
+  .deep-image-wrap {
+    aspect-ratio: 4/3;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .deep-image {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--mid-navy), var(--accent-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-align: center;
+    padding: 24px;
+  }
+  .deep-image.warm {
+    background: linear-gradient(135deg, var(--orange), #d68538);
+    color: rgba(6,3,68,0.7);
+  }
+  .deep-image.green {
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: rgba(6,3,68,0.7);
+  }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .patent-pill {
+    background: var(--orange);
+    color: var(--navy);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .deep h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+  .deep h2 em { font-style: italic; color: var(--orange); }
+  .deep-text > p {
+    font-size: 1.08rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .deep-text > p strong { color: var(--navy); font-weight: 600; }
+  .deep-pull {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--navy);
+    line-height: 1.45;
+    border-left: 3px solid var(--orange);
+    padding: 8px 0 8px 20px;
+    margin: 22px 0;
+  }
+  .height-list {
+    list-style: none;
+    margin: 22px 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .deep.bg-surface .height-list { background: white; }
+  .height-list li {
+    text-align: center;
+    padding: 10px 6px;
+    border-right: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-dark);
+  }
+  .height-list li:last-child { border-right: none; }
+  .height-list li strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    color: var(--orange);
+    font-size: 1rem;
+    margin-bottom: 4px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* ============ BONUS USES (chipping target) ============ */
+  .bonus {
+    background: var(--navy);
+    color: white;
+    padding: 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bonus::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(64,84,130,0.3), transparent 60%);
+    pointer-events: none;
+  }
+  .bonus-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .bonus-icon {
+    aspect-ratio: 1;
+    background: radial-gradient(circle, var(--orange), var(--red));
+    border-radius: 50%;
+    border: 4px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 8px rgba(255,165,67,0.2), 0 0 0 16px rgba(255,165,67,0.1);
+  }
+  .bonus h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .bonus h2 em { font-style: italic; color: var(--orange); }
+  .bonus p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  /* ============ THE BOX FAMILY (PLATFORM TEASE) ============ */
+  .family {
+    background: var(--surface);
+    padding: 100px 48px;
+  }
+  .family-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .family-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 50px;
+  }
+  .family h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .family h2 em { font-style: italic; color: var(--orange); }
+  .family-sub {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+  .family-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .family-card {
+    background: white;
+    border-radius: 10px;
+    padding: 32px 30px;
+    border-left: 4px solid var(--orange);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .family-card.coming {
+    border-left-color: var(--accent-blue);
+    background: white;
+    opacity: 0.75;
+  }
+  .family-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(6,3,68,0.08);
+    opacity: 1;
+  }
+  .family-status {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .family-status.now {
+    background: rgba(99,207,74,0.15);
+    color: #2d8a1a;
+  }
+  .family-status.soon {
+    background: rgba(64,84,130,0.12);
+    color: var(--accent-blue);
+  }
+  .family-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .family-card p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .family-cta-row {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-gray);
+    font-size: 0.9rem;
+  }
+  .family-cta-row a {
+    color: var(--orange);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+  }
+  .family-cta-row a:hover { color: var(--navy); }
+
+  /* ============ ORDER CARD ============ */
+  .order {
+    background: white;
+    padding: 100px 48px;
+  }
+  .order-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .order h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .order h2 em { font-style: italic; color: var(--orange); }
+  .order-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 52px 48px;
+    margin-top: 40px;
+    border: 2px solid var(--orange);
+    position: relative;
+  }
+  .preorder-banner {
+    position: absolute;
+    top: -16px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--orange);
+    color: var(--navy);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 100px;
+  }
+  .order-product-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .order-product-name em {
+    font-style: italic;
+    color: var(--orange);
+  }
+  .order-features {
+    list-style: none;
+    margin: 24px 0 32px;
+    text-align: left;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .order-features li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .order-features li:last-child { border-bottom: none; }
+  .order-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .order-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: var(--navy);
+    padding: 18px 36px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+  .order-cta:hover {
+    background: white;
+  }
+  .preorder-note {
+    margin-top: 18px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: var(--navy);
+    color: white;
+    padding: 70px 48px 30px;
+    border-top: 1px solid var(--accent-blue);
+  }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 50px;
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .footer-brand em { font-style: italic; color: var(--orange); }
+  .footer-tagline {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 320px;
+  }
+  .footer-col h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ TABLET ============ */
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .triptych { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 900px) {
+    .nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: inline-flex; }
+    .crumb { padding: 90px 24px 14px; }
+    .hero { padding: 60px 24px 70px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .triptych { grid-template-columns: 1fr; }
+    .deep, .bonus, .family, .order { padding: 70px 24px; }
+    .deep-inner, .deep:nth-of-type(even) .deep-inner { grid-template-columns: 1fr; gap: 36px; }
+    .deep:nth-of-type(even) .deep-image-wrap { order: 0; }
+    .deep:nth-of-type(even) .deep-text { order: 0; }
+    .height-list { grid-template-columns: 1fr 1fr; gap: 4px; }
+    .height-list li:nth-child(2n) { border-right: none; }
+    .height-list li { border-bottom: 1px solid var(--border); padding: 12px 6px; }
+    .bonus-inner { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .bonus-icon { width: 120px; height: 120px; margin: 0 auto; }
+    .family-grid { grid-template-columns: 1fr; }
+    .order-card { padding: 40px 28px; }
+    .footer { padding: 50px 24px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-brand">Swing <em>Factory</em></div>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/#lineup">Products</a>
+    <a href="https://miyagiforgolf.com">Miyagi For Golf</a>
+    <a href="#order" class="nav-cta">Pre-order</a>
+  </div>
+</nav>
+
+<!-- ============ BREADCRUMB ============ -->
+<div class="crumb">
+  <a href="/">Swing Factory</a><span>/</span><a href="/#lineup">Products</a><span>/</span>Golfer's Tee Box
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-grid">
+
+      <div>
+        <div class="hero-eyebrow">
+          <span class="preorder-pill">Pre-order Open</span>
+          Golfer's Tee Box · golfersteebox.com
+        </div>
+        <h1>Elevate <em>your golf.</em></h1>
+        <div class="hero-tagline">"Three teaching tools in one box. Now delivered to your home."</div>
+        <p class="hero-sub">
+          The <strong>Golfer's Tee Box</strong> is a patent-pending teaching platform with five distinct training tools built in: a Shallow Impact Shelf, an elevated training surface with five height settings, a Shank Stopper guide, a Stroke Length Gauge for putting, and the official <strong>Baseball Golf</strong> companion. From PGA Top 50 instructor Don Peterson.
+        </p>
+        <div class="hero-ctas">
+          <a href="#order" class="btn-primary">Reserve yours now →</a>
+          <a href="#triptych" class="btn-secondary">Three ways to use it ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="../images/toolbox.jpg" alt="Golfer's Tee Box — adjustable teaching platform with all training tools laid out" style="width: 100%; height: 100%; object-fit: contain; padding: 20px;">
+      </div>
+
+    </div>
+
+    <!-- TRIPTYCH -->
+    <div class="triptych-header" id="triptych">
+      <div class="triptych-eyebrow">Five teaching tools in one box</div>
+      <h2 class="triptych-title">One platform. <em>Five teaching tools.</em></h2>
+    </div>
+
+    <div class="triptych">
+
+      <div class="tri-card">
+        <div class="tri-num">01</div>
+        <div class="tri-name">The Shallow Impact Shelf</div>
+        <h3>See the perfect path.</h3>
+        <p>The box features a patented overhang shelf — the ball sits on the ground <em>underneath</em> it. The shelf creates a clear visual path showing exactly how the club should approach the ball: shallow, sweeping, and through. Your eye sees the path, your swing follows it.</p>
+      </div>
+
+      <div class="tri-card">
+        <div class="tri-num">02</div>
+        <div class="tri-name">Progressive Elevation</div>
+        <h3>Five heights. One swing.</h3>
+        <p>Adjust the box from knee height down to the ground in five stages. The ball comes up to meet the swing while the swing is still being built — then the swing comes back down to the ball when it's ready.</p>
+      </div>
+
+      <div class="tri-card">
+        <div class="tri-num">03</div>
+        <div class="tri-name">Baseball Golf Companion</div>
+        <h3>Don's book — in physical form.</h3>
+        <p>Don's book Baseball Golf advocates hitting off a knee-high tee to transfer baseball-style athleticism to golf. The Tee Box at full height is the official tool for the method. Read the book, set the box, train the swing.</p>
+      </div>
+
+      <div class="tri-card">
+        <div class="tri-num">04</div>
+        <div class="tri-name">The Shank Stopper</div>
+        <h3>Stop shanking. Period.</h3>
+        <p>Use the box as a visual guide to keep your club path directed through the center of the ball. Side-rail references frame your strike zone — so the club arrives where the ball is, every time.</p>
+      </div>
+
+      <div class="tri-card">
+        <div class="tri-num">05</div>
+        <div class="tri-name">Stroke Length Gauge</div>
+        <h3>Putt with rhythm. Putt with range.</h3>
+        <p>The Tee Box top doubles as a putting stroke gauge. Practice the 2/1 ratio, perfect your stroke length, and dial in distance control with consistent reference points printed right on the box.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DEEP DIVE 1 — SHALLOW IMPACT SHELF ============ -->
+<section class="deep">
+  <div class="deep-inner">
+
+    <div class="deep-image-wrap">
+      <div class="deep-image warm">
+        Side view: ball on ground sitting under the shelf overhang
+        <div class="replace-tag">★ REPLACE: Side/angle photo of Tee Box showing the ball on the ground UNDER the shelf overhang — ideally with a swing-path arrow showing the shallow, sweeping lane between the shelf and the ball ★</div>
+      </div>
+    </div>
+
+    <div class="deep-text">
+      <div class="section-eyebrow">
+        Use 01 · The Shallow Impact Shelf
+        <span class="patent-pill">Patent Pending</span>
+      </div>
+      <h2>See the <em>perfect path</em> to the ball.</h2>
+      <p>
+        Most golfers chop down at the ball. They've been told to "hit down on it" so often that their swing develops a steep, vertical attack — the kind that produces pulled shots, slices, and chunks. The Shallow Impact Shelf fixes this without saying a word.
+      </p>
+      <p>
+        Here's the design: a patented overhang shelf extends out from the box. The ball sits <strong>on the ground</strong>, <em>underneath</em> the shelf. The space between the shelf and the ball <strong>shows you the perfect path</strong> — a clear, shallow lane the club should sweep through to reach the ball cleanly. Your eye sees it. Your swing follows it.
+      </p>
+      <div class="deep-pull">"Use our patented Shallow Impact Shelf for more accurate, more powerful shots — guaranteed to increase your smash factor."</div>
+      <p>
+        Note: this is a <strong>different</strong> feature from the elevated training platform on top of the box. The Shelf works with the ball on the ground. The platform on top elevates the ball for progressive height training (see Use 02 below). One box, two distinct teaching surfaces.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DEEP DIVE 2 — FIVE HEIGHTS ============ -->
+<section class="deep bg-surface">
+  <div class="deep-inner">
+
+    <div class="deep-text">
+      <div class="section-eyebrow">Use 02 · Progressive Elevation</div>
+      <h2>Five heights, <em>one continuous lesson.</em></h2>
+      <p>
+        Beginners — and golfers rebuilding their swing — don't fail at making contact because their swing is bad. They fail because the ball is too far away from the swing they're capable of making yet. The <strong>top of the box</strong> — its elevated training platform — closes that gap.
+      </p>
+      <p>
+        Fold the box to set the ball at <strong>knee height</strong>, where any decent rotation will hit it. Once the swing is grooved, drop to <strong>shin</strong>, then <strong>ankle</strong>, then <strong>tee height</strong>, and finally <strong>back to the ground</strong>. The ball moves down to meet the swing — not the other way around.
+      </p>
+      <ul class="height-list">
+        <li><strong>Knee</strong>Build the rotation</li>
+        <li><strong>Shin</strong>Add the swing arc</li>
+        <li><strong>Ankle</strong>Find the bottom</li>
+        <li><strong>Tee</strong>Tee-height contact</li>
+        <li><strong>Ground</strong>Real ball, real swing</li>
+      </ul>
+    </div>
+
+    <div class="deep-image-wrap">
+      <div class="deep-image green">
+        Five-height progression illustration
+        <div class="replace-tag">★ REPLACE: Side-view photo or diagram showing five height settings ★</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DEEP DIVE 3 — BASEBALL GOLF ============ -->
+<section class="deep">
+  <div class="deep-inner">
+
+    <div class="deep-image-wrap">
+      <div class="deep-image">
+        Baseball Golf book + Tee Box at knee height
+        <div class="replace-tag">★ REPLACE: Photo of Baseball Golf book alongside Tee Box ★</div>
+      </div>
+    </div>
+
+    <div class="deep-text">
+      <div class="section-eyebrow">Use 03 · Baseball Golf Companion</div>
+      <h2>The book teaches the method. <em>The box delivers it.</em></h2>
+      <p>
+        In <strong>Baseball Golf</strong>, Don makes the case for transferring the athleticism of a baseball swing into a golf swing — by training off a knee-high tee. The argument is that golfers who try to "lift" the ball off the ground from day one develop habits that take a lifetime to undo. Hit it like a baseball first; bring it to the ground later.
+      </p>
+      <p>
+        The Tee Box is the physical setup the book describes. Set it at full knee height, take a baseball-style cut, and you're training exactly what Don has been teaching for 30 years. <strong>Read the book. Use the box.</strong> Train better than every golfer who came before you.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DEEP DIVE 4 — STOP SHANKING ============ -->
+<section class="deep bg-surface">
+  <div class="deep-inner">
+
+    <div class="deep-image-wrap">
+      <div class="deep-image" style="background: white; padding: 0;">
+        <img src="https://swingfactory.com/wp-content/uploads/2023/04/the-shankstopper-spencer.png" alt="The Shank Stopper — Tee Box guiding club path through the center of the ball" style="width: 100%; height: 100%; object-fit: contain; padding: 16px;">
+      </div>
+    </div>
+
+    <div class="deep-text">
+      <div class="section-eyebrow">Use 04 · The Shank Stopper</div>
+      <h2>Stop <em>shanking.</em> For good.</h2>
+      <p>
+        A shank — the dreaded sideways squirt off the hosel — is what happens when the club path drifts outside the ball. The Tee Box stops it before it starts.
+      </p>
+      <p>
+        The side rails of the box act as <strong>visual guardrails</strong> for your swing path. As long as the club enters and exits within them, the strike happens through the center of the ball — not the heel. Use it for a few rep sets and the new path becomes muscle memory. The shank disappears.
+      </p>
+      <div class="deep-pull">"Use the box as a visual guide to keep club path directed through the center of the ball."</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DEEP DIVE 5 — STROKE LENGTH GAUGE ============ -->
+<section class="deep">
+  <div class="deep-inner">
+
+    <div class="deep-text">
+      <div class="section-eyebrow">Use 05 · The Stroke Length Gauge</div>
+      <h2>Putt with <em>rhythm and range.</em></h2>
+      <p>
+        Distance control on the green isn't about strength — it's about <strong>stroke length</strong>. A consistent 2-to-1 ratio (back-stroke to forward-stroke) at varying lengths is what produces lag putts that finish at the hole instead of three feet past it.
+      </p>
+      <p>
+        The top of the Tee Box has a <strong>Stroke Length Gauge</strong> printed across it: marked positions for one-, two-, and three-putter stroke lengths, on each side of center. Practice the cadence and the calibration over and over, until your eyes can read a 30-footer and your hands already know the stroke that gets there.
+      </p>
+      <div class="deep-pull">"Practice the 2/1 stroke ratio for better distance control. Use the Stroke Length Gauge to perfect your path and cadence."</div>
+    </div>
+
+    <div class="deep-image-wrap">
+      <div class="deep-image" style="background: white; padding: 0;">
+        <img src="https://golfersteebox.swingfactory.com/wp-content/uploads/2019/07/Bullseye.png" alt="Tee Box top showing the Stroke Length Gauge with putter-power positions for distance control" style="width: 100%; height: 100%; object-fit: contain; padding: 16px;">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ UTILITY KNIFE PULL QUOTE ============ -->
+<section style="background: var(--orange); padding: 70px 48px;">
+  <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <div style="font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 400; line-height: 1.3; color: var(--navy); letter-spacing: -0.01em;">
+      "The utility knife of <span style="font-weight: 700;">golf training aids.</span>"
+    </div>
+    <div style="margin-top: 18px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--navy); font-weight: 700; opacity: 0.7;">
+      — Five tools. One box. Every golfer.
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE BOX FAMILY (PLATFORM TEASE) ============ -->
+<section class="family" id="family">
+  <div class="family-inner">
+
+    <div class="family-header">
+      <div class="section-eyebrow">The Box Family</div>
+      <h2>One box today. <em>A whole family</em> coming.</h2>
+      <p class="family-sub">Golfer's Tee Box is the first in a planned family of training boxes — each curated for a different golfer, a different need, a different stage of the journey.</p>
+    </div>
+
+    <div class="family-grid">
+
+      <div class="family-card">
+        <div class="family-status now">Available now · Pre-order</div>
+        <h3>Golfer's Tee Box</h3>
+        <p>The flagship teaching platform. Five teaching tools, five training heights, and the patented Shallow Impact Shelf. The original invention — and the foundation of the family.</p>
+      </div>
+
+      <div class="family-card">
+        <div class="family-status now">Coming soon</div>
+        <h3>Golfer's Tool Box <span style="font-size: 0.7rem; color: var(--orange); margin-left: 6px;">→ ships with online students</span></h3>
+        <p>The curated kit. Includes the Miyagi Ball system plus foundational training tools — shipped to every Miyagi For Golf online student so the at-home work is never improvised.</p>
+      </div>
+
+      <div class="family-card coming">
+        <div class="family-status soon">In development</div>
+        <h3>Miyagi Tool Box · Putting</h3>
+        <p>A second-tier kit focused entirely on the putting stroke. For golfers who've worked through the foundational system and are ready to specialize.</p>
+      </div>
+
+      <div class="family-card coming">
+        <div class="family-status soon">In development</div>
+        <h3>Miyagi Tool Box · Advanced</h3>
+        <p>For experienced golfers who've moved past fundamentals — additional tools, drills, and challenges to keep progress going past the foundational kit.</p>
+      </div>
+
+      <div class="family-card coming">
+        <div class="family-status soon">On the roadmap</div>
+        <h3>Junior · Ladies · Toddler editions</h3>
+        <p>Different golfers, different boxes. Each future variant is sized and equipped for a specific audience — kids, women, and beginners who need different tools to get started right.</p>
+      </div>
+
+      <div class="family-card coming">
+        <div class="family-status soon">On the roadmap</div>
+        <h3>Corporate Custom Box</h3>
+        <p>A fully customizable box for corporate gifts, hospitality events, and brand activations. Co-branded, content-curated, delivered with your event.</p>
+      </div>
+
+    </div>
+
+    <div class="family-cta-row">
+      Want updates as the family rolls out? <a href="https://swingfactory.com/contact">Get notified →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="order" id="order">
+  <div class="order-inner">
+
+    <div class="section-eyebrow">Pre-order open</div>
+    <h2>Reserve <em>your Tee Box</em>.</h2>
+
+    <div class="order-card">
+      <div class="preorder-banner">Pre-order · Patent Pending</div>
+      <div class="order-product-name">Golfer's <em>Tee Box</em></div>
+      <ul class="order-features">
+        <li>Patented Shallow Impact Shelf — a visual path that shows the club exactly how to approach the ball</li>
+        <li>Elevated training platform with five height settings — knee, shin, ankle, tee, ground</li>
+        <li>Built-in rubber tee position for full-height training</li>
+        <li>Shank Stopper side rails for dialed-in club path</li>
+        <li>Stroke Length Gauge for 2/1-ratio putting cadence and distance control</li>
+        <li>The official Baseball Golf training platform</li>
+        <li>Right-handed and left-handed compatible</li>
+      </ul>
+      <a href="https://swingfactory.com/contact" class="order-cta">Reserve yours →</a>
+      <div class="preorder-note">Pricing announced at launch · Ships when ready</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">Swing <em>Factory</em></div>
+        <p class="footer-tagline">Don Peterson's home for everything golf — the flagship Miyagi For Golf system, four patent-pending training inventions, and a corporate program redefining hospitality events across Atlanta.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>The lineup</h4>
+        <a href="https://miyagiforgolf.com">Miyagi For Golf →</a>
+        <a href="/miyagiball">Miyagi Ball</a>
+        <a href="/golfersairplane">Golfer's Air Plane</a>
+        <a href="/golfgripshim">Golf Grip Shim</a>
+        <a href="/golferstoolbox">Golfer's Tool Box</a>
+        <a href="/golfersteebox">Golfer's Tee Box</a>
+        <a href="/golferstemplate">Golfer's Template</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>For visitors</h4>
+        <a href="/corporategolfentertainment">Corporate events</a>
+        <a href="/miyagimovement">The Movement</a>
+        <a href="/#story">About Don</a>
+        <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="tel:6789925600">(678) 992-5600</a>
+        <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
+      <div>swingfactory.com/golfersteebox</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
