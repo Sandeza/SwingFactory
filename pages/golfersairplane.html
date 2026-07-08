@@ -1,1405 +1,1533 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Golfer's Air Plane — Inflate a New Way to Train</title>
-    <meta
-      name="description"
-      content="The world's first inflatable swing plane trainer. No assembly, electric pump included. Form before function — for beginners, juniors, and golfers of all levels."
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --navy: #060344;
-        --mid-navy: #1a3d6c;
-        --accent-blue: #405482;
-        --light-blue: #6ec1e4;
-        --green: #63cf4a;
-        --green-2: #61ce70;
-        --orange: #ffa543;
-        --red: #ff3535;
-        --text-dark: #54595f;
-        --text-gray: #7a7a7a;
-        --surface: #f4f3ef;
-        --border: #e0ded8;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family:
-          "Inter",
-          -apple-system,
-          sans-serif;
-        color: var(--text-dark);
-        background: white;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-      }
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-      img {
-        max-width: 100%;
-        display: block;
-      }
 
-      /* ============ NAV ============ */
-      .nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        padding: 16px 48px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-brand {
-        color: var(--navy);
-        font-family: "Fraunces", serif;
-        font-size: 1.2rem;
-        font-weight: 700;
-      }
-      .nav-brand em {
-        font-style: italic;
-        color: var(--orange);
-        font-weight: 600;
-      }
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        font-size: 0.85rem;
-        color: var(--text-dark);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        align-items: center;
-      }
-      .nav-links a:hover {
-        color: var(--orange);
-      }
-      .nav-cta {
-        background: var(--orange);
-        color: var(--navy) !important;
-        padding: 10px 20px;
-        border-radius: 4px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        transition: all 0.2s;
-      }
-      .nav-cta:hover {
-        background: var(--navy);
-        color: white !important;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golfer's Air Plane — Inflate a New Way to Train</title>
+  <meta name="description"
+    content="The world's first inflatable swing plane trainer. No assembly, electric pump included. Form before function — for beginners, juniors, and golfers of all levels." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #060344;
+      --mid-navy: #1a3d6c;
+      --accent-blue: #405482;
+      --light-blue: #6ec1e4;
+      --green: #63cf4a;
+      --green-2: #61ce70;
+      --orange: #ffa543;
+      --red: #ff3535;
+      --text-dark: #54595f;
+      --text-gray: #7a7a7a;
+      --surface: #f4f3ef;
+      --border: #e0ded8;
+    }
 
-      /* ============ TOP CRUMB ============ */
-      .crumb {
-        background: var(--surface);
-        padding: 90px 48px 14px;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.25em;
-        color: var(--text-gray);
-        text-align: center;
-        font-weight: 600;
-      }
-      .crumb a {
-        color: var(--orange);
-      }
-      .crumb a:hover {
-        color: var(--navy);
-      }
-      .crumb span {
-        color: var(--text-gray);
-        margin: 0 10px;
-      }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-      /* ============ HERO ============ */
-      .hero {
-        background: var(--navy);
-        color: white;
-        padding: 90px 48px 100px;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        top: -200px;
-        right: -200px;
-        width: 700px;
-        height: 700px;
-        background: radial-gradient(
-          circle,
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        "Inter",
+        -apple-system,
+        sans-serif;
+      color: var(--text-dark);
+      background: white;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ============ NAV ============ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      color: var(--navy);
+      font-family: "Fraunces", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .nav-brand em {
+      font-style: italic;
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      align-items: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--navy) !important;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--navy);
+      color: white !important;
+    }
+
+    /* ============ TOP CRUMB ============ */
+    .crumb {
+      background: var(--surface);
+      padding: 90px 48px 14px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--text-gray);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .crumb a {
+      color: var(--orange);
+    }
+
+    .crumb a:hover {
+      color: var(--navy);
+    }
+
+    .crumb span {
+      color: var(--text-gray);
+      margin: 0 10px;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 90px 48px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle,
           rgba(255, 165, 67, 0.1),
-          transparent 70%
-        );
-        pointer-events: none;
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        bottom: -300px;
-        left: -200px;
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(
-          circle,
+          transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -300px;
+      left: -200px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle,
           rgba(110, 193, 228, 0.1),
-          transparent 70%
-        );
-        pointer-events: none;
-      }
-      .hero-inner {
-        max-width: 1280px;
-        margin: 0 auto;
-        position: relative;
-        z-index: 2;
-        display: grid;
-        grid-template-columns: 1.1fr 1fr;
-        gap: 56px;
-        align-items: center;
-      }
-      .hero-eyebrow {
-        display: inline-block;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.25em;
-        color: var(--orange);
-        font-weight: 700;
-        margin-bottom: 20px;
-        padding: 6px 14px;
-        border: 1px solid rgba(255, 165, 67, 0.4);
-        border-radius: 100px;
-        background: rgba(255, 165, 67, 0.08);
-      }
-      .hero h1 {
-        font-family: "Fraunces", serif;
-        font-weight: 700;
-        font-size: clamp(2.6rem, 5.5vw, 4.6rem);
-        line-height: 1;
-        letter-spacing: -0.02em;
-        color: white;
-        margin-bottom: 28px;
-      }
-      .hero h1 em {
-        font-style: italic;
-        color: var(--orange);
-        font-weight: 600;
-      }
-      .hero-pullquote {
-        font-family: "Fraunces", serif;
-        font-size: 1.3rem;
-        font-style: italic;
-        color: rgba(255, 255, 255, 0.85);
-        line-height: 1.4;
-        border-left: 3px solid var(--orange);
-        padding: 6px 0 6px 22px;
-        margin-bottom: 28px;
-      }
-      .hero-sub {
-        font-size: 1.15rem;
-        color: rgba(255, 255, 255, 0.85);
-        line-height: 1.55;
-        margin-bottom: 36px;
-      }
-      .hero-ctas {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-bottom: 32px;
-      }
-      .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--orange);
-        color: var(--navy);
-        padding: 18px 32px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        transition: all 0.2s;
-        border: 2px solid var(--orange);
-      }
-      .btn-primary:hover {
-        background: white;
-        border-color: white;
-        transform: translateY(-2px);
-      }
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: white;
-        padding: 16px 28px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 6px;
-        font-weight: 500;
-        font-size: 0.9rem;
-        transition: all 0.2s;
-      }
-      .btn-secondary:hover {
-        border-color: var(--orange);
-        color: var(--orange);
-      }
-      .hero-pricing {
-        padding-top: 24px;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        color: rgba(255, 255, 255, 0.75);
-        font-size: 0.95rem;
-      }
-      .hero-pricing strong {
-        color: white;
-        font-weight: 600;
-        font-family: "Fraunces", serif;
-      }
-      .hero-pricing span {
-        color: rgba(255, 255, 255, 0.4);
-        margin: 0 10px;
-      }
-      .hero-image-wrap {
-        aspect-ratio: 1;
-        background: linear-gradient(
-          135deg,
+          transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 165, 67, 0.4);
+      border-radius: 100px;
+      background: rgba(255, 165, 67, 0.08);
+    }
+
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: white;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .hero-pullquote {
+      font-family: "Fraunces", serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.4;
+      border-left: 3px solid var(--orange);
+      padding: 6px 0 6px 22px;
+      margin-bottom: 28px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.55;
+      margin-bottom: 36px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: var(--navy);
+      padding: 18px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+      border: 2px solid var(--orange);
+    }
+
+    .btn-primary:hover {
+      background: white;
+      border-color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      padding: 16px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .hero-pricing {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.95rem;
+    }
+
+    .hero-pricing strong {
+      color: white;
+      font-weight: 600;
+      font-family: "Fraunces", serif;
+    }
+
+    .hero-pricing span {
+      color: rgba(255, 255, 255, 0.4);
+      margin: 0 10px;
+    }
+
+    .hero-image-wrap {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg,
           var(--mid-navy),
-          var(--accent-blue)
-        );
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(255, 255, 255, 0.6);
-        text-align: center;
-        padding: 30px;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
-      }
-      .hero-image-wrap::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          circle at 30% 30%,
+          var(--accent-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-image-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%,
           rgba(110, 193, 228, 0.2),
-          transparent 60%
-        );
-      }
-      .hero-image-content {
-        position: relative;
-        z-index: 2;
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-      }
-      .replace-tag {
-        position: absolute;
-        bottom: 14px;
-        left: 14px;
-        right: 14px;
-        background: rgba(0, 0, 0, 0.55);
-        padding: 7px 10px;
-        border-radius: 4px;
-        font-size: 0.65rem;
-        color: var(--orange);
-        text-align: center;
-        letter-spacing: 0.1em;
-        z-index: 3;
-      }
+          transparent 60%);
+    }
 
-      /* ============ ELECTRIC PUMP STRIP ============ */
-      .pump-strip {
-        background: linear-gradient(135deg, var(--orange), #d68538);
-        color: var(--navy);
-        padding: 50px 48px;
-      }
-      .pump-strip-inner {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 80px 1fr;
-        gap: 32px;
-        align-items: center;
-      }
-      .pump-icon {
-        font-size: 4rem;
-        text-align: center;
-        line-height: 1;
-      }
-      .pump-text strong {
-        font-family: "Fraunces", serif;
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--navy);
-        display: block;
-        margin-bottom: 8px;
-        letter-spacing: -0.01em;
-      }
-      .pump-text p {
-        color: var(--navy);
-        font-size: 1.05rem;
-        line-height: 1.5;
-        opacity: 0.9;
-      }
+    .hero-image-content {
+      position: relative;
+      z-index: 2;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
 
-      /* ============ JUNIOR APPEAL SECTION ============ */
-      .junior {
-        background: var(--surface);
-        padding: 100px 48px;
-      }
-      .junior-inner {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 56px;
-        align-items: center;
-      }
-      .junior-image {
-        aspect-ratio: 1;
-        background: linear-gradient(
-          135deg,
+    .replace-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      color: var(--orange);
+      text-align: center;
+      letter-spacing: 0.1em;
+      z-index: 3;
+    }
+
+    /* ============ ELECTRIC PUMP STRIP ============ */
+    .pump-strip {
+      background: linear-gradient(135deg, var(--orange), #d68538);
+      color: var(--navy);
+      padding: 50px 48px;
+    }
+
+    .pump-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pump-icon {
+      font-size: 4rem;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .pump-text strong {
+      font-family: "Fraunces", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .pump-text p {
+      color: var(--navy);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    /* ============ JUNIOR APPEAL SECTION ============ */
+    .junior {
+      background: var(--surface);
+      padding: 100px 48px;
+    }
+
+    .junior-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .junior-image {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg,
           var(--accent-blue),
-          var(--light-blue)
-        );
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        text-align: center;
-        padding: 24px;
-        position: relative;
-      }
-      .junior-quote {
-        font-family: "Fraunces", serif;
-        font-style: italic;
-        font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-        line-height: 1.2;
-        color: var(--navy);
-        font-weight: 600;
-        margin-bottom: 28px;
-        letter-spacing: -0.01em;
-      }
-      .junior-text p {
-        font-size: 1.1rem;
-        color: var(--text-dark);
-        line-height: 1.7;
-        margin-bottom: 28px;
-      }
-      .btn-dark {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--navy);
-        color: white;
-        padding: 16px 28px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        transition: all 0.2s;
-      }
-      .btn-dark:hover {
-        background: var(--orange);
-        color: var(--navy);
-      }
+          var(--light-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+    }
 
-      /* ============ SIMPLE/EFFECTIVE SECTION ============ */
-      .simple {
-        background: white;
-        padding: 100px 48px;
-      }
-      .simple-inner {
-        max-width: 1280px;
-        margin: 0 auto;
-      }
-      .simple-header {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto 60px;
-      }
-      .section-eyebrow {
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.25em;
-        color: var(--orange);
-        font-weight: 700;
-        margin-bottom: 20px;
-      }
-      .simple h2 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-        font-weight: 600;
-        color: var(--navy);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        margin-bottom: 18px;
-      }
-      .simple-sub {
-        font-size: 1.1rem;
-        color: var(--text-dark);
-        line-height: 1.6;
-      }
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-      }
-      .feature {
-        background: var(--surface);
-        border-radius: 10px;
-        padding: 32px 28px;
-        border-top: 4px solid var(--orange);
-      }
-      .feature:nth-child(2) {
-        border-top-color: var(--green);
-      }
-      .feature:nth-child(3) {
-        border-top-color: var(--accent-blue);
-      }
-      .feature:nth-child(4) {
-        border-top-color: var(--mid-navy);
-      }
-      .feature-num {
-        font-family: "Fraunces", serif;
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--orange);
-        line-height: 1;
-        margin-bottom: 16px;
-        letter-spacing: -0.02em;
-      }
-      .feature:nth-child(2) .feature-num {
-        color: var(--green);
-      }
-      .feature:nth-child(3) .feature-num {
-        color: var(--accent-blue);
-      }
-      .feature:nth-child(4) .feature-num {
-        color: var(--mid-navy);
-      }
-      .feature h3 {
-        font-family: "Fraunces", serif;
-        font-size: 1.2rem;
-        font-weight: 600;
-        color: var(--navy);
-        margin-bottom: 10px;
-        line-height: 1.3;
-      }
-      .feature p {
-        color: var(--text-dark);
-        font-size: 0.95rem;
-        line-height: 1.55;
-      }
+    .junior-quote {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
 
-      /* ============ THE SYSTEM ============ */
-      .system {
-        background: var(--navy);
-        color: white;
-        padding: 100px 48px;
-        position: relative;
-        overflow: hidden;
-      }
-      .system::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 900px;
-        height: 900px;
-        background: radial-gradient(
-          circle,
+    .junior-text p {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: white;
+      padding: 16px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+
+    .btn-dark:hover {
+      background: var(--orange);
+      color: var(--navy);
+    }
+
+    /* ============ SIMPLE/EFFECTIVE SECTION ============ */
+    .simple {
+      background: white;
+      padding: 100px 48px;
+    }
+
+    .simple-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .simple-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 60px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .simple h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .simple-sub {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 32px 28px;
+      border-top: 4px solid var(--orange);
+    }
+
+    .feature:nth-child(2) {
+      border-top-color: var(--green);
+    }
+
+    .feature:nth-child(3) {
+      border-top-color: var(--accent-blue);
+    }
+
+    .feature:nth-child(4) {
+      border-top-color: var(--mid-navy);
+    }
+
+    .feature-num {
+      font-family: "Fraunces", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .feature:nth-child(2) .feature-num {
+      color: var(--green);
+    }
+
+    .feature:nth-child(3) .feature-num {
+      color: var(--accent-blue);
+    }
+
+    .feature:nth-child(4) .feature-num {
+      color: var(--mid-navy);
+    }
+
+    .feature h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .feature p {
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* ============ THE SYSTEM ============ */
+    .system {
+      background: var(--navy);
+      color: white;
+      padding: 100px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .system::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle,
           rgba(64, 84, 130, 0.3),
-          transparent 60%
-        );
-        pointer-events: none;
-      }
-      .system-inner {
-        max-width: 1280px;
-        margin: 0 auto;
-        position: relative;
-        z-index: 2;
-      }
-      .system-header {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto 56px;
-      }
-      .system-header .section-eyebrow {
-        color: var(--orange);
-      }
-      .system h2 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-        font-weight: 600;
-        color: white;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        margin-bottom: 18px;
-      }
-      .system h2 em {
-        font-style: italic;
-        color: var(--orange);
-      }
-      .system-sub {
-        font-size: 1.1rem;
-        color: rgba(255, 255, 255, 0.85);
-        line-height: 1.7;
-        margin-bottom: 0;
-      }
-      .pair-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-        margin-bottom: 60px;
-      }
-      .pair-card {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-        padding: 36px 32px;
-        transition: all 0.3s;
-      }
-      .pair-card:hover {
-        border-color: var(--orange);
-        background: rgba(255, 255, 255, 0.06);
-      }
-      .pair-card h3 {
-        font-family: "Fraunces", serif;
-        font-size: 1.4rem;
-        font-weight: 600;
-        color: white;
-        margin-bottom: 14px;
-      }
-      .pair-card p {
-        color: rgba(255, 255, 255, 0.75);
-        line-height: 1.65;
-        font-size: 0.98rem;
+          transparent 60%);
+      pointer-events: none;
+    }
+
+    .system-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .system-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 56px;
+    }
+
+    .system-header .section-eyebrow {
+      color: var(--orange);
+    }
+
+    .system h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 600;
+      color: white;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .system h2 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .system-sub {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .pair-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 36px 32px;
+      transition: all 0.3s;
+    }
+
+    .pair-card:hover {
+      border-color: var(--orange);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pair-card h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .pair-card p {
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    /* ============ THE PATH ============ */
+    .path-title {
+      text-align: center;
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+      color: white;
+      font-weight: 600;
+      margin-bottom: 36px;
+      letter-spacing: -0.01em;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .path-step {
+      text-align: center;
+      position: relative;
+      padding: 24px 16px;
+    }
+
+    .path-step::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--orange);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .path-step:last-child::after {
+      display: none;
+    }
+
+    .path-num {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .path-step h4 {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .path-step p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    /* ============ ORDER SECTION ============ */
+    .order {
+      background: var(--surface);
+      padding: 100px 48px;
+    }
+
+    .order-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .order-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px;
+    }
+
+    .order h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      padding: 44px 36px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card.popular {
+      background: var(--navy);
+      color: white;
+      border-color: var(--orange);
+      border-width: 2px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px rgba(6, 3, 68, 0.12);
+    }
+
+    .product-card.popular:hover {
+      box-shadow: 0 30px 60px rgba(6, 3, 68, 0.4);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 7px 18px;
+      border-radius: 100px;
+    }
+
+    .product-tier {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-gray);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .product-card.popular .product-tier {
+      color: var(--orange);
+    }
+
+    .product-card h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .product-card.popular h3 {
+      color: white;
+    }
+
+    .product-price {
+      font-family: "Fraunces", serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .product-card.popular .product-price {
+      color: var(--orange);
+    }
+
+    .product-card p {
+      color: var(--text-dark);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .product-card.popular p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .product-tag-line {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .btn-product {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--orange);
+      color: var(--navy);
+      padding: 18px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-product:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .product-card.popular .btn-product:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    /* ============ FROM DON ============ */
+    .from-don {
+      background: white;
+      padding: 80px 48px;
+    }
+
+    .from-don-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .don-portrait {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg,
+          var(--mid-navy),
+          var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-align: center;
+      /* padding: 16px; */
+      position: relative;
+      overflow: hidden;
+    }
+
+    .don-portrait .replace-tag {
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      font-size: 0.55rem;
+    }
+
+    .don-quote {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .don-name {
+      font-family: "Fraunces", serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .don-role {
+      color: var(--text-gray);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+
+    /* ============ FINAL CTA ============ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--orange), #d68538);
+      color: var(--navy);
+      padding: 90px 48px;
+      text-align: center;
+    }
+
+    .final-cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .final-cta h2 em {
+      font-style: italic;
+    }
+
+    .final-cta-sub {
+      font-size: 1.15rem;
+      color: var(--navy);
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    .final-cta .btn-dark-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--navy);
+      color: white;
+      padding: 22px 40px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+
+    .final-cta .btn-dark-cta:hover {
+      background: white;
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: var(--navy);
+      color: white;
+      padding: 70px 48px 30px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand {
+      font-family: "Fraunces", serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .footer-tagline {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ============ MOBILE ============ */
+    @media (max-width: 900px) {
+      .nav {
+        padding: 14px 24px;
       }
 
-      /* ============ THE PATH ============ */
-      .path-title {
-        text-align: center;
-        font-family: "Fraunces", serif;
-        font-size: 1.6rem;
-        color: white;
-        font-weight: 600;
-        margin-bottom: 36px;
-        letter-spacing: -0.01em;
-      }
-      .path-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-      }
-      .path-step {
-        text-align: center;
-        position: relative;
-        padding: 24px 16px;
-      }
-      .path-step::after {
-        content: "→";
-        position: absolute;
-        right: -16px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--orange);
-        font-size: 1.2rem;
-        font-weight: 700;
-      }
-      .path-step:last-child::after {
+      .nav-links {
         display: none;
       }
-      .path-num {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        color: var(--orange);
-        font-weight: 700;
-        margin-bottom: 12px;
-      }
-      .path-step h4 {
-        font-family: "Fraunces", serif;
-        font-size: 1.15rem;
-        font-weight: 600;
-        color: white;
-        margin-bottom: 6px;
-      }
-      .path-step p {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.85rem;
-        line-height: 1.4;
-      }
 
-      /* ============ ORDER SECTION ============ */
-      .order {
-        background: var(--surface);
-        padding: 100px 48px;
-      }
-      .order-inner {
-        max-width: 1100px;
-        margin: 0 auto;
-      }
-      .order-header {
-        text-align: center;
-        max-width: 700px;
-        margin: 0 auto 56px;
-      }
-      .order h2 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-        font-weight: 600;
-        color: var(--navy);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-      }
-      .product-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
-      }
-      .product-card {
-        background: white;
-        border-radius: 12px;
-        padding: 44px 36px;
-        border: 1px solid var(--border);
-        transition: all 0.3s;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-      }
-      .product-card.popular {
-        background: var(--navy);
-        color: white;
-        border-color: var(--orange);
-        border-width: 2px;
-      }
-      .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 30px 60px rgba(6, 3, 68, 0.12);
-      }
-      .product-card.popular:hover {
-        box-shadow: 0 30px 60px rgba(6, 3, 68, 0.4);
-      }
-      .popular-badge {
-        position: absolute;
-        top: -14px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--orange);
-        color: var(--navy);
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        padding: 7px 18px;
-        border-radius: 100px;
-      }
-      .product-tier {
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        color: var(--text-gray);
-        font-weight: 700;
-        margin-bottom: 14px;
-      }
-      .product-card.popular .product-tier {
-        color: var(--orange);
-      }
-      .product-card h3 {
-        font-family: "Fraunces", serif;
-        font-size: 1.6rem;
-        font-weight: 600;
-        color: var(--navy);
-        margin-bottom: 18px;
-        letter-spacing: -0.01em;
-      }
-      .product-card.popular h3 {
-        color: white;
-      }
-      .product-price {
-        font-family: "Fraunces", serif;
-        font-size: 3.4rem;
-        font-weight: 700;
-        color: var(--navy);
-        line-height: 1;
-        margin-bottom: 18px;
-        letter-spacing: -0.02em;
-      }
-      .product-card.popular .product-price {
-        color: var(--orange);
-      }
-      .product-card p {
-        color: var(--text-dark);
-        font-size: 0.98rem;
-        line-height: 1.6;
-        margin-bottom: 24px;
-        flex: 1;
-      }
-      .product-card.popular p {
-        color: rgba(255, 255, 255, 0.85);
-      }
-      .product-tag-line {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        color: var(--orange);
-        font-weight: 700;
-        margin-bottom: 24px;
-      }
-      .btn-product {
+      .nav-cta {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        background: var(--orange);
-        color: var(--navy);
-        padding: 18px 28px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        transition: all 0.2s;
-        width: 100%;
-      }
-      .btn-product:hover {
-        background: var(--navy);
-        color: white;
-      }
-      .product-card.popular .btn-product:hover {
-        background: white;
-        color: var(--navy);
       }
 
-      /* ============ FROM DON ============ */
-      .from-don {
-        background: white;
-        padding: 80px 48px;
+      .crumb {
+        padding: 90px 24px 14px;
       }
-      .from-don-inner {
-        max-width: 900px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 180px 1fr;
-        gap: 48px;
-        align-items: center;
+
+      .hero {
+        padding: 60px 24px 70px;
       }
-      .don-portrait {
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: linear-gradient(
-          135deg,
-          var(--mid-navy),
-          var(--accent-blue)
-        );
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .pump-strip {
+        padding: 36px 24px;
+      }
+
+      .pump-strip-inner {
+        grid-template-columns: 1fr;
+        gap: 16px;
         text-align: center;
-        /* padding: 16px; */
-        position: relative;
-        overflow: hidden;
-      }
-      .don-portrait .replace-tag {
-        bottom: 8px;
-        left: 8px;
-        right: 8px;
-        font-size: 0.55rem;
-      }
-      .don-quote {
-        font-family: "Fraunces", serif;
-        font-style: italic;
-        font-size: 1.4rem;
-        color: var(--navy);
-        line-height: 1.4;
-        margin-bottom: 18px;
-        font-weight: 500;
-      }
-      .don-name {
-        font-family: "Fraunces", serif;
-        font-size: 1.05rem;
-        color: var(--navy);
-        font-weight: 700;
-      }
-      .don-role {
-        color: var(--text-gray);
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-top: 4px;
       }
 
-      /* ============ FINAL CTA ============ */
+      .pump-icon {
+        font-size: 3rem;
+      }
+
+      .junior,
+      .simple,
+      .system,
+      .order,
+      .from-don,
       .final-cta {
-        background: linear-gradient(135deg, var(--orange), #d68538);
-        color: var(--navy);
-        padding: 90px 48px;
-        text-align: center;
-      }
-      .final-cta-inner {
-        max-width: 800px;
-        margin: 0 auto;
-      }
-      .final-cta h2 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(2rem, 4vw, 3.2rem);
-        font-weight: 700;
-        line-height: 1.05;
-        letter-spacing: -0.02em;
-        color: var(--navy);
-        margin-bottom: 18px;
-      }
-      .final-cta h2 em {
-        font-style: italic;
-      }
-      .final-cta-sub {
-        font-size: 1.15rem;
-        color: var(--navy);
-        opacity: 0.85;
-        line-height: 1.6;
-        margin-bottom: 36px;
-      }
-      .final-cta .btn-dark-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        background: var(--navy);
-        color: white;
-        padding: 22px 40px;
-        border-radius: 6px;
-        font-weight: 700;
-        font-size: 1rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        transition: all 0.2s;
-      }
-      .final-cta .btn-dark-cta:hover {
-        background: white;
-        color: var(--navy);
-        transform: translateY(-2px);
+        padding: 70px 24px;
       }
 
-      /* ============ FOOTER ============ */
-      .footer {
-        background: var(--navy);
-        color: white;
-        padding: 70px 48px 30px;
+      .junior-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
       }
-      .footer-inner {
-        max-width: 1280px;
-        margin: 0 auto;
-      }
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
-        gap: 48px;
-        margin-bottom: 50px;
-      }
-      .footer-brand {
-        font-family: "Fraunces", serif;
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: white;
-        margin-bottom: 12px;
-      }
-      .footer-brand em {
-        font-style: italic;
-        color: var(--orange);
-      }
-      .footer-tagline {
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.95rem;
-        line-height: 1.5;
-        max-width: 320px;
-      }
-      .footer-col h4 {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: var(--orange);
-        font-weight: 700;
-        margin-bottom: 16px;
-      }
-      .footer-col a {
-        display: block;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.92rem;
-        margin-bottom: 10px;
-        transition: color 0.2s;
-      }
-      .footer-col a:hover {
-        color: var(--orange);
-      }
-      .footer-bottom {
-        padding-top: 28px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: rgba(255, 255, 255, 0.5);
-        font-size: 0.82rem;
-        flex-wrap: wrap;
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
 
-      /* ============ MOBILE ============ */
-      @media (max-width: 900px) {
-        .nav {
-          padding: 14px 24px;
-        }
-        .nav-links {
-          display: none;
-        }
-        .nav-cta {
-          display: inline-flex;
-        }
-        .crumb {
-          padding: 90px 24px 14px;
-        }
-        .hero {
-          padding: 60px 24px 70px;
-        }
-        .hero-inner {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-        .pump-strip {
-          padding: 36px 24px;
-        }
-        .pump-strip-inner {
-          grid-template-columns: 1fr;
-          gap: 16px;
-          text-align: center;
-        }
-        .pump-icon {
-          font-size: 3rem;
-        }
-        .junior,
-        .simple,
-        .system,
-        .order,
-        .from-don,
-        .final-cta {
-          padding: 70px 24px;
-        }
-        .junior-inner {
-          grid-template-columns: 1fr;
-          gap: 36px;
-        }
-        .feature-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 16px;
-        }
-        .pair-grid {
-          grid-template-columns: 1fr;
-        }
-        .path-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 24px;
-        }
-        .path-step::after {
-          display: none;
-        }
-        .product-grid {
-          grid-template-columns: 1fr;
-        }
-        .from-don-inner {
-          grid-template-columns: 1fr;
-          gap: 24px;
-          text-align: center;
-        }
-        .don-portrait {
-          width: 140px;
-          height: 140px;
-          margin: 0 auto;
-        }
-        .footer {
-          padding: 50px 24px 24px;
-        }
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 32px;
-        }
-        .footer-bottom {
-          flex-direction: column;
-          text-align: center;
-        }
-        .hero-pricing {
-          font-size: 0.88rem;
-        }
-        .hero-pricing span {
-          margin: 0 6px;
-        }
+      .pair-grid {
+        grid-template-columns: 1fr;
       }
-    </style>
-  </head>
-  <body>
-    <!-- ============ NAV ============ -->
-    <nav class="nav">
-      <div class="nav-brand">Swing <em>Factory</em></div>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/#lineup">Products</a>
-        <a href="./miyagiforgolfhome.html">Miyagi For Golf</a>
-        <a href="#order" class="nav-cta">Order Now</a>
-      </div>
-    </nav>
 
-    <!-- ============ BREADCRUMB ============ -->
-    <div class="crumb">
-      <a href="/">Swing Factory</a><span>/</span><a href="/#lineup">Products</a
-      ><span>/</span>The Golfer's Air Plane
+      .path-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .path-step::after {
+        display: none;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .from-don-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .don-portrait {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto;
+      }
+
+      .footer {
+        padding: 50px 24px 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-pricing {
+        font-size: 0.88rem;
+      }
+
+      .hero-pricing span {
+        margin: 0 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="nav-brand">Swing <em>Factory</em></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#lineup">Products</a>
+      <a href="./miyagiforgolfhome.html">Miyagi For Golf</a>
+      <a href="#order" class="nav-cta">Order Now</a>
     </div>
+  </nav>
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero-inner">
-        <div>
-          <div class="hero-eyebrow">
-            The Golfer's Air Plane · golfersairplane.com
-          </div>
-          <h1>Form first. <em>Everything else follows.</em></h1>
-          <div class="hero-pullquote">
-            "Blow up the old way of learning.<br />Inflate a whole new way to
-            train."
-          </div>
-          <p class="hero-sub">
-            The world's first inflatable swing plane trainer. Electric pump
-            included — ready in seconds. No assembly. No frustration. Just the
-            right swing, from the very first rep.
-          </p>
-          <div class="hero-ctas">
-            <a href="#order" class="btn-primary">Order now →</a>
-            <a href="#system" class="btn-secondary">See the full system</a>
-          </div>
-          <div class="hero-pricing">
-            Adult <strong>$149</strong><span>·</span>Junior (ages 7–9)
-            <strong>$99</strong><span>·</span>Ships to your door
-          </div>
+  <!-- ============ BREADCRUMB ============ -->
+  <div class="crumb">
+    <a href="/">Swing Factory</a><span>/</span><a href="/#lineup">Products</a><span>/</span>The Golfer's Air Plane
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          The Golfer's Air Plane · golfersairplane.com
         </div>
+        <h1>Form first. <em>Everything else follows.</em></h1>
+        <div class="hero-pullquote">
+          "I designed the Golfer's Air Plane to provide a better path to effortless swinging — one every golfer
+          deserves, regardless of age or budget."
+        </div>
+        <p class="hero-sub">
+          The world's first inflatable swing plane trainer. Electric pump
+          included — ready in seconds. No assembly. No frustration. Just the
+          right swing, from the very first rep.
+        </p>
+        <div class="hero-ctas">
+          <a href="#order" class="btn-primary">Order now →</a>
+          <a href="#system" class="btn-secondary">See the full system</a>
+        </div>
+        <div class="hero-pricing">
+          Adult <strong>$149</strong><span>·</span>Junior (ages 7–9)
+          <strong>$99</strong><span>·</span>Ships to your door
+        </div>
+      </div>
 
-        <div class="hero-image-wrap">
-          <div class="hero-image-content">
-            <!-- Golfer standing inside the inflated Air Plane swing trainer -->
-             <img style="height: 580px;" src="../images/golfersairplane.jpg" alt="">
-          </div>
-          <!-- <div class="replace-tag">
+      <div class="hero-image-wrap">
+        <div class="hero-image-content">
+          <!-- Golfer standing inside the inflated Air Plane swing trainer -->
+          <img style="height: 580px;" src="../images/golfersairplane.jpg" alt="">
+        </div>
+        <!-- <div class="replace-tag">
             ★ REPLACE: AirplaneTransparent.jpg from Drive ★
           </div> -->
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ ELECTRIC PUMP STRIP ============ -->
-    <section class="pump-strip">
-      <div class="pump-strip-inner">
-        <div class="pump-icon">⚡</div>
-        <div class="pump-text">
-          <strong>Electric pump included.</strong>
-          <p>
-            Inflate in seconds — not minutes. The Air Plane is ready the moment
-            you are. Deflates just as fast when you're done. Toss it in your bag
-            and go.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ JUNIOR APPEAL ============ -->
-    <section class="junior">
-      <div class="junior-inner">
-        <div class="junior-image">
-          <!-- Air Plane Junior — for golfers ages 7–9
-          <div class="replace-tag">★ REPLACE: Junior using the Air Plane ★</div> -->
-          <img style="height: 412px;" src="../images/golfersairplanejunior.png" alt="">
-        </div>
-
-        <div class="junior-text">
-          <div class="junior-quote">
-            "Don't let your child practice failure."
-          </div>
-          <p>
-            Every swing your child takes is a repetition — and repetition builds
-            habits. When those reps happen inside the correct swing plane from
-            day one, good habits become second nature. The Air Plane Junior was
-            designed specifically for young golfers ages 7–9, giving them a
-            professional-grade foundation at a price built for every family.
-          </p>
-          <a href="#order" class="btn-dark">Start them right →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SIMPLE / EFFECTIVE ============ -->
-    <section class="simple">
-      <div class="simple-inner">
-        <div class="simple-header">
-          <div class="section-eyebrow">Built to be used</div>
-          <h2>
-            Simple enough to use the first day. Effective enough to use every
-            day.
-          </h2>
-          <p class="simple-sub">
-            There is no instruction manual thick enough to make a bad training
-            tool useful. The Air Plane is different. Plug in the pump, inflate,
-            step inside, and swing. That's the entire setup. Practice at home,
-            in the backyard, at the range — wherever you are, the right plane
-            goes with you.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature">
-            <div class="feature-num">01</div>
-            <h3>Electric pump included</h3>
-            <p>
-              Inflated and ready in seconds. Deflates just as fast when you're
-              done.
-            </p>
-          </div>
-
-          <div class="feature">
-            <div class="feature-num">02</div>
-            <h3>Zero assembly</h3>
-            <p>
-              Out of the box and ready to use. No tools, no parts, no
-              frustration.
-            </p>
-          </div>
-
-          <div class="feature">
-            <div class="feature-num">03</div>
-            <h3>Stores flat</h3>
-            <p>
-               Comes with a carry bag and can easily store in your closet or under you bed.
-            </p>
-          </div>
-
-          <div class="feature">
-            <div class="feature-num">04</div>
-            <h3>Form before function</h3>
-            <p>
-              Build the right habits before the bad ones take hold. Perfect for
-              beginners.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ THE SYSTEM ============ -->
-    <section class="system" id="system">
-      <div class="system-inner">
-        <div class="system-header">
-          <div class="section-eyebrow">Part of the Miyagi For Golf system</div>
-          <h2>The Air Plane is just <em>the beginning</em>.</h2>
-          <p class="system-sub">
-            Like wax on, wax off — master the fundamentals and the game takes
-            care of itself. The Air Plane pairs with the Miyagi Ball System and
-            Miyagi For Golf online training to give every golfer a complete,
-            coached path from first swing to confident play on the course.
-          </p>
-        </div>
-
-        <div class="pair-grid">
-          <div class="pair-card">
-            <h3>Miyagi Ball System</h3>
-            <p>
-              Reinforces the same body mechanics the Air Plane teaches — feel
-              the connection between your body and the club, and own the
-              movement.
-            </p>
-          </div>
-
-          <div class="pair-card">
-            <h3>Miyagi For Golf — online training</h3>
-            <p>
-              Guided video instruction that turns your Air Plane reps into a
-              fully coached golf education — available from anywhere, at any
-              time.
-            </p>
-          </div>
-        </div>
-
-        <div class="path-title">
-          A complete path from first swing to the real game
-        </div>
-
-        <div class="path-grid">
-          <div class="path-step">
-            <div class="path-num">Step 1</div>
-            <h4>Air Plane</h4>
-            <p>Learn the plane</p>
-          </div>
-
-          <div class="path-step">
-            <div class="path-num">Step 2</div>
-            <h4>Miyagi Tool Box</h4>
-            <p>Feel the connection</p>
-          </div>
-
-          <div class="path-step">
-            <div class="path-num">Step 3</div>
-            <h4>Miyagi Online</h4>
-            <p>Coached practice</p>
-          </div>
-
-          <div class="path-step">
-            <div class="path-num">Step 4</div>
-            <h4>Miyagi Ball</h4>
-            <p>Play with confidence</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ORDER ============ -->
-    <section class="order" id="order">
-      <div class="order-inner">
-        <div class="order-header">
-          <div class="section-eyebrow">Choose your model</div>
-          <h2>Two sizes. One mission.</h2>
-        </div>
-
-        <div class="product-grid">
-          <div class="product-card popular">
-            <div class="popular-badge">Most popular</div>
-            <div class="product-tier">Adult model</div>
-            <h3>The Golfer's Air Plane</h3>
-            <div class="product-price">$149</div>
-            <p>
-              Full-size inflatable swing plane trainer with electric pump
-              included. For teens and adults at any skill level ready to build
-              the right foundation.
-            </p>
-            <a href="#" class="btn-product">Order The Air Plane →</a>
-          </div>
-
-          <div class="product-card">
-            <div class="product-tier">Junior model</div>
-            <h3>Air Plane Junior</h3>
-            <div class="product-price">$99</div>
-            <p>
-              Scaled for junior golfers ages 7–9 with electric pump included.
-              Give your young golfer a professional-grade foundation sized just
-              right from the very start.
-            </p>
-            <div class="product-tag-line">★ Ages 7–9</div>
-            <a href="#" class="btn-product">Order Air Plane Junior →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FROM DON ============ -->
-    <section class="from-don">
-      <div class="from-don-inner">
-        <div class="don-portrait">
-          <img class="don-portrait" src="../images/don.png" alt="">
-        </div>
-
-        <div>
-          <div class="don-quote">
-            "I designed the Air Plane because form is everything in golf — and
-            every golfer, regardless of age or budget, deserves to learn it
-            right."
-          </div>
-          <div class="don-name">Don Peterson</div>
-          <div class="don-role">
-            Creator &amp; Designer — The Golfer's Air Plane
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FINAL CTA ============ -->
-    <section class="final-cta">
-      <div class="final-cta-inner">
-        <h2>Blow up the old way of learning.</h2>
-        <p class="final-cta-sub">
-          Inflate a whole new way to train. Ships to your door, pumps up in
-          seconds, and starts building better habits from the very first rep —
-          for you and your junior golfer.
+  <!-- ============ ELECTRIC PUMP STRIP ============ -->
+  <section class="pump-strip">
+    <div class="pump-strip-inner">
+      <div class="pump-icon">⚡</div>
+      <div class="pump-text">
+        <strong>Electric pump included.</strong>
+        <p>
+          Inflate in seconds — not minutes. The Golfer’s Air Plane is ready the moment
+          you are. Deflates just as fast when you're done. Toss it in your bag
+          and go.
         </p>
-        <a href="#order" class="btn-dark-cta">Order The Air Plane today →</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-      <div class="footer-inner">
-        <div class="footer-grid">
-          <div>
-            <div class="footer-brand">Swing <em>Factory</em></div>
-            <p class="footer-tagline">
-              Don Peterson's home for everything golf — the flagship Miyagi For
-              Golf system, four patent-pending training inventions, and a
-              corporate program redefining hospitality events across Atlanta.
-            </p>
-          </div>
+  <!-- ============ JUNIOR APPEAL ============ -->
+  <section class="junior">
+    <div class="junior-inner">
+      <div class="junior-image">
+        <!-- Air Plane Junior — for golfers ages 7–9
+          <div class="replace-tag">★ REPLACE: Junior using the Air Plane ★</div> -->
+        <img style="height: 412px;" src="../images/golfersairplanejunior.png" alt="">
+      </div>
 
-          <div class="footer-col">
-            <h4>The lineup</h4>
-            <a href="./miyagiforgolfhome.html">Miyagi For Golf →</a>
-            <a href="/miyagiball">Miyagi Ball</a>
-            <a href="/golfersairplane">Golfer's Air Plane</a>
-            <a href="/golfgripshim">Golf Grip Shim</a>
-            <a href="/golferstoolbox">Golfer's Tool Box</a>
-            <a href="/golfersteebox">Golfer's Tee Box</a>
-            <a href="/golferstemplate">Golfer's Template</a>
-          </div>
+      <div class="junior-text">
+        <div class="junior-quote">
+          "Don't let your child practice failure."
+        </div>
+        <p>
+          Every swing your child takes is a repetition — and repetition builds
+          habits. When those reps happen inside the correct swing plane from
+          day one, good habits become second nature. The Golfer’s Air Plane Junior was
+          designed specifically for young golfers ages 7–9, giving them a
+          professional-grade foundation at a price built for every family.
+        </p>
+        <a href="#order" class="btn-dark">Start them right →</a>
+      </div>
+    </div>
+  </section>
 
-          <div class="footer-col">
-            <h4>For visitors</h4>
-            <a href="/corporategolfentertainment">Corporate events</a>
-            <a href="/miyagimovement">The Movement</a>
-            <a href="/#story">About Don</a>
-            <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
-          </div>
+  <!-- ============ SIMPLE / EFFECTIVE ============ -->
+  <section class="simple">
+    <div class="simple-inner">
+      <div class="simple-header">
+        <div class="section-eyebrow">Built to be used</div>
+        <h2>
+          Simple enough to use the first day. Effective enough to use every
+          day.
+        </h2>
+        <p class="simple-sub">
+          There is no instruction manual thick enough to make a bad training
+          tool useful. The Golfer’s Air Plane is different. Plug in the pump, inflate,
+          step inside, and swing. That's the entire setup. Practice at home,
+          in the backyard, at the range — wherever you are, the right plane
+          goes with you.
+        </p>
+      </div>
 
-          <div class="footer-col">
-            <h4>Connect</h4>
-            <a href="tel:6789925600">(678) 992-5600</a>
-            <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-          </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-num">01</div>
+          <h3>Electric pump included</h3>
+          <p>
+            Inflated and ready in seconds. Deflates just as fast when you're
+            done.
+          </p>
         </div>
 
-        <div class="footer-bottom">
-          <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
-          <div>swingfactory.com/golfersairplane</div>
+        <div class="feature">
+          <div class="feature-num">02</div>
+          <h3>Zero assembly</h3>
+          <p>
+            Out of the box and ready to use. No tools, no parts, no
+            frustration.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-num">03</div>
+          <h3>Stores flat</h3>
+          <p>
+            Comes with a carry bag and can easily store in your closet or under you bed.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-num">04</div>
+          <h3>Form before function</h3>
+          <p>
+            Build the right habits before the bad ones take hold. Perfect for
+            beginners.
+          </p>
         </div>
       </div>
-    </footer>
-  </body>
+    </div>
+  </section>
+
+  <!-- ============ THE SYSTEM ============ -->
+  <section class="system" id="system">
+    <div class="system-inner">
+      <div class="system-header">
+        <div class="section-eyebrow">Part of the Miyagi For Golf system</div>
+        <h2>The Golfer’s Air Plane is just <em>the beginning</em>.</h2>
+        <p class="system-sub">
+          Like wax on, wax off — master the fundamentals and the game takes
+          care of itself. The Golfer’s Air Plane pairs with the Miyagi Ball System and
+          Miyagi For Golf online training to give every golfer a complete,
+          coached path from first swing to confident play on the course.
+        </p>
+      </div>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <h3>Miyagi Ball System</h3>
+          <p>
+            Reinforces the same body mechanics the Golfer’s Air Plane teaches — feel
+            the connection between your body and the club, and own the
+            movement.
+          </p>
+        </div>
+
+        <div class="pair-card">
+          <h3>Miyagi For Golf — online training</h3>
+          <p>
+            Guided video instruction that turns your Golfer’s Air Plane reps into a
+            fully coached golf education — available from anywhere, at any
+            time.
+          </p>
+        </div>
+      </div>
+
+      <div class="path-title">
+        A complete path from first swing to the real game
+      </div>
+
+      <div class="path-grid">
+        <div class="path-step">
+          <div class="path-num">Step 1</div>
+          <h4>Golfer’s Air Plane</h4>
+          <p>Learn the plane</p>
+        </div>
+
+        <div class="path-step">
+          <div class="path-num">Step 2</div>
+          <h4>Miyagi Tool Box</h4>
+          <p>Feel the connection</p>
+        </div>
+
+        <div class="path-step">
+          <div class="path-num">Step 3</div>
+          <h4>Miyagi Online</h4>
+          <p>Coached practice</p>
+        </div>
+
+        <div class="path-step">
+          <div class="path-num">Step 4</div>
+          <h4>Miyagi Ball</h4>
+          <p>Play with confidence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER ============ -->
+  <section class="order" id="order">
+    <div class="order-inner">
+      <div class="order-header">
+        <div class="section-eyebrow">Choose your model</div>
+        <h2>Two sizes. One mission.</h2>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card popular">
+          <div class="popular-badge">Most popular</div>
+          <div class="product-tier">Adult model</div>
+          <h3>The Golfer's Air Plane</h3>
+          <div class="product-price">$149</div>
+          <p>
+            Full-size inflatable swing plane trainer with electric pump
+            included. For teens and adults at any skill level ready to build
+            the right foundation.
+          </p>
+          <a href="#" class="btn-product">Order The Golfer’s Air Plane →</a>
+        </div>
+
+        <div class="product-card">
+          <div class="product-tier">Junior model</div>
+          <h3>Golfer’s Air Plane Junior</h3>
+          <div class="product-price">$99</div>
+          <p>
+            Scaled for junior golfers ages 7–9 with electric pump included.
+            Give your young golfer a professional-grade foundation sized just
+            right from the very start.
+          </p>
+          <div class="product-tag-line">★ Ages 7–9</div>
+          <a href="#" class="btn-product">Order Golfer’s Air Plane Junior →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FROM DON ============ -->
+  <section class="from-don">
+    <div class="from-don-inner">
+      <div class="don-portrait">
+        <img class="don-portrait" src="../images/don.png" alt="">
+      </div>
+
+      <div>
+        <div class="don-quote">
+          "I designed the Golfer’s Air Plane because form is everything in golf — and
+          every golfer, regardless of age or budget, deserves to learn it
+          right."
+        </div>
+        <div class="don-name">Don Peterson</div>
+        <div class="don-role">
+          Creator &amp; Designer — The Golfer's Air Plane
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta">
+    <div class="final-cta-inner">
+      <h2>Blow up the old way of learning.</h2>
+      <p class="final-cta-sub">
+        Inflate a whole new way to train. Ships to your door, pumps up in
+        seconds, and starts building better habits from the very first rep —
+        for you and your junior golfer.
+      </p>
+      <a href="#order" class="btn-dark-cta">Order The Golfer’s Air Plane today →</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Swing <em>Factory</em></div>
+          <p class="footer-tagline">
+            Don Peterson's home for everything golf — the flagship Miyagi For
+            Golf system, four patent-pending training inventions, and a
+            corporate program redefining hospitality events across Atlanta.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>The lineup</h4>
+          <a href="./miyagiforgolfhome.html">Miyagi For Golf →</a>
+          <a href="/miyagiball">Miyagi Ball</a>
+          <a href="/golfersairplane">Golfer's Air Plane</a>
+          <a href="/golfgripshim">Golf Grip Shim</a>
+          <a href="/golferstoolbox">Golfer's Tool Box</a>
+          <a href="/golfersteebox">Golfer's Tee Box</a>
+          <a href="/golferstemplate">Golfer's Template</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>For visitors</h4>
+          <a href="/corporategolfentertainment">Corporate events</a>
+          <a href="/miyagimovement">The Movement</a>
+          <a href="/#story">About Don</a>
+          <a href="https://miyagiforgolf.learnworlds.com">Student login</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="tel:6789925600">(678) 992-5600</a>
+          <a href="mailto:info@swingfactory.com">info@swingfactory.com</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Swing Factory Golf Training, LLC · Alpharetta, GA</div>
+        <div>swingfactory.com/golfersairplane</div>
+      </div>
+    </div>
+  </footer>
+</body>
+
 </html>

@@ -894,6 +894,85 @@
             </div>
         </section>
 
+        <!-- KIZAMU ZONE DIAGRAM -->
+        <section class="sec">
+            <div class="label">Interactive Zone Diagram</div>
+            <div class="sec-title">Sear → Reveal → React</div>
+
+            <p class="sec-sub">
+                The animated Kizamu Zone Diagram demonstrates the progression through the
+                three training phases of the Kizamu Putting Method. Watch the LED ball
+                transition through the Sear, Reveal, and React zones to understand how
+                the stroke path becomes engraved into procedural memory.
+            </p>
+
+            <div style="
+        background: var(--warm);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-top: 24px;
+    ">
+                <h3 style="
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: 18px;
+        ">
+                    Quick Setup Instructions
+                </h3>
+
+                <div style="
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        ">
+
+                    <div>
+                        <strong style="color: var(--navy);">What it is:</strong><br>
+                        A self-contained HTML file with the animated
+                        <strong>Sear → Reveal → React</strong> zone diagram built in
+                        (canvas animation, no image files needed).
+                    </div>
+
+                    <div>
+                        <strong style="color: var(--navy);">How to install it:</strong><br>
+                        Upload the file to the web server or CMS, or paste its contents
+                        into an iframe or Custom HTML block wherever the illustration
+                        should appear on the page.
+                    </div>
+
+                    <div>
+                        <strong style="color: var(--navy);">One requirement:</strong><br>
+                        The page needs internet access at load time because it
+                        automatically pulls React and ReactDOM from
+                        <strong>unpkg.com's CDN</strong> to render the animation.
+                        If the hosting environment has strict firewall or CSP rules,
+                        requests to <code>unpkg.com</code> must be allowed.
+                    </div>
+
+                    <div>
+                        <strong style="color: var(--navy);">How to check it worked:</strong><br>
+                        View it in a real web browser (not a code editor preview pane).
+                        The diagram is an animated component that boots itself, so a
+                        static preview will not show any movement.
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="margin-top:30px;">
+                <iframe src="./kizamu-reveal-zone-diagram.html" width="100%" height="850" style="
+                border:none;
+                border-radius:16px;
+                overflow:hidden;
+                background:#08090a;
+            ">
+                </iframe>
+            </div>
+        </section>
         <!-- PRODUCT BAND -->
         <section class="product-band" id="system">
             <div class="product-visual">
@@ -1332,19 +1411,23 @@
                         <div
                             style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)">
                             <i class="ti ti-check" style="font-size:15px;color:var(--green)"
-                                aria-hidden="true"></i>Access to the Kizamu Rollers community</div>
+                                aria-hidden="true"></i>Access to the Kizamu Rollers community
+                        </div>
                         <div
                             style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)">
                             <i class="ti ti-check" style="font-size:15px;color:var(--green)"
-                                aria-hidden="true"></i>Drill-of-the-week from Don Peterson</div>
+                                aria-hidden="true"></i>Drill-of-the-week from Don Peterson
+                        </div>
                         <div
                             style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)">
                             <i class="ti ti-check" style="font-size:15px;color:var(--green)"
-                                aria-hidden="true"></i>Putting tips via the Miyagi For Golf ecosystem</div>
+                                aria-hidden="true"></i>Putting tips via the Miyagi For Golf ecosystem
+                        </div>
                         <div
                             style="display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.72)">
                             <i class="ti ti-check" style="font-size:15px;color:var(--green)" aria-hidden="true"></i>Part
-                            of the Swing Factory training family</div>
+                            of the Swing Factory training family
+                        </div>
                     </div>
                     <a href="#order" class="btn-green">Get Kizamu'd — $99</a>
                 </div>
